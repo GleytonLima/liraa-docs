@@ -1,13 +1,32 @@
-# LIRAa Sistema Docs
+# LIRAa — Documentação
 
-Documentação do projeto Lirra.
+Hub de documentação do LIRAa App: especificações, regras de negócio, decisões de arquitetura e
+diagramas de todos os repositórios do projeto (ver [ADR-0002](adr/0002-liraa-docs-como-hub-de-specs-e-adrs.md)).
 
-## Documentação da calculadora do LIRAa
+O LIRAa App é uma versão web/mobile, offline-first, do Levantamento Rápido de Índices para
+*Aedes aegypti* (LIRAa) e do Levantamento de Índice Amostral (LIA), hoje feitos no Sistema
+LIRAa/LIA, um programa desktop do Ministério da Saúde. O projeto começou como TCC da
+pós-graduação em Desenvolvimento Web Full Stack da PUC Minas (2024).
 
-https://gleytonlima.github.io/liraa-calculadora-typescript/
+## Onde está cada coisa
 
-## Diagrama de Classes
+| Pasta | Conteúdo |
+|---|---|
+| [`specs/`](specs/README.md) | Especificações e regras de negócio (`RN-*`). Fonte de verdade do comportamento. |
+| [`adr/`](adr/README.md) | Decisões de arquitetura, incluindo as retroativas do TCC. |
+| [`engenharia-reversa/`](engenharia-reversa/) | Evidências extraídas do Sistema LIRAa/LIA oficial. |
+| [`diagramas/`](diagramas/) | Diagramas PlantUML (classes, casos de uso, backend). |
 
-Os diagramas da solução foram gerados utilizando a ferramenta [plantUML](http://www.plantuml.com/) e [Visual Paradigm](https://online.visual-paradigm.com/).
+## Repositórios
 
-Os arquivos fontes estão disponíveis na pasta [diagramas](diagramas).
+| Repositório | Papel | Situação |
+|---|---|---|
+| [liraa-calculadora-typescript](https://github.com/GleytonLima/liraa-calculadora-typescript) | Biblioteca de cálculo ([docs](https://gleytonlima.github.io/liraa-calculadora-typescript/)) | Ativo |
+| [liraa-app](https://github.com/GleytonLima/liraa-app) | App Ionic + Angular | Ativo |
+| [liraa-backend-serverless](https://github.com/GleytonLima/liraa-backend-serverless) | API, Lambdas e Terraform | Ativo |
+| [liraa-docs](https://github.com/GleytonLima/liraa-docs) | Este repositório | Ativo |
+| liraa-backend, liraa-keycloak, liraa-pgsync | Primeira versão (2022) | Descontinuado ([ADR-0005](adr/0005-backend-serverless-na-aws.md)) |
+
+## Diagramas
+
+Gerados com [PlantUML](http://www.plantuml.com/) e [Visual Paradigm](https://online.visual-paradigm.com/).
