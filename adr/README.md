@@ -21,3 +21,4 @@ contexto reconstruído a partir do TCC e do código.
 | [0011](0011-pc-como-alvo-principal-pwa.md) | Navegador do PC como alvo principal, distribuído como PWA | Aceita | Nova |
 | [0012](0012-padrao-digital-de-governo-sem-marca-govbr.md) | Seguir o Padrão Digital de Governo, sem usar a marca gov.br | Aceita | Nova |
 | [0013](0013-mapa-de-risco-por-municipio.md) | Mapa de risco por município, sem mapa de quarteirões | Aceita | Nova |
+| [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Trocar o MongoDB Atlas pelo Amazon DynamoDB | **Proposta** | Nova |
