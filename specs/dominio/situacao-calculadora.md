@@ -22,7 +22,7 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | RN-SOR-003 | ⚠️ | Arredonda as posições em vez de truncar. | `functions.ts:127` |
 | RN-IND-004 | ⚠️ | Perda calculada mesmo com inspecionados ≥ programados: negativa ou `NaN`. | `models.ts:568-573` |
 | RN-IND-007 | ⚠️ | % de estratos por faixa sem arredondamento. | `functions.ts` (`classificarEstratosSegundoIIP`) |
-| RN-TIPO-002 | ⚠️ | Identifica o LIA, mas calcula a amostra como LIRAa: faltam as faixas de 100%, 33% e 20%. | `functions.ts:101-110` |
+| RN-TIPO-002 | ⚠️ | `calcularAmostraLIA` com as faixas de 100%, 33% e 20% existe na 0.0.4 (não publicada); o fluxo do LIA ainda usa estratos no app. | `functions.ts` (`calcularAmostraLIA`) |
 | RN-GER-001 | ⚠️ *provável* | `Math.round` sobre ponto flutuante binário pode errar casos `x,5` (ex.: `1,005`). | `functions.ts:71-74` |
 
 ## Conforme

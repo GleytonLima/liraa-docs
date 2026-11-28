@@ -15,7 +15,12 @@ momento do preenchimento.
 ## Situação
 
 Fase 0 (2026-11-28): **U1, U2, U3 e U10 corrigidos** no `liraa-app` e na calculadora 0.0.4, junto
-com a grafia de *Aedes aegypti*/*albopictus*. Os demais itens seguem abertos.
+com a grafia de *Aedes aegypti*/*albopictus*.
+
+Fase 1 (2026-11-28): **U4, U6, U13 e U14 resolvidos** pela jornada
+([spec](../specs/funcionalidades/jornada.md)), com tema do Padrão Digital, idioma pt-BR no HTML e
+manifest PWA sem duplicação. U13 em parte: o tipo LIRAa/LIA aparece, mas o LIA ainda usa estratos.
+Seguem abertos U5, U7, U8, U9, U11, U12 e U15.
 
 ## Usabilidade
 
