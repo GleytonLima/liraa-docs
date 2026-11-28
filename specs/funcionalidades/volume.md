@@ -1,6 +1,6 @@
 # Funcionalidade: telas preparadas para o volume real de dados (Fase 3)
 
-- **Status:** Aprovada em 2026-11-28, depois da revisão EGM. Implementação em andamento.
+- **Status:** Implementada nas etapas 2 e 3 (`liraa-app`, 2026-11-28). Aprovada depois da revisão EGM.
 - **Base:** crítica [U16](../../ux/critica-app-atual.md); [plano de experiência, seção 3.1](../../ux/plano-experiencia.md#31-volume-real-de-dados);
   [ADR-0011](../../adr/0011-pc-como-alvo-principal-pwa.md) (PC primeiro);
   [ADR-0012](../../adr/0012-padrao-digital-de-governo-sem-marca-govbr.md) (Padrão Digital de Governo).
@@ -209,6 +209,21 @@ Medido no Chrome com a aba Performance do DevTools, CPU com redução de 4× (si
 2. Digitar num campo do estrato: cada tecla processada em até **100 ms**.
 3. Trocar de estrato: até **200 ms** entre o clique (ou atalho) e o novo detalhe na tela.
 4. Durante a digitação, nenhuma tarefa acima de 100 ms causada pelo salvamento.
+
+**Medição (fase 6, 2026-11-28).** Feita no navegador do app, em modo de desenvolvimento (mais lento
+que o build de produção), com 500 estratos de 5 bairros e área visível de 1366 × 650 px. O
+navegador usado não permite reduzir a CPU; a coluna "com 4×" é a estimativa multiplicando por 4.
+
+| Critério | Medido | Com 4× (estimativa) | Limite |
+|---|---|---|---|
+| 1. Abrir a etapa 2 / etapa 3 | 82 ms / 73 ms | cerca de 330 ms | 1 s |
+| 2. Processar uma tecla | 3 ms de processamento, 48 ms até a tela atualizar | cerca de 190 ms até a tela, no pior caso | 100 ms |
+| 3. Trocar de estrato | 8 ms | cerca de 32 ms | 200 ms |
+| 4. Salvar (recalcular 500 estratos e regravar) | 10 ms, nenhuma tarefa acima de 50 ms | cerca de 40 ms | 100 ms |
+
+Nenhuma das correções previstas na fase 6 foi necessária; a rolagem virtual não foi adotada. O
+critério 2 é o único que, multiplicado por 4, pode passar do limite: o tempo é quase todo de
+desenho da tela, não de cálculo. Falta confirmar no Chrome com a CPU reduzida no DevTools.
 
 ## Riscos e limites
 

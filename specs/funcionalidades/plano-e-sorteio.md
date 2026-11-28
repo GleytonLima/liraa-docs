@@ -8,21 +8,23 @@
 
 ## F-PLA-001 — Tela do plano amostral (etapa 2)
 
-- Tela própria (`levantamentos/plano/:id`), sem modal. Em tela larga, lista de estratos à
-  esquerda e o estrato escolhido à direita; em tela estreita, um abaixo do outro.
+- Tela própria (`levantamentos/plano/:id`), sem modal. Lista de estratos e estrato escolhido
+  como definidos em [volume](volume.md) F-VOL-002 a F-VOL-005: lado a lado no PC, com rolagens
+  separadas; seletor com lista em tela cheia abaixo de 900 px.
 - Cada estrato pede só **imóveis** e **quarteirões** (RN-AMO-003: o número de quarteirões é
   digitado, não a soma dos bairros).
 - Ao digitar, aparecem calculados: imóveis programados, imóveis por quarteirão, fração inspecionada
   no quarteirão (50% ou 20%), quarteirões da amostra, % de quarteirões e intervalo
   (RN-AMO-001 a 006).
 - Alerta não bloqueante de composição (RN-AMO-008).
-- Rodapé com o total do município (proposta de mover para o topo em [volume](volume.md) F-VOL-003): estratos, imóveis programados e quarteirões da amostra.
+- Totais do município na linha do título ([volume](volume.md) F-VOL-003): estratos, imóveis nos
+  estratos, imóveis programados e quarteirões da amostra.
 - Adicionar e remover estrato; remover pede confirmação se o estrato já tiver bairros ou sorteio.
 
 ## F-SOR-001 — Tela de bairros e sorteio (etapa 3)
 
-- Abas por estrato (**proposta de troca** por lista e detalhe em [volume](volume.md) F-VOL-003).
-  Para o estrato escolhido, o resumo do plano (F-PLA-001) e a tabela de bairros
+- Mesma lista e detalhe da etapa 2 ([volume](volume.md) F-VOL-003), com busca também pelo nome
+  do bairro e totais de estratos e quarteirões sorteados. Para o estrato escolhido, o resumo do plano (F-PLA-001) e a tabela de bairros
   **editável em linha**: nome e quarteirões, na ordem do sorteio.
 - Reordenar bairros (subir e descer), porque a ordem muda o sorteio contínuo (RN-SOR-003).
 - **Colar lista de bairros**: uma linha por bairro, `nome;quarteirões` ou `nome<TAB>quarteirões`

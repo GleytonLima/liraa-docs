@@ -23,6 +23,8 @@ manifest PWA sem duplicação. U13 em parte: o tipo LIRAa/LIA aparece, mas o LIA
 Fase 2 (2026-11-28): **U5, U7, U8, U9 e U12 resolvidos** pelas telas de plano amostral e de
 bairros e sorteio ([spec](../specs/funcionalidades/plano-e-sorteio.md)), com a calculadora 0.0.4
 publicada. Seguem abertos U11, U15 e U16.
+Fase 3 (2026-11-28): **U16 resolvido nas etapas 2 e 3** ([spec de volume](../specs/funcionalidades/volume.md));
+falta aplicar ao consolidado e à revisão.
 
 ## Usabilidade
 
