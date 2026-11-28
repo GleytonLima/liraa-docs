@@ -17,7 +17,7 @@ O levantamento LIRAa tem 6 etapas, nesta ordem:
 | # | Etapa | Tela na Fase 1 |
 |---|---|---|
 | 1 | Cadastro | `levantamentos/gerenciar/:id` (dados gerais) |
-| 2 | Plano amostral | `levantamentos/gerenciar/:id` (estratos) |
+| 2 | Plano amostral | `levantamentos/plano/:id` (desde a Fase 2) |
 | 3 | Bairros e sorteio | `levantamentos/sorteio/:id` |
 | 4 | Consolidado | `levantamentos/registrar/:id` |
 | 5 | Revisão | resumo do levantamento (modal de envio) |
@@ -33,8 +33,8 @@ Cada etapa está em uma das situações: **Não iniciada**, **Em andamento**, **
 | Etapa | Concluída quando | Em andamento quando | Com pendências quando |
 |---|---|---|---|
 | 1 Cadastro | município, período (início e fim) e total de imóveis preenchidos | algum desses preenchido | — |
-| 2 Plano amostral | há ao menos 1 estrato e todos têm imóveis > 0 e plano amostral calculado | há estratos, mas algum incompleto | — |
-| 3 Bairros e sorteio | todo estrato tem ao menos 1 bairro com quarteirões > 0 e quarteirões sorteados | algum estrato tem bairros | — |
+| 2 Plano amostral | há ao menos 1 estrato e todos têm imóveis > 0 e quarteirões > 0 (digitados; dados antigos usam a soma dos bairros) | há estratos, mas algum incompleto | — |
+| 3 Bairros e sorteio | todo estrato tem bairros e sorteio válido (F-SOR-002) | algum estrato tem bairros | algum sorteio está desatualizado |
 | 4 Consolidado | todo estrato tem dados de campo sem crítica (RN-CON) | algum estrato tem dados de campo | algum estrato com dados tem crítica |
 | 5 Revisão | o consolidado está concluído | — | — |
 | 6 Entrega | o levantamento foi enviado com sucesso (data de envio registrada) | — | — |
@@ -77,6 +77,19 @@ estreita, uma faixa horizontal rolável no topo.
 
 Ao enviar com sucesso, o app grava no levantamento local a data e hora do envio, usada por
 F-JOR-002 e F-JOR-003.
+
+## F-JOR-008 — Barra de navegação do Wizard
+
+Segue o componente [Wizard do Padrão Digital](https://www.gov.br/ds/components/wizard):
+
+- O cabeçalho das telas da jornada tem só o menu, o título e "Salvo neste aparelho"; **não** tem
+  Cancelar nem Salvar.
+- No fim de cada tela, uma barra com **Sair** (terciário; "Cancelar" no cadastro, com aviso de
+  perda), **Voltar** (secundário; não aparece no cadastro, que é a primeira etapa) e **Próximo**
+  (primário, com o nome da próxima etapa; no consolidado, "Revisar e enviar").
+- No celular a barra fica fixa na base da tela.
+- Como os dados são salvos no aparelho a cada alteração, Sair e Voltar não perdem trabalho; só o
+  cadastro de um levantamento novo, ainda não salvo, pede confirmação.
 
 ## Fora do escopo da Fase 1
 

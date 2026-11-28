@@ -20,7 +20,9 @@ com a grafia de *Aedes aegypti*/*albopictus*.
 Fase 1 (2026-11-28): **U4, U6, U13 e U14 resolvidos** pela jornada
 ([spec](../specs/funcionalidades/jornada.md)), com tema do Padrão Digital, idioma pt-BR no HTML e
 manifest PWA sem duplicação. U13 em parte: o tipo LIRAa/LIA aparece, mas o LIA ainda usa estratos.
-Seguem abertos U5, U7, U8, U9, U11, U12 e U15.
+Fase 2 (2026-11-28): **U5, U7, U8, U9 e U12 resolvidos** pelas telas de plano amostral e de
+bairros e sorteio ([spec](../specs/funcionalidades/plano-e-sorteio.md)), com a calculadora 0.0.4
+publicada. Seguem abertos U11 e U15.
 
 ## Usabilidade
 
