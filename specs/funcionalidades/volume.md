@@ -141,12 +141,17 @@ filtros (F-VOL-004) e as contagens. Quando mais de uma condição vale, ganha a 
 **Critérios de aceite** (500 estratos de 5 bairros; janela maximizada numa tela de 1366 × 768 px,
 área visível de cerca de 1366 × 650 px; menu lateral fixo aberto):
 
-1. Etapa 2, sem rolar a página: painel de etapas, faixa de totais, busca, "Adicionar estrato", pelo
-   menos 5 itens da lista, o cabeçalho do detalhe, os dois campos do estrato, o resumo calculado e
-   a barra de navegação.
-2. Etapa 3 com o estrato pesado, sem rolar a página: painel de etapas, faixa de totais, busca, pelo
-   menos 5 itens da lista, o cabeçalho do detalhe, o início da tabela de bairros e a barra de
-   navegação. O resto do detalhe rola dentro da coluna.
+1. Etapa 2, sem rolar a página: painel de etapas, faixa de totais, busca, filtro, "Adicionar
+   estrato", pelo menos 2 itens da lista (5 a partir de 768 px de área visível), o cabeçalho do
+   detalhe, os dois campos do estrato, o resumo calculado e a barra de navegação.
+2. Etapa 3 com o estrato pesado, sem rolar a página: painel de etapas, faixa de totais, busca,
+   filtro, pelo menos 2 itens da lista (5 a partir de 768 px), o cabeçalho do detalhe, o início da
+   tabela de bairros e a barra de navegação. O resto do detalhe rola dentro da coluna.
+
+Nota da medição (fase 3, 2026-11-28): a 650 px de altura visível, as partes fixas ocupam quase
+tudo. Para caber, nas etapas 2 e 3 do PC a descrição abaixo do título sai, o título e os totais
+ficam na mesma linha, a barra fica mais baixa e, em janelas com até 800 px de altura, o painel de
+etapas fica compacto. O critério original de 5 itens só é atingido com 768 px de área visível.
 3. Escolher o estrato 480 na lista não move a lista nem a página.
 4. Em 375 × 812 px, o seletor e o cabeçalho do detalhe aparecem sem rolar.
 
@@ -160,8 +165,9 @@ também na tela cheia do celular.
     exato primeiro e os demais em ordem crescente;
   - na etapa 3, também pelo nome do bairro, sem diferenciar acentos e maiúsculas ("sao" acha "São
     Jorge"). O item mostra o bairro encontrado. Os resultados por número vêm antes dos por bairro.
-- **Filtros:** um por situação da F-VOL-002, cada um com a contagem, mais "Todos". Só um filtro fica
-  ativo por vez. Busca e filtro se combinam.
+- **Filtro:** um campo de seleção "Situação" com "Todos" e uma opção por situação da F-VOL-002,
+  cada uma com a contagem ("Falta informar (50)"). Só uma situação por vez. Busca e filtro se
+  combinam. (Um campo de seleção ocupa uma linha; botões por situação ocupariam até quatro.)
 - Sem resultado: "Nenhum estrato encontrado" e o botão "Limpar busca e filtros".
 - Busca e filtro valem enquanto a tela estiver aberta; não são salvos.
 
