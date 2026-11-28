@@ -59,6 +59,38 @@ Perguntas em aberto (validar com usuários na Fase 0):
    já foi enviado.
 7. **PC primeiro, teclado primeiro.** A tela larga e a digitação contínua (Tab e Enter na ordem do
    boletim) são o caso principal; toque no celular é o caso secundário.
+8. **Pensado para o volume real.** Toda lista é desenhada para o maior município, não para o
+   exemplo de teste (seção 3.1).
+
+### 3.1 Volume real de dados
+
+O teste com 44 estratos (U16) mostrou que as telas foram desenhadas para 1 a 5 registros. As
+ordens de grandeza que cada tela precisa suportar sem perder a orientação:
+
+| Registro | Caso comum | Pior caso | Onde aparece |
+|---|---|---|---|
+| Estratos por levantamento | 1 a 10 | 300 a 500 (capitais; 8.100 a 12.000 imóveis por estrato, RN-AMO-008) | Plano amostral, bairros e sorteio, consolidado, revisão |
+| Bairros por estrato | 1 a 10 | dezenas | Bairros e sorteio |
+| Quarteirões sorteados por estrato | dezenas | centenas | Chips, PDF, compartilhar |
+| Levantamentos no aparelho | 4 a 6 por ano | dezenas ao longo dos anos | Início |
+| Municípios na administração | dezenas | 5.570 | Admin, mapa de risco |
+
+Diretrizes para as telas:
+
+- **Lista e detalhe lado a lado com rolagens independentes** no PC: a lista de estratos rola dentro
+  da própria coluna e o detalhe fica sempre visível ao lado (fixo ao rolar).
+- **Ações e totais sempre à vista**: "Adicionar estrato" no topo da lista; totais do município e a
+  barra do Wizard não podem depender de rolar a lista inteira.
+- **Busca e filtro** quando passar de cerca de 10 itens: por número ou nome do estrato e por
+  situação ("falta informar", "com alerta", "sorteio desatualizado", "não registrado").
+- **Nada de abas para estratos**: com mais de 5, trocar abas por um seletor com busca ou pela
+  mesma lista lateral do plano amostral.
+- **Navegação de teclado entre estratos** (anterior/próximo) no consolidado, que é a tela de
+  digitação contínua.
+- **Ações em lote** onde o trabalho se repete: importar estratos e bairros de planilha (CSV),
+  sortear todos os estratos de uma vez.
+- **Desempenho**: listas grandes renderizadas sob demanda (rolagem virtual) e testes com um
+  levantamento sintético de 500 estratos.
 
 ## 4. Nova arquitetura de informação
 
@@ -225,7 +257,7 @@ Layout espelhando o **Resumo do Boletim de Campo**, um estrato por vez:
 | **0 — Correções e validação** | Corrigir o que gera dado errado e ouvir usuários | U1, U2, U3, U10, idioma pt-BR, grafia, manifest PWA duplicado 8× no `index.html` e no `angular.json`; entrevistas com 3–5 coordenadores (seção 2) |
 | **1 — Jornada** | Estrutura de etapas | Início com status e "continuar", stepper, cadastro com busca de município e definição LIRAa/LIA |
 | **2 — Plano e sorteio** | Etapas 2 e 3 | Estratos com cálculo ao vivo, bairros em linha, sorteio travado, chips, compartilhar; depende das correções da calculadora ([situação](../specs/dominio/situacao-calculadora.md)) |
-| **3 — Consolidado e entrega** | Etapas 4, 5 e 6 | Consolidado espelhando o boletim, crítica inline, revisão, **arquivo `.lira`/`.lia`** |
+| **3 — Consolidado e entrega** | Etapas 4, 5 e 6 | Consolidado espelhando o boletim, crítica inline, revisão, **arquivo `.lira`/`.lia`**; telas da jornada adaptadas ao volume real (U16, seção 3.1), começando pelo plano amostral e pelos bairros e sorteio |
 | **3b — Mapa de risco** | Visão dos gestores | Mapa coroplético por município, por UF e ciclo, com malha do IBGE simplificada em cache ([ADR-0013](../adr/0013-mapa-de-risco-por-municipio.md)) |
 | **4 — Campo digital** (opcional) | Agente registra no celular | Boletim de campo por quarteirão, consolidação automática; só se a Fase 0 confirmar a demanda |
 

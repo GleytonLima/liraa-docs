@@ -22,7 +22,7 @@ Fase 1 (2026-11-28): **U4, U6, U13 e U14 resolvidos** pela jornada
 manifest PWA sem duplicação. U13 em parte: o tipo LIRAa/LIA aparece, mas o LIA ainda usa estratos.
 Fase 2 (2026-11-28): **U5, U7, U8, U9 e U12 resolvidos** pelas telas de plano amostral e de
 bairros e sorteio ([spec](../specs/funcionalidades/plano-e-sorteio.md)), com a calculadora 0.0.4
-publicada. Seguem abertos U11 e U15.
+publicada. Seguem abertos U11, U15 e U16.
 
 ## Usabilidade
 
@@ -43,6 +43,7 @@ publicada. Seguem abertos U11 e U15.
 | U13 | O app não indica o tipo do levantamento (LIRAa ou LIA), e o LIA segue o fluxo de estratos e sorteio que não se aplica a ele (RN-TIPO-002). | 🟡 Moderado | Mostrar o tipo assim que o total de imóveis é digitado e adaptar o fluxo. |
 | U14 | A tela inicial vazia não explica nada: só "Buscar Levantamento" e um botão no canto. | 🟢 Menor | Estado vazio com explicação e botão principal. |
 | U15 | Os dados ficam só no aparelho e não há aviso, backup nem indicação de sincronização. | 🟡 Moderado | Indicador "salvo neste aparelho", exportar e importar backup. |
+| U16 | As telas não escalam com **muitos registros**. Com 44 estratos (achado de 2026-11-28, no PC a 1366 × 850), o plano amostral vira uma página de cerca de 3.200 px: a lista de estratos ocupa 2.700 px, o detalhe do estrato fica parado no topo enquanto o item escolhido está lá embaixo, e o botão "Adicionar estrato", os totais e a barra do Wizard só aparecem depois de rolar tudo. Na tela de bairros e sorteio, as 44 abas de estrato somam 5.268 px numa faixa de 868 px. Uma capital tem 100 a 500 estratos (de 8.100 a 12.000 imóveis cada, RN-AMO-008). | 🟡 Moderado | Projetar todas as listas para o volume real (ver [plano, seção 3.1](plano-experiencia.md#31-volume-real-de-dados)). |
 
 ## Hierarquia visual
 

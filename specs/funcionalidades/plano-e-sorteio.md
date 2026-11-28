@@ -16,12 +16,13 @@
   no quarteirão (50% ou 20%), quarteirões da amostra, % de quarteirões e intervalo
   (RN-AMO-001 a 006).
 - Alerta não bloqueante de composição (RN-AMO-008).
-- Rodapé com o total do município: estratos, imóveis programados e quarteirões da amostra.
+- Rodapé com o total do município (proposta de mover para o topo em [volume](volume.md) F-VOL-003): estratos, imóveis programados e quarteirões da amostra.
 - Adicionar e remover estrato; remover pede confirmação se o estrato já tiver bairros ou sorteio.
 
 ## F-SOR-001 — Tela de bairros e sorteio (etapa 3)
 
-- Abas por estrato. Para o estrato escolhido, o resumo do plano (F-PLA-001) e a tabela de bairros
+- Abas por estrato (**proposta de troca** por lista e detalhe em [volume](volume.md) F-VOL-003).
+  Para o estrato escolhido, o resumo do plano (F-PLA-001) e a tabela de bairros
   **editável em linha**: nome e quarteirões, na ordem do sorteio.
 - Reordenar bairros (subir e descer), porque a ordem muda o sorteio contínuo (RN-SOR-003).
 - **Colar lista de bairros**: uma linha por bairro, `nome;quarteirões` ou `nome<TAB>quarteirões`
