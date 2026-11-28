@@ -1,0 +1,62 @@
+# Funcionalidade: API de envios no DynamoDB
+
+- **Status:** Implementada no `liraa-backend-serverless` e no `liraa-app` (2026-11-28); ainda não publicada na AWS.
+- **Base:** [ADR-0014](../../adr/0014-dynamodb-no-lugar-do-mongodb-atlas.md) (DynamoDB no lugar do
+  MongoDB Atlas); [ADR-0013](../../adr/0013-mapa-de-risco-por-municipio.md) (mapa por município).
+- **Contrato:** `liraa-backend-serverless/infra/openapi.yaml`.
+
+## F-API-001 — Gravar um envio
+
+A Lambda de processamento recebe o envio já validado (fila SQS) e grava:
+
+- o **envio** com um id novo, o registro, os dados de recebimento e o resumo (índices,
+  classificações, criadouros, ponto do município). Datas ficam como texto ISO 8601;
+- o **resumo atual do ciclo** do município (`MAPA#<ano>`), só se o envio for o mais recente do
+  município naquele ano (pela data de início do período). Um envio mais antigo que chegue depois
+  não substitui um mais novo.
+
+**Critérios de aceite:**
+
+1. Dois envios do mesmo município e ano, gravados fora de ordem, deixam no `MAPA#<ano>` o de
+   período mais recente.
+2. Datas do resumo são gravadas como texto, não como objeto `Date`.
+
+## F-API-002 — Listar envios (área administrativa)
+
+`GET /liraa` (grupo `admin-group`), com os filtros:
+
+| Parâmetro | Uso |
+|---|---|
+| `municipio_ibge` | Envios de um município (tem prioridade sobre a UF) |
+| `municipio_uf` | Envios de uma UF |
+| `periodo_inicio`, `periodo_fim` | Intervalo da data de início do período (`AAAA-MM-DD`); sem eles, o ano atual |
+| `sort` | `periodo_inicio` (crescente) ou `-periodo_inicio` (decrescente, padrão) |
+| `limit` | Itens por página, de 1 a 100 (padrão 10) |
+| `cursor` | Valor devolvido pela página anterior, para buscar a seguinte |
+
+Resposta: `{ "results": [...], "limit": 10, "cursor": "..." | null }`. Cada item tem `_id`, que é
+o id usado para apagar. `cursor` nulo quer dizer que não há mais páginas. **Não há total nem
+`offset`**: o DynamoDB não conta sem ler os itens (ADR-0014).
+
+Sem UF nem município, a lista percorre os anos do intervalo, um por vez, na ordem pedida.
+
+**Critérios de aceite:**
+
+1. Com `limit=2` e 5 envios, três chamadas seguindo o `cursor` devolvem 2, 2 e 1 envios, e a
+   última traz `cursor` nulo.
+2. Um intervalo de 2023 a 2024 sem UF lista os envios dos dois anos, em ordem.
+3. `cursor` inválido responde 400.
+
+## F-API-003 — Apagar um envio
+
+`DELETE /liraa/{id}` (grupo `admin-group`), com o `_id` do envio no formato `<ibge>.<periodo_inicio>.<uuid>`. Se o envio apagado era o do `MAPA#<ano>` do
+município, o resumo passa a ser o do envio mais recente que sobrou naquele ano, ou some se não
+sobrar nenhum.
+
+**Critério de aceite:** apagar o envio mais recente de um município faz o `MAPA#<ano>` apontar
+para o anterior.
+
+## F-API-004 — Lista da área administrativa no app
+
+A tela `levantamentos/admin` troca as páginas "Anterior / Próxima" por **"Carregar mais"**, que
+acrescenta a página seguinte à lista. Mudar um filtro recomeça a lista.
