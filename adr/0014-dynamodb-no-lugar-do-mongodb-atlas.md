@@ -1,6 +1,6 @@
 # ADR-0014: Trocar o MongoDB Atlas pelo Amazon DynamoDB
 
-- **Status:** Proposta
+- **Status:** Aceita
 - **Data:** 2026-11-28
 - **Decisores:** Gleyton Lima
 - **Tipo:** Nova
@@ -105,7 +105,7 @@ Uma tabela só, com chaves desenhadas a partir das consultas acima:
   4. Trocar a paginação da API (`offset` por `cursor`) e da tela de administração.
   5. Não há dados a migrar: o banco do Atlas está vazio desde a pausa. Se houver envios até a
      troca, exportá-los do Atlas e regravá-los com um script único.
-  6. Marcar a [ADR-0006](0006-mongodb-atlas-e-charts.md) como substituída por esta.
+  6. Marcar a [ADR-0006](0006-mongodb-atlas-e-charts.md) como substituída por esta (feito na aceitação).
 
 ## Referências
 

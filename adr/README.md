@@ -13,7 +13,7 @@ contexto reconstruído a partir do TCC e do código.
 | [0003](0003-app-ionic-angular-offline-first.md) | App em Ionic + Angular + Capacitor, offline-first | Aceita | Retroativa |
 | [0004](0004-regras-de-calculo-em-biblioteca-separada.md) | Isolar as regras de cálculo numa biblioteca TypeScript | Aceita | Retroativa |
 | [0005](0005-backend-serverless-na-aws.md) | Backend serverless na AWS no lugar de Spring Boot + PostgreSQL | Aceita | Retroativa |
-| [0006](0006-mongodb-atlas-e-charts.md) | MongoDB Atlas como banco e MongoDB Charts para dashboards | Aceita | Retroativa |
+| [0006](0006-mongodb-atlas-e-charts.md) | MongoDB Atlas como banco e MongoDB Charts para dashboards | Substituída por [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Retroativa |
 | [0007](0007-autenticacao-com-cognito.md) | Autenticação com Amazon Cognito | Aceita | Retroativa |
 | [0008](0008-complementar-conta-ovos-e-sistema-oficial.md) | Complementar o Conta Ovos e o Sistema LIRAa/LIA | **Proposta** | Nova |
 | [0009](0009-sistema-oficial-como-oraculo-das-regras.md) | Usar o Sistema LIRAa/LIA oficial como referência das regras | Aceita | Nova |
@@ -21,4 +21,4 @@ contexto reconstruído a partir do TCC e do código.
 | [0011](0011-pc-como-alvo-principal-pwa.md) | Navegador do PC como alvo principal, distribuído como PWA | Aceita | Nova |
 | [0012](0012-padrao-digital-de-governo-sem-marca-govbr.md) | Seguir o Padrão Digital de Governo, sem usar a marca gov.br | Aceita | Nova |
 | [0013](0013-mapa-de-risco-por-municipio.md) | Mapa de risco por município, sem mapa de quarteirões | Aceita | Nova |
-| [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Trocar o MongoDB Atlas pelo Amazon DynamoDB | **Proposta** | Nova |
+| [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Trocar o MongoDB Atlas pelo Amazon DynamoDB | Aceita | Nova |

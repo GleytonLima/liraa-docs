@@ -1,6 +1,6 @@
 # ADR-0006: MongoDB Atlas como banco e MongoDB Charts para dashboards
 
-- **Status:** Aceita
+- **Status:** Substituída por [ADR-0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md)
 - **Data:** 2023–2024 (registrada em 2026-11-28)
 - **Decisores:** Gleyton Lima
 - **Tipo:** Retroativa
