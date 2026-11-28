@@ -4,6 +4,10 @@ Comparação, feita em 2026-11-28, entre [regras-negocio.md](regras-negocio.md) 
 `liraa-calculadora-typescript` versão 0.0.3 (commit de 2023-04-28). Serve de backlog para alinhar a
 implementação às specs. Atualize esta tabela quando uma divergência for resolvida.
 
+**Atualização (2026-11-28, Fase 0):** a versão **0.0.4** resolve RN-GER-003 e implementa
+RN-CON-001 a RN-CON-003. Ela está commitada, mas **ainda não publicada no npm**; o `liraa-app`
+continua na 0.0.3 e usa uma cópia provisória da crítica (`registro-critica.ts`).
+
 Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 
 ## Divergências que mudam resultados
@@ -17,8 +21,7 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | RN-SOR-003 | ⚠️ | Exclui a posição igual ao número de quarteirões do bairro (`<` em vez de `<=`). | `functions.ts:126` |
 | RN-SOR-003 | ⚠️ | Arredonda as posições em vez de truncar. | `functions.ts:127` |
 | RN-IND-004 | ⚠️ | Perda calculada mesmo com inspecionados ≥ programados: negativa ou `NaN`. | `models.ts:568-573` |
-| RN-GER-003 | ⚠️ | IIP e IB com 0 inspecionados e algum positivo dão `Infinity`. | `functions.ts:22-23`, `functions.ts:31-32` |
-| RN-IND-007 | ⚠️ | % de estratos por faixa sem arredondamento. | `functions.ts:46`, `52`, `58` |
+| RN-IND-007 | ⚠️ | % de estratos por faixa sem arredondamento. | `functions.ts` (`classificarEstratosSegundoIIP`) |
 | RN-TIPO-002 | ⚠️ | Identifica o LIA, mas calcula a amostra como LIRAa: faltam as faixas de 100%, 33% e 20%. | `functions.ts:101-110` |
 | RN-GER-001 | ⚠️ *provável* | `Math.round` sobre ponto flutuante binário pode errar casos `x,5` (ex.: `1,005`). | `functions.ts:71-74` |
 
@@ -26,6 +29,8 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 
 | Regra | Onde |
 |---|---|
+| RN-GER-003 | `functions.ts` (`calcularIIP`, `calcularIB`, `classificarEstratosSegundoIIP`), `models.ts` (`Execucao.calcularIIP`) — versão 0.0.4 |
+| RN-CON-001 a RN-CON-003 | `critica.ts` (`criticarDadosCampo`) — versão 0.0.4 |
 | RN-TIPO-001 | `functions.ts:101-110` |
 | RN-AMO-001, RN-AMO-002 | `functions.ts:151-156`, `181-190` |
 | RN-AMO-004 a RN-AMO-006 | `functions.ts:181-190`, `198-201`, `222-225` |
@@ -39,7 +44,6 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | Regra | Observação |
 |---|---|
 | RN-SOR-002, RN-SOR-004, RN-SOR-005 | Número de bairros, "Não levantar" e conferência do estrato |
-| RN-CON-002, RN-CON-003 | Crítica dos dados de campo |
 | RN-IND-005 | % de imóveis positivos por tipo. O PDF imprime contagens absolutas sob o cabeçalho "(%)" (`models.ts:822-825`). |
 | RN-IND-008 | Estatística dos estratos |
 | RN-ARQ-001 a RN-ARQ-004 | Geração dos arquivos `.lira` e `.lia` |

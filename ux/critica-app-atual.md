@@ -12,6 +12,11 @@ noção de etapa, com rótulos cortados e campos que não guiam o preenchimento.
 transformar o levantamento numa **jornada guiada**, com uma tela inteira por etapa e validação no
 momento do preenchimento.
 
+## Situação
+
+Fase 0 (2026-11-28): **U1, U2, U3 e U10 corrigidos** no `liraa-app` e na calculadora 0.0.4, junto
+com a grafia de *Aedes aegypti*/*albopictus*. Os demais itens seguem abertos.
+
 ## Usabilidade
 
 | # | Achado | Severidade | Recomendação |
