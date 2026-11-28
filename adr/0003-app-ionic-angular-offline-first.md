@@ -4,6 +4,7 @@
 - **Data:** 2023 (registrada em 2026-11-28)
 - **Decisores:** Gleyton Lima
 - **Tipo:** Retroativa
+- **Alterada por:** [ADR-0011](0011-pc-como-alvo-principal-pwa.md) (prioridade de dispositivo)
 
 ## Contexto
 

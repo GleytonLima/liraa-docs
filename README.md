@@ -15,6 +15,7 @@ pós-graduação em Desenvolvimento Web Full Stack da PUC Minas (2024).
 | [`specs/`](specs/README.md) | Especificações e regras de negócio (`RN-*`). Fonte de verdade do comportamento. |
 | [`adr/`](adr/README.md) | Decisões de arquitetura, incluindo as retroativas do TCC. |
 | [`engenharia-reversa/`](engenharia-reversa/) | Evidências extraídas do Sistema LIRAa/LIA oficial. |
+| [`ux/`](ux/) | Crítica do app atual e plano de experiência. |
 | [`diagramas/`](diagramas/) | Diagramas PlantUML (classes, casos de uso, backend). |
 
 ## Repositórios
