@@ -7,6 +7,9 @@ implementação às specs. Atualize esta tabela quando uma divergência for reso
 **Atualização (2026-11-28):** a versão **0.0.4**, publicada no npm e usada pelo `liraa-app`,
 resolve RN-GER-003, RN-TIPO-002, RN-CON-001 a 003, RN-AMO-003, RN-AMO-008 e RN-SOR-001 a 005.
 
+**Atualização (2026-11-28):** a versão **0.0.5** (ainda não publicada no npm) gera os arquivos
+`.lira` e `.lia` (RN-ARQ-001 a 005, `arquivos-svs.ts`).
+
 Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 
 ## Divergências que mudam resultados
@@ -14,7 +17,6 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | Regra | Situação | O que a calculadora faz | Onde |
 |---|---|---|---|
 | RN-IND-004 | ⚠️ | Perda calculada mesmo com inspecionados ≥ programados: negativa ou `NaN`. | `models.ts:568-573` |
-| RN-IND-007 | ⚠️ | % de estratos por faixa sem arredondamento. | `functions.ts` (`classificarEstratosSegundoIIP`) |
 | RN-TIPO-002 | ⚠️ | `calcularAmostraLIA` (100%, 33%, 20%) existe na 0.0.4; o fluxo do LIA ainda usa estratos no app. | `functions.ts` (`calcularAmostraLIA`) |
 | RN-GER-001 | ⚠️ *provável* | `Math.round` sobre ponto flutuante binário pode errar casos `x,5` (ex.: `1,005`). | `functions.ts:71-74` |
 
@@ -28,6 +30,8 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | RN-SOR-001 | `calcularQuarteiraoInicial` (inteiro uniforme, ADR-0010) — 0.0.4 |
 | RN-SOR-003, RN-SOR-004 | `calcularBairrosAmostra` (contínuo, truncado, inclui = Q, "Não levantar") — 0.0.4 |
 | RN-SOR-005, RN-AMO-008 | `conferirEstrato`, `alertasComposicaoEstrato` — 0.0.4 |
+| RN-IND-007 (% por faixa) | O resumo leva o % sem arredondar; o app mostra 1 casa e o `.lira` grava 2 casas, como o oficial (ADR-0010) — 0.0.5 |
+| RN-ARQ-001 a RN-ARQ-005 | `arquivos-svs.ts` (`gerarLinhasArquivoLira`, `gerarLinhasArquivoLia`, `codificarArquivoSVS`, `nomeArquivoSVS`, `formatarNumeroSVS`, `codigoIBGESeisDigitos`) — 0.0.5 |
 | RN-TIPO-001 | `functions.ts:101-110` |
 | RN-AMO-001, RN-AMO-002 | `functions.ts:151-156`, `181-190` |
 | RN-AMO-004 a RN-AMO-006 | `functions.ts:181-190`, `198-201`, `222-225` |
@@ -43,7 +47,6 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | RN-SOR-002 | Pergunta do número de bairros: substituída pela lista editável de bairros (Fase 2) |
 | RN-IND-005 | % de imóveis positivos por tipo. O PDF imprime contagens absolutas sob o cabeçalho "(%)" (`models.ts:822-825`). |
 | RN-IND-008 | Estatística dos estratos |
-| RN-ARQ-001 a RN-ARQ-004 | Geração dos arquivos `.lira` e `.lia` |
 | RN-NEC-001 a RN-NEC-003 | Planejamento de necessidades (fora do escopo do TCC) |
 
 ## Outros

@@ -21,7 +21,7 @@ O levantamento LIRAa tem 6 etapas, nesta ordem:
 | 3 | Bairros e sorteio | `levantamentos/sorteio/:id` |
 | 4 | Consolidado | `levantamentos/registrar/:id` |
 | 5 | Revisão | resumo do levantamento (modal de envio) |
-| 6 | Entrega | envio ao servidor |
+| 6 | Entrega | arquivo `.lira`/`.lia` e envio ao servidor (modal de revisão) |
 
 Na Fase 1 algumas etapas dividem a mesma tela; as Fases 2 e 3 separam as telas.
 
@@ -37,7 +37,7 @@ Cada etapa está em uma das situações: **Não iniciada**, **Em andamento**, **
 | 3 Bairros e sorteio | todo estrato tem bairros e sorteio válido (F-SOR-002) | algum estrato tem bairros | algum sorteio está desatualizado |
 | 4 Consolidado | todo estrato tem dados de campo sem crítica (RN-CON) | algum estrato tem dados de campo | algum estrato com dados tem crítica |
 | 5 Revisão | o consolidado está concluído | — | — |
-| 6 Entrega | o levantamento foi enviado com sucesso (data de envio registrada) | — | — |
+| 6 Entrega | o arquivo `.lira`/`.lia` foi baixado com os dados atuais, ou o levantamento foi enviado com sucesso (data de envio registrada) ([arquivos](arquivos-svs.md) F-ARQ-004) | o arquivo baixado ficou desatualizado | — |
 
 Uma etapa só pode ficar concluída se as anteriores estiverem concluídas; se não estiverem, ela
 mostra a sua situação própria, mas não "Concluída".
@@ -76,7 +76,8 @@ estreita, uma faixa horizontal rolável no topo.
 ## F-JOR-007 — Data de envio
 
 Ao enviar com sucesso, o app grava no levantamento local a data e hora do envio, usada por
-F-JOR-002 e F-JOR-003.
+F-JOR-002 e F-JOR-003. Ao baixar o arquivo para a vigilância, grava também a data e as linhas do
+arquivo (`arquivoSVS`), para saber se ele ficou desatualizado ([arquivos](arquivos-svs.md) F-ARQ-004).
 
 ## F-JOR-008 — Barra de navegação do Wizard
 
@@ -94,4 +95,5 @@ Segue o componente [Wizard do Padrão Digital](https://www.gov.br/ds/components/
 ## Fora do escopo da Fase 1
 
 Separar as telas por etapa, revisão própria, geração do `.lira`/`.lia`, fluxo do LIA sem estratos,
-ciclo do levantamento.
+ciclo do levantamento. Os arquivos estão em [arquivos para a vigilância](arquivos-svs.md) e o LIA em
+[fluxo do LIA](fluxo-lia.md) (propostas).

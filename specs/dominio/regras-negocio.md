@@ -331,7 +331,8 @@ Contagem de estratos por faixa de risco (RN-IND-006): `N_faixa` e
 
 - **Fonte:** SIS (`SpeedButton29Click`). **Certeza:** confirmado.
 - **Observação:** o programa oficial formata `%_faixa` com 2 casas por um provável erro de
-  digitação (`'%1f'`); o LIRAa App usa 1 casa.
+  digitação (`'%1f'`); o LIRAa App usa 1 casa **nas telas**. No arquivo `.lira` (RN-ARQ-001) o
+  app mantém as 2 casas, porque o arquivo segue o oficial (ADR-0010).
 
 ### RN-IND-008 — Estatística dos estratos
 
@@ -411,6 +412,14 @@ Igual ao `.lira` **sem as 6 linhas de risco**:
 | 25–32 | vazias |
 
 - **Fonte:** SIS (`TFormLIA.Button7Click`). **Certeza:** confirmado.
+
+### RN-ARQ-005 — Código IBGE no arquivo
+
+O código do município vai com **6 dígitos**, sem o dígito verificador: com 7 dígitos,
+`trunc(código / 10)` (ex.: `1300029` → `130002`).
+
+- **Fonte:** exemplo real `Alvarães-AM.lira` (`130002`) e cadastro de municípios do app
+  (`1300029`). **Certeza:** confirmado para o exemplo.
 
 ---
 
