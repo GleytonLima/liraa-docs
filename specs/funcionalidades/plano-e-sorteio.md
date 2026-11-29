@@ -47,7 +47,8 @@
   **"Não levantar"** (RN-SOR-004).
 - **Compartilhar** a lista em texto (por bairro), usando o compartilhamento do sistema quando houver
   e, se não houver, copiando para a área de transferência.
-- **Baixar PDF** (relatório já existente na calculadora).
+- **Baixar relação** e **Baixar folha de campo**, para o estrato atual ou todos os sorteados
+  ([impressos do sorteio](impressos-do-sorteio.md) F-IMP-001 a F-IMP-004).
 
 ## Fora do escopo da Fase 2
 
