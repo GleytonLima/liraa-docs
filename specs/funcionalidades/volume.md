@@ -125,8 +125,10 @@ filtros (F-VOL-004) e as contagens. Quando mais de uma condição vale, ganha a 
   etapas, a faixa de totais, o topo da lista, o cabeçalho do detalhe e a barra de navegação ficam
   sempre à vista. O que não cabe rola dentro da sua coluna.
 - No topo da coluna da lista: busca e filtros (F-VOL-004) e, **só na etapa 2**, "Adicionar estrato".
-- No cabeçalho do detalhe: "Estrato 12 de 44" (número do estrato e total de estratos), botões
-  **anterior** e **próximo** e, na etapa 2, "Remover estrato".
+- No cabeçalho do detalhe: "Estrato 12 de 44" (número do estrato e total de estratos) e os botões
+  **‹ Anterior** e **Próximo ›**, no formato de paginação (setas para a esquerda e a direita; setas
+  para cima e para baixo leriam como "mover"). Na etapa 2, **"Remover estrato N"** fica no fim do
+  cartão do estrato, longe da navegação.
 - A largura de 900 px é a da janela do navegador. Com o menu lateral fixo aberto, a área do
   conteúdo é menor; o layout em duas colunas continua.
 
