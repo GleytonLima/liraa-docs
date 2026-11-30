@@ -7,8 +7,12 @@ implementação às specs. Atualize esta tabela quando uma divergência for reso
 **Atualização (2026-11-28):** a versão **0.0.4**, publicada no npm e usada pelo `liraa-app`,
 resolve RN-GER-003, RN-TIPO-002, RN-CON-001 a 003, RN-AMO-003, RN-AMO-008 e RN-SOR-001 a 005.
 
-**Atualização (2026-11-28):** a versão **0.0.5** (ainda não publicada no npm) gera os arquivos
+**Atualização (2026-11-28):** a versão **0.0.5** (publicada no npm em 2026-11-30) gera os arquivos
 `.lira` e `.lia` (RN-ARQ-001 a 005, `arquivos-svs.ts`).
+
+**Atualização (2026-11-30):** a versão **0.0.6** (ainda não publicada no npm) traz o fluxo do LIA
+(`lia.ts`: `calcularIndicesLIA`; `LevantamentoResumo.gerarLevantamentoResumoLIA`), o risco pelo IIP
+em uma função só (`classificarRiscoIIP`) e a perda de RN-IND-004.
 
 Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 
@@ -16,8 +20,6 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 
 | Regra | Situação | O que a calculadora faz | Onde |
 |---|---|---|---|
-| RN-IND-004 | ⚠️ | Perda calculada mesmo com inspecionados ≥ programados: negativa ou `NaN`. | `models.ts:568-573` |
-| RN-TIPO-002 | ⚠️ | `calcularAmostraLIA` (100%, 33%, 20%) existe na 0.0.4; o fluxo do LIA ainda usa estratos no app. | `functions.ts` (`calcularAmostraLIA`) |
 | RN-GER-001 | ⚠️ *provável* | `Math.round` sobre ponto flutuante binário pode errar casos `x,5` (ex.: `1,005`). | `functions.ts:71-74` |
 
 ## Conforme
@@ -32,12 +34,15 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | RN-SOR-005, RN-AMO-008 | `conferirEstrato`, `alertasComposicaoEstrato` — 0.0.4 |
 | RN-IND-007 (% por faixa) | O resumo leva o % sem arredondar; o app mostra 1 casa e o `.lira` grava 2 casas, como o oficial (ADR-0010) — 0.0.5 |
 | RN-ARQ-001 a RN-ARQ-005 | `arquivos-svs.ts` (`gerarLinhasArquivoLira`, `gerarLinhasArquivoLia`, `codificarArquivoSVS`, `nomeArquivoSVS`, `formatarNumeroSVS`, `codigoIBGESeisDigitos`) — 0.0.5 |
+| RN-TIPO-002 | `calcularAmostraLIA` (0.0.4); `calcularIndicesLIA` e `gerarLevantamentoResumoLIA`, sem estratos (fluxo do LIA) — 0.0.6 |
+| RN-IND-004 | `RelatorioIndice.calcularPercentualPerda`: vazia (nula) quando inspecionados ≥ programados, nos dois tipos — 0.0.6 |
+| RN-IND-005 (LIA) | `calcularIndicesLIA` (`percentuaisPositivos`) — 0.0.6 |
 | RN-TIPO-001 | `functions.ts:101-110` |
 | RN-AMO-001, RN-AMO-002 | `functions.ts:151-156`, `181-190` |
 | RN-AMO-004 a RN-AMO-006 | `functions.ts:181-190`, `198-201`, `222-225` |
 | RN-IND-001, RN-IND-002 (exceto denominador zero) | `functions.ts:22-32` |
 | RN-IND-003 | `functions.ts:81-92` |
-| RN-IND-006 | `functions.ts:40-42` (equivalente, pois o IIP já chega arredondado a 1 casa) |
+| RN-IND-006 | `classificarRiscoIIP` (arredonda antes de comparar, RN-GER-002), usada por `classificarEstratosSegundoIIP` e pelo risco do município no LIA — 0.0.6 |
 | RN-IND-007 (IIP e IB municipais) | `models.ts:718-730` |
 
 ## Não implementado
@@ -45,7 +50,7 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | Regra | Observação |
 |---|---|
 | RN-SOR-002 | Pergunta do número de bairros: substituída pela lista editável de bairros (Fase 2) |
-| RN-IND-005 | % de imóveis positivos por tipo. O PDF imprime contagens absolutas sob o cabeçalho "(%)" (`models.ts:822-825`). |
+| RN-IND-005 (LIRAa) | % de imóveis positivos por tipo. O PDF imprime contagens absolutas sob o cabeçalho "(%)" (`models.ts:822-825`). No LIA já está implementada (0.0.6). |
 | RN-IND-008 | Estatística dos estratos |
 | RN-NEC-001 a RN-NEC-003 | Planejamento de necessidades (fora do escopo do TCC) |
 

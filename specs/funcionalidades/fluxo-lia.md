@@ -1,7 +1,7 @@
 # Funcionalidade: fluxo do LIA (sem estratos nem sorteio)
 
-- **Status:** Aprovada (2026-11-28; revisada com EGM), a implementar depois dos
-  [arquivos](arquivos-svs.md).
+- **Status:** Implementada (2026-11-30) na calculadora 0.0.6, ainda não publicada no npm, e no
+  `liraa-app`. Aprovada em 2026-11-28 (revisada com EGM).
 - **Depende de:** [arquivos para a vigilância](arquivos-svs.md) (gerador do `.lia`, `salvarArquivo`,
   regra da Entrega).
 - **Base:** [jornada](jornada.md) ("Fora do escopo da Fase 1: … fluxo do LIA sem estratos");
@@ -34,8 +34,8 @@ jornada tem 4 etapas:
 |---|---|---|
 | Cadastro | `levantamentos/gerenciar/:id` | município (nome, UF e IBGE, de `estados.json`), início e fim do período e total de imóveis (1 a 1.999) preenchidos |
 | Consolidado | `levantamentos/registrar/:id` | os 13 campos de dados de campo preenchidos (`CAMPOS_DADOS_CAMPO`, zero conta como preenchido) e `criticarDadosCampo` sem pendências |
-| Revisão | modal de envio | o consolidado está concluído (a revisão só mostra; não tem condição própria) |
-| Entrega | modal de envio | como em [arquivos](arquivos-svs.md) F-ARQ-004: arquivo `.lia` gerado com os dados atuais, ou envio ao servidor feito **como LIA** |
+| Revisão | `levantamentos/revisao/:id` | o usuário avançou pela revisão com os dados atuais ([jornada](jornada.md) F-JOR-009) |
+| Entrega | `levantamentos/entrega/:id` | como em [arquivos](arquivos-svs.md) F-ARQ-004: arquivo `.lia` gerado com os dados atuais, ou envio ao servidor feito **como LIA** |
 
 - O LIRAa continua com as 6 etapas de F-JOR-001.
 - A regra de F-JOR-002 vale igual: uma etapa só fica concluída se as anteriores estiverem.
@@ -53,12 +53,15 @@ jornada tem 4 etapas:
 - Abrir `plano/:id` ou `sorteio/:id` de um LIA: um guarda de rota redireciona para
   `levantamentos/gerenciar/:id` com `replaceUrl`, sem aviso. Se o levantamento não existir, vale o
   comportamento de hoje (volta à lista).
+- Ao salvar, o cadastro informa o tipo novo na própria navegação: a gravação chega ao store depois
+  da navegação, e o guarda leria o tipo antigo (LIA → LIRAa voltaria ao cadastro).
 
 **Critérios de aceite:**
 
 1. Um levantamento com 1.000 imóveis mostra 4 etapas; "Avançar" no cadastro abre o consolidado.
 2. Abrir `levantamentos/plano/:id` desse levantamento abre o cadastro.
-3. Com o consolidado concluído e nada enviado, o próximo passo é "Continuar: revisão".
+3. Com o consolidado concluído e a revisão não feita, o próximo passo é "Continuar: revisão"
+   (a Revisão ganhou tela e condição próprias em F-JOR-009).
 
 ## F-LIA-002 — Amostra no cadastro
 
@@ -121,9 +124,9 @@ município**:
 
 ## F-LIA-004 — Revisão e envio do LIA
 
-- A revisão (modal de envio) mostra para o LIA: tipo e percentual, imóveis programados e
+- A revisão (tela de Revisão, F-JOR-009) mostra para o LIA: tipo e percentual, imóveis programados e
   inspecionados, IIP e IB das duas espécies, ITR e o risco do município. Não mostra estratos por
-  risco. Tem o botão **"Baixar arquivo .lia"** ([arquivos](arquivos-svs.md) F-ARQ-004).
+  risco. A Entrega tem o botão **"Baixar arquivo .lia"** ([arquivos](arquivos-svs.md) F-ARQ-004).
 - **Envio:** mesmo contrato de hoje ([API de envios](api-envios.md)), com `tipo: "LIA"` e
   `classificacoes_estrato_iip_aegypti: []`. **Nenhum campo novo:** o risco do município é derivado
   do `iip_aegypti` (RN-IND-006) por quem precisar dele, e o mapa já se colore pelo IIP (ADR-0013).

@@ -1,7 +1,7 @@
 # Funcionalidade: arquivos para a vigilância (.lira e .lia)
 
-- **Status:** Implementada (2026-11-28) na calculadora 0.0.5, ainda não publicada no npm, e no
-  `liraa-app`. Faltam a publicação e a comparação com o programa oficial (questões em aberto).
+- **Status:** Implementada (2026-11-28) na calculadora 0.0.5, publicada no npm em 2026-11-30, e no
+  `liraa-app`. Falta a comparação com o programa oficial (questões em aberto).
 - **Base:** [plano de experiência](../../ux/plano-experiencia.md) seção 5.7 (Entrega: o arquivo é "a
   entrega obrigatória", o envio ao servidor é opcional); [jornada](jornada.md) F-JOR-001, F-JOR-002
   e F-JOR-007; [ADR-0004](../../adr/0004-regras-de-calculo-em-biblioteca-separada.md) (regras na
@@ -123,7 +123,8 @@ comparação com o programa oficial.
 
 ## F-ARQ-004 — Baixar o arquivo e concluir a entrega
 
-- **Onde:** na revisão (o modal de envio), o botão **"Baixar arquivo .lira"** (no LIA, **"Baixar
+- **Onde:** na tela de Entrega ([jornada](jornada.md) F-JOR-009; antes, o modal de envio), o
+  botão **"Baixar arquivo .lira"** (no LIA, **"Baixar
   arquivo .lia"**), antes de **"Enviar ao servidor"**. Texto de ajuda: "Arquivo no formato do
   programa oficial, para entregar à vigilância estadual. Não precisa de internet."
 - **Prévia:** abaixo do botão, **"Ver conteúdo do arquivo"** abre as 32 linhas numeradas (seção 5.7

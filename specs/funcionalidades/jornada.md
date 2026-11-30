@@ -12,7 +12,8 @@ O usuário sempre sabe em que etapa está cada levantamento, o que falta e qual 
 
 ## F-JOR-001 — Etapas
 
-O levantamento LIRAa tem 6 etapas, nesta ordem:
+O levantamento LIRAa tem 6 etapas, nesta ordem (o LIA tem 4: Cadastro, Consolidado, Revisão e
+Entrega, sem plano amostral nem sorteio — [fluxo do LIA](fluxo-lia.md) F-LIA-001):
 
 | # | Etapa | Tela na Fase 1 |
 |---|---|---|
@@ -20,8 +21,8 @@ O levantamento LIRAa tem 6 etapas, nesta ordem:
 | 2 | Plano amostral | `levantamentos/plano/:id` (desde a Fase 2) |
 | 3 | Bairros e sorteio | `levantamentos/sorteio/:id` |
 | 4 | Consolidado | `levantamentos/registrar/:id` |
-| 5 | Revisão | resumo do levantamento (modal de envio) |
-| 6 | Entrega | arquivo `.lira`/`.lia` e envio ao servidor (modal de revisão) |
+| 5 | Revisão | `levantamentos/revisao/:id` (F-JOR-009) |
+| 6 | Entrega | `levantamentos/entrega/:id`: arquivo `.lira`/`.lia` e envio ao servidor (F-JOR-009) |
 
 Na Fase 1 algumas etapas dividem a mesma tela; as Fases 2 e 3 separam as telas.
 
@@ -36,16 +37,20 @@ Cada etapa está em uma das situações: **Não iniciada**, **Em andamento**, **
 | 2 Plano amostral | há ao menos 1 estrato e todos têm imóveis > 0 e quarteirões > 0 (digitados; dados antigos usam a soma dos bairros) | há estratos, mas algum incompleto | — |
 | 3 Bairros e sorteio | todo estrato tem bairros e sorteio válido (F-SOR-002) | algum estrato tem bairros | algum sorteio está desatualizado |
 | 4 Consolidado | todo estrato tem dados de campo sem crítica (RN-CON) | algum estrato tem dados de campo | algum estrato com dados tem crítica |
-| 5 Revisão | o consolidado está concluído | — | — |
+| 5 Revisão | o usuário avançou pela revisão e os dados não mudaram desde então (F-JOR-009); ou a entrega já está concluída com os dados atuais | os dados mudaram depois da revisão | — |
 | 6 Entrega | o arquivo `.lira`/`.lia` foi baixado com os dados atuais, ou o levantamento foi enviado com sucesso (data de envio registrada) ([arquivos](arquivos-svs.md) F-ARQ-004) | o arquivo baixado ficou desatualizado | — |
 
 Uma etapa só pode ficar concluída se as anteriores estiverem concluídas; se não estiverem, ela
 mostra a sua situação própria, mas não "Concluída".
 
+O envio só conclui a Entrega se foi feito com o tipo atual (LIRAa ou LIA); envios anteriores a essa
+regra, sem o tipo guardado, continuam valendo ([fluxo do LIA](fluxo-lia.md) F-LIA-004). No LIA, o
+consolidado é um só, do município (F-LIA-001).
+
 ## F-JOR-003 — Próximo passo
 
 O **próximo passo** é a primeira etapa, na ordem, que não está concluída. O texto do botão diz a
-etapa e, no consolidado, o estrato: "Continuar: consolidado do estrato 2 de 4". Levantamento com todas
+etapa e, no consolidado do LIRAa, o estrato: "Continuar: consolidado do estrato 2 de 4". Levantamento com todas
 as etapas concluídas mostra "Enviado em dd/mm/aaaa".
 
 ## F-JOR-004 — Tela inicial
@@ -53,14 +58,15 @@ as etapas concluídas mostra "Enviado em dd/mm/aaaa".
 - Bloco **"Continue de onde parou"** com o levantamento alterado mais recentemente que não foi
   enviado, seu próximo passo e um botão que leva até ele.
 - Cartão por levantamento: **município – UF** em destaque, período, tipo (LIRAa ou LIA), barra de
-  progresso das 6 etapas (cada segmento acessível por texto), situação e botão de próximo passo.
+  progresso das etapas do tipo, 6 no LIRAa e 4 no LIA (cada segmento acessível por texto), situação e botão de próximo passo.
 - **Estado vazio:** explica o que o app faz e oferece "Novo levantamento".
 - Indicação permanente de que os dados ficam **salvos neste aparelho**.
 
 ## F-JOR-005 — Stepper nas telas do levantamento
 
-As telas do levantamento mostram as 6 etapas com número, nome e situação, destacando a atual. Cada
-etapa com tela leva até ela. Em tela larga (≥ 900 px) o stepper é uma coluna lateral; em tela
+As telas do levantamento mostram as etapas do tipo (6 no LIRAa, 4 no LIA) com número, nome e
+situação, destacando a atual. A etapa atual é identificada pelo nome, porque o número muda com o
+tipo. Cada etapa com tela leva até ela. Em tela larga (≥ 900 px) o stepper é uma coluna lateral; em tela
 estreita, uma faixa horizontal rolável no topo.
 
 ## F-JOR-006 — Cadastro com busca de município
@@ -70,13 +76,14 @@ estreita, uma faixa horizontal rolável no topo.
   UF, nome e código.
 - Ao informar o total de imóveis, o app mostra na hora o tipo de levantamento (RN-TIPO-001) e, no
   LIA, o percentual e os imóveis programados (RN-TIPO-002).
-- Na Fase 1 o fluxo do LIA continua usando estratos; o app avisa que o fluxo próprio do LIA (sem
-  estratos) vem numa fase seguinte.
+- No LIA, o app diz o que acontece depois ("330 imóveis programados, distribuídos por toda a área
+  urbana… Não há estratos nem sorteio.") e avisa quando há dados do outro tipo guardados
+  ([fluxo do LIA](fluxo-lia.md) F-LIA-002).
 
 ## F-JOR-007 — Data de envio
 
-Ao enviar com sucesso, o app grava no levantamento local a data e hora do envio, usada por
-F-JOR-002 e F-JOR-003. Ao baixar o arquivo para a vigilância, grava também a data e as linhas do
+Ao enviar com sucesso, o app grava no levantamento local a data e hora do envio e o tipo com que
+enviou (`enviadoComoTipo`), usados por F-JOR-002 e F-JOR-003. Ao baixar o arquivo para a vigilância, grava também a data e as linhas do
 arquivo (`arquivoSVS`), para saber se ele ficou desatualizado ([arquivos](arquivos-svs.md) F-ARQ-004).
 
 ## F-JOR-008 — Barra de navegação do Wizard
@@ -87,13 +94,53 @@ Segue o componente [Wizard do Padrão Digital](https://www.gov.br/ds/components/
   Cancelar nem Salvar.
 - No fim de cada tela, uma barra com **Sair** (terciário; "Cancelar" no cadastro, com aviso de
   perda), **Voltar** (secundário; não aparece no cadastro, que é a primeira etapa) e **Próximo**
-  (primário, com o nome da próxima etapa; no consolidado, "Revisar e enviar").
+  (primário, com o nome da próxima etapa: "Próximo: revisão", "Próximo: entrega"; na Entrega,
+  última etapa, "Concluir", que volta à lista).
 - No celular a barra fica fixa na base da tela.
 - Como os dados são salvos no aparelho a cada alteração, Sair e Voltar não perdem trabalho; só o
   cadastro de um levantamento novo, ainda não salvo, pede confirmação.
 
+## F-JOR-009 — Telas de Revisão e de Entrega
+
+A revisão e a entrega deixam de ser um modal e viram etapas do Wizard, cada uma com a sua tela
+(decisão do usuário em 2026-11-30: o modal fazia a Revisão aparecer concluída sem o usuário ter
+revisado nada).
+
+**Revisão** (`levantamentos/revisao/:id`):
+
+- Mostra o resumo do levantamento (`ResumoIndicesComponent`): IIP e IB das duas espécies, ITR e,
+  no LIRAa, os estratos por risco; no LIA, a amostra, a perda e o risco do município
+  ([fluxo do LIA](fluxo-lia.md) F-LIA-004).
+- Barra: Sair, Voltar (consolidado) e **"Próximo: entrega"**, desabilitado com o motivo enquanto o
+  cadastro ou o consolidado não estiverem concluídos.
+- **Avançar** grava `revisao: { revisadoEm, linhas }` no levantamento, com as linhas que o arquivo
+  teria agora (as mesmas de F-ARQ-004), e abre a Entrega. A Revisão fica concluída enquanto essas
+  linhas forem iguais às atuais; se os dados mudarem, volta a "Em andamento" com o detalhe "Os dados
+  mudaram: revise de novo".
+- Levantamentos entregues antes desta regra (arquivo atual ou envio válido, sem `revisao`) contam a
+  Revisão como concluída.
+
+**Entrega** (`levantamentos/entrega/:id`):
+
+- O que estava no modal: a seção "Arquivo para a vigilância" ([arquivos](arquivos-svs.md)
+  F-ARQ-004) e o envio ao servidor (opcional, pede login).
+- Situação da entrega no topo: o detalhe da etapa (ex.: "Arquivo gerado em 28/11/2026").
+- Disponível com a Revisão concluída; senão, os botões ficam desabilitados com "Revise os índices
+  antes de entregar." e um link para a Revisão.
+- Barra: Sair, Voltar (revisão) e **"Concluir"**, que volta à lista de levantamentos.
+
+O modal de resumo continua só para "Ver índices do estrato", no consolidado do LIRAa.
+
+**Critérios de aceite:**
+
+1. Consolidado concluído e revisão não feita: a Revisão está "Não iniciada" e o próximo passo é
+   "Continuar: revisão".
+2. Avançar pela revisão conclui a Revisão e abre a Entrega; mudar um número do consolidado depois
+   volta a Revisão para "Em andamento".
+3. Na Entrega, baixar o arquivo conclui a Entrega (F-ARQ-004).
+
 ## Fora do escopo da Fase 1
 
 Separar as telas por etapa, revisão própria, geração do `.lira`/`.lia`, fluxo do LIA sem estratos,
-ciclo do levantamento. Os arquivos estão em [arquivos para a vigilância](arquivos-svs.md) e o LIA em
-[fluxo do LIA](fluxo-lia.md) (propostas).
+ciclo do levantamento. Os arquivos ([arquivos para a vigilância](arquivos-svs.md)) e o LIA
+([fluxo do LIA](fluxo-lia.md)) já foram implementados depois da Fase 1.
