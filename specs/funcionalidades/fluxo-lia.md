@@ -49,6 +49,12 @@ jornada tem 4 etapas:
   `plano/:id`).
 - Consolidado → **"Voltar"** leva ao cadastro (hoje `registrar.page.ts` `anterior()` vai sempre para
   `sorteio/:id`).
+- Consolidado → **"Próximo: revisão"** usa a mesma condição da etapa: com campo vazio, não avança;
+  um aviso lista os campos que faltam ("Falta preencher: Recipientes (Aedes albopictus). Use 0
+  quando não houver."), os campos ficam marcados com "Preencha. Use 0 se não houver." e o foco vai
+  ao primeiro. A Revisão e a Entrega, abertas pelo indicador de etapas, dão a mesma lista no lugar
+  de "Conclua o consolidado" (2026-12-01, após teste no site: o botão deixava passar e a Revisão só
+  dizia "Conclua o consolidado").
 - O indicador de etapas e a barra de navegação mostram só as 4 etapas.
 - Abrir `plano/:id` ou `sorteio/:id` de um LIA: um guarda de rota redireciona para
   `levantamentos/gerenciar/:id` com `replaceUrl`, sem aviso. Se o levantamento não existir, vale o
@@ -62,6 +68,8 @@ jornada tem 4 etapas:
 2. Abrir `levantamentos/plano/:id` desse levantamento abre o cadastro.
 3. Com o consolidado concluído e a revisão não feita, o próximo passo é "Continuar: revisão"
    (a Revisão ganhou tela e condição próprias em F-JOR-009).
+4. Com tudo preenchido menos "Recipientes — Aedes albopictus", "Próximo: revisão" fica no
+   consolidado, diz qual campo falta e o marca; digitar 0 tira a marca e o botão passa a avançar.
 
 ## F-LIA-002 — Amostra no cadastro
 
