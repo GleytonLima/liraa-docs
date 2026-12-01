@@ -1,27 +1,32 @@
-# Funcionalidade: perfil de país (Brasil e Honduras)
+# Funcionalidade: perfil de país (Brasil e América Latina)
 
-- **Status:** Aprovada em 2026-12-01; não implementada (ver "Pendências antes de implementar").
+- **Status:** Aprovada em 2026-12-01 (Brasil e Honduras); ampliada no mesmo dia para os 19 países de
+  língua espanhola e portuguesa da América Latina. Implementados no `liraa-app` (2026-12-01):
+  F-PAIS-001, F-PAIS-002, o aviso do F-PAIS-003 no cadastro e na Revisão, e do F-PAIS-004 a parte
+  de esconder arquivo e envio fora do Brasil. Pendentes: aviso no PDF de índices, conclusão da
+  Entrega fora do Brasil pelo PDF e rodapé por país.
 - **Base:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [idiomas](idiomas.md) (ADR-0015);
   [jornada](jornada.md); [arquivos para a vigilância](arquivos-svs.md); [API de envios](api-envios.md).
 - **Origem:** comentário na Play Store perguntando se o app serve para Honduras.
 
 ## Contexto
 
-O método do app é o LIRAa/LIA do Ministério da Saúde do Brasil. Honduras não tem hoje um método
-oficial equivalente publicado: a EGI-Arbovírus 2026 diz que as diretrizes de vigilância
-entomológica serão redesenhadas, inclusive as unidades de amostragem e os limites de intervenção
-(ver ADR-0016). O perfil de país separa o que é **do país** (território, entrega, órgão) do que é
-**do método** (cálculos), sem fingir que o método brasileiro é norma de outro país.
+O método do app é o LIRAa/LIA do Ministério da Saúde do Brasil. Fora do Brasil não há, em geral, um
+método oficial equivalente que o app possa seguir; Honduras, por exemplo, está redesenhando as
+diretrizes de vigilância entomológica (EGI-Arbovírus 2026, ver ADR-0016). O perfil de país separa o
+que é **do país** (território, entrega, órgão) do que é **do método** (cálculos), sem fingir que o
+método brasileiro é norma de outro país.
 
 ## F-PAIS-001 — Escolha do país
 
-1. O cadastro do levantamento tem o campo **País**, antes do município: Brasil ou Honduras.
+1. O cadastro do levantamento tem o campo **País**, antes do município, com os 19 países abaixo:
+   Brasil no topo e os demais em ordem alfabética do nome no idioma ativo.
 2. Valor inicial: o país do último levantamento criado no aparelho; no primeiro, Brasil — exceto
-   com o app em espanhol, quando o campo começa vazio e é obrigatório (Honduras não é o único país
-   de língua espanhola; não adivinhamos).
-3. O país fica gravado no levantamento (`pais`: `"BR"` | `"HN"`). Levantamentos antigos, sem o
-   campo, são do Brasil.
+   com o app em espanhol, quando o campo começa vazio e é obrigatório (não adivinhamos o país).
+3. O país fica gravado no levantamento (`pais`, código ISO 3166-1 alfa-2: `"BR"`, `"HN"`, `"MX"`…).
+   Levantamentos antigos, sem o campo, são do Brasil.
 4. Trocar o país de um levantamento com município escolhido limpa o município (pede confirmação).
+   Enquanto a confirmação não vem, o município escolhido continua exibido com o próprio código.
 
 **Critérios de aceite**
 
@@ -31,16 +36,61 @@ entomológica serão redesenhadas, inclusive as unidades de amostragem e os limi
 
 ## F-PAIS-002 — Território
 
-| | Brasil | Honduras |
-|---|---|---|
-| Divisão acima do município | UF (27) | Departamento (18) |
-| Código do município | IBGE, 7 dígitos | INE/SESAL, 4 dígitos (departamento + município) — *provável, confirmar a fonte* |
-| Lista | `estados.json` (IBGE) | `honduras.json` (a criar: 18 departamentos, 298 municípios) |
-| Rótulo do código | "IBGE" | "Código" |
+O Brasil usa a lista do IBGE (`estados.json`, 27 UFs, 5.570 municípios). Os demais usam o COD-AB
+(*Subnational Administrative Boundaries*) do OCHA/HDX, licença **CC BY-IGO**, que exige citar a
+fonte: o app mostra o crédito ("Municípios: OCHA/HDX, a partir de {fonte}") junto da busca.
 
-O modelo guarda o código em `municipioIBGE` hoje. No Brasil continua assim; para Honduras, o
-código vai em `municipioCodigo` e `municipioIBGE` fica vazio, para não misturar sistemas de código.
-A UF/departamento continua em `municipioUF` (rótulo muda pelo país).
+| País | Nível usado | Unidade | Quantidade | Agrupado por | Origem no HDX |
+|---|---|---|---|---|---|
+| Argentina (AR) | 2 | departamento / partido | 525 | província | Instituto Geográfico Nacional |
+| Bolívia (BO) | 3 | município | 339 | departamento | Ministerio de Desarrollo Rural y Tierras |
+| Chile (CL) | 3 | comuna | 345 | região | Biblioteca del Congreso Nacional |
+| Colômbia (CO) | 2 | município | 1.122 | departamento | DANE |
+| Costa Rica (CR) | 2 | cantão | 84 | província | INEC |
+| Cuba (CU) | 2 | município | 168 | província | **GADM** |
+| El Salvador (SV) | 3 | distrito (antigo município) | 266 | departamento | **GADM** |
+| Equador (EC) | 2 | cantão | 223 | província | INEC |
+| Guatemala (GT) | 2 | município | 342 | departamento | CONRED |
+| Honduras (HN) | 2 | município | 298 | departamento | SINIT/SEPLAN |
+| México (MX) | 2 | município | 2.457 | estado | INEGI |
+| Nicarágua (NI) | 2 | município | 153 | departamento | **GADM** |
+| Panamá (PA) | 2 | distrito | 76 | província | **GADM** |
+| Paraguai (PY) | 2 | distrito | 263 | departamento | INE |
+| Peru (PE) | 3 | distrito | 1.873 | província, departamento | Instituto Geográfico Nacional |
+| República Dominicana (DO) | 3 | município | 155 | província | Oficina Nacional de Estadística |
+| Uruguai (UY) | 1 | departamento | 19 | — | **GADM** |
+| Venezuela (VE) | 2 | município | 336 | estado | Instituto Nacional de Estadística |
+
+Escolhas que não são óbvias:
+
+- **El Salvador**: desde maio de 2024 são 44 municípios e 262 distritos (os municípios antigos). O
+  app usa os distritos, que correspondem às cidades onde o trabalho de campo acontece.
+- **Uruguai**: o nível 2 do HDX só tem nomes provisórios ("n.a2"); o app usa os 19 departamentos,
+  que lá são o governo local principal (intendências).
+- **Argentina**: o HDX não tem os municípios; o nível 2 são departamentos/partidos.
+- **Peru**: há distritos homônimos; o agrupamento mostra "província, departamento".
+- **República Dominicana**: o prefixo "Municipio" dos nomes foi retirado.
+- Haiti fica de fora enquanto o app não falar francês.
+
+**Modelo.** O código do município fica em `municipioIBGE` no Brasil e em `municipioCodigo` nos demais
+(P-code do HDX: sigla do país + dígitos, ex. `HN0801`, `MX14039`), para não misturar sistemas de
+código. `municipioUF` guarda a sigla da UF no Brasil e o nome do agrupamento nos demais (ex.:
+"Francisco Morazán"), que é o que aparece nos títulos. A busca aceita o código com ou sem a sigla.
+
+**Carregamento.** A lista do Brasil vai no app; as outras 18 são arquivos à parte (0,6 a 90 KB),
+carregados quando o país é escolhido e guardados pelo service worker para uso offline.
+
+**Outros nomes.** A busca também acha o município por nomes conhecidos que não são o oficial: em
+Honduras, a capital é o município "Distrito Central" e é encontrada por "Tegucigalpa" e
+"Comayagüela".
+
+**Qualidade dos dados (listas geradas em 2026-12-01):**
+
+- Honduras e Peru vêm quase sem acentos (os 18 departamentos de Honduras foram acentuados à mão);
+  a busca ignora acentos, mas a exibição precisa de fonte acentuada — pendência.
+- Algumas listas são de anos anteriores (ex.: Panamá tem 76 distritos no HDX; hoje são mais).
+- Em Honduras, seis municípios têm nomes diferentes entre camadas do HDX (ex.: HN0413 "Nueva
+  Arcadia" × "La Entrada"); vale o da camada de limites.
 
 ## F-PAIS-003 — Método e aviso
 
@@ -52,33 +102,34 @@ A UF/departamento continua em `municipioUF` (rótulo muda pelo país).
    nota. Quando um país publicar as suas regras, elas entram como parâmetros do perfil, por nova
    spec.
 
-**Critério de aceite:** com Honduras, a Revisão mostra o aviso acima do risco do município.
+**Critério de aceite:** fora do Brasil, a Revisão mostra o aviso acima do risco do município.
 
 ## F-PAIS-004 — Entrega e envio
 
-| | Brasil | Honduras |
+| | Brasil | Demais países |
 |---|---|---|
 | Arquivo `.lira`/`.lia` | Sim (F-ARQ-004) | **Não** — o arquivo é do programa oficial brasileiro |
 | PDF de índices | Sim | Sim, com o aviso de método |
 | Envio ao servidor | Sim (opcional) | **Não**, até o painel aceitar outros países |
-| Rodapé | "Não é um sistema oficial do Ministério da Saúde." | "No es un sistema oficial de la Secretaría de Salud de Honduras." |
+| Rodapé | "Não é um sistema oficial do Ministério da Saúde." | "No es un sistema oficial del ministerio de salud de {país}." |
 
-Sem arquivo nem envio, a etapa de Entrega de Honduras oferece o PDF de índices e se conclui ao
+Sem arquivo nem envio, a etapa de Entrega fora do Brasil oferece o PDF de índices e se conclui ao
 baixá-lo (F-JOR-002 ganha esse caso).
 
-**Critério de aceite:** com Honduras, a Entrega não mostra "Baixar arquivo .lia" nem "Enviar ao
+**Critério de aceite:** fora do Brasil, a Entrega não mostra "Baixar arquivo .lia" nem "Enviar ao
 servidor", e baixar o PDF conclui a etapa.
 
 ## F-PAIS-005 — Fora do escopo
 
-- Regras de amostragem, faixas de risco ou tipos de recipiente próprios de Honduras (dependem do
-  redesenho previsto na EGI-Arbovírus 2026).
-- Outros países além de Brasil e Honduras.
+- Regras de amostragem, faixas de risco ou tipos de recipiente próprios de outros países.
+- Haiti e países do Caribe não hispânicos.
 - Painel de envios por país.
 
-## Pendências antes de implementar
+## Pendências
 
-- Fonte oficial e licença da lista de departamentos e municípios de Honduras, com os códigos.
-- Revisão do glossário em espanhol (F-IDI-004) por alguém que trabalhe com vigilância em Honduras
-  (ex.: "manzana", "inmueble" ou "vivienda").
+- **Licença do GADM**: Cuba, El Salvador, Nicarágua, Panamá e Uruguai vêm do GADM no HDX. O HDX
+  publica como CC BY-IGO, mas os termos do GADM permitem só uso não comercial e restringem a
+  redistribuição. Confirmar antes de divulgar o app nesses países, ou trocar por fonte oficial.
+- Nomes acentuados de Honduras e Peru (fontes oficiais: INE de Honduras, INEI/IGN do Peru).
+- Revisão do glossário em espanhol (F-IDI-004) por quem trabalha com vigilância nesses países.
 - Perguntar a quem comentou na Play Store qual formulário/método usa hoje.
