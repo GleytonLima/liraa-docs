@@ -1,7 +1,7 @@
 # Funcionalidade: idiomas (português, espanhol e inglês)
 
-- **Status:** Implementada (2026-12-01) no `liraa-app` e na calculadora 0.0.7, ainda não publicada no
-  npm. Glossário (F-IDI-004) pendente de revisão.
+- **Status:** Implementada (2026-12-01) no `liraa-app` e na calculadora 0.0.7, publicada no npm em
+  2026-12-01. Glossário (F-IDI-004) pendente de revisão.
 - **Base:** [ADR-0015](../../adr/0015-idiomas-com-troca-em-tempo-de-execucao.md);
   [ADR-0003](../../adr/0003-app-ionic-angular-offline-first.md) (offline);
   [ADR-0004](../../adr/0004-regras-de-calculo-em-biblioteca-separada.md) (mensagens na calculadora).
