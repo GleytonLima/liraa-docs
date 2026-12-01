@@ -23,3 +23,4 @@ contexto reconstruído a partir do TCC e do código.
 | [0013](0013-mapa-de-risco-por-municipio.md) | Mapa de risco por município, sem mapa de quarteirões | Aceita | Nova |
 | [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Trocar o MongoDB Atlas pelo Amazon DynamoDB | Aceita | Nova |
 | [0015](0015-idiomas-com-troca-em-tempo-de-execucao.md) | Oferecer português, espanhol e inglês com troca em tempo de execução | Aceita | Nova |
+| [0016](0016-perfil-de-pais.md) | Escolher o país por um perfil, mantendo o método LIRAa explícito | Aceita | Nova |
