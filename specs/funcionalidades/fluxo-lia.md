@@ -1,6 +1,6 @@
 # Funcionalidade: fluxo do LIA (sem estratos nem sorteio)
 
-- **Status:** Implementada (2026-11-30) na calculadora 0.0.6, ainda não publicada no npm, e no
+- **Status:** Implementada (2026-11-30) na calculadora 0.0.6, publicada no npm em 2026-11-30, e no
   `liraa-app`. Aprovada em 2026-11-28 (revisada com EGM).
 - **Depende de:** [arquivos para a vigilância](arquivos-svs.md) (gerador do `.lia`, `salvarArquivo`,
   regra da Entrega).

@@ -10,7 +10,7 @@ resolve RN-GER-003, RN-TIPO-002, RN-CON-001 a 003, RN-AMO-003, RN-AMO-008 e RN-S
 **Atualização (2026-11-28):** a versão **0.0.5** (publicada no npm em 2026-11-30) gera os arquivos
 `.lira` e `.lia` (RN-ARQ-001 a 005, `arquivos-svs.ts`).
 
-**Atualização (2026-11-30):** a versão **0.0.6** (ainda não publicada no npm) traz o fluxo do LIA
+**Atualização (2026-11-30):** a versão **0.0.6** (publicada no npm em 2026-11-30) traz o fluxo do LIA
 (`lia.ts`: `calcularIndicesLIA`; `LevantamentoResumo.gerarLevantamentoResumoLIA`), o risco pelo IIP
 em uma função só (`classificarRiscoIIP`) e a perda de RN-IND-004.
 
