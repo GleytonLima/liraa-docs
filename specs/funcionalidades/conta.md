@@ -47,6 +47,15 @@ dentro do app, o que é apagado e o que continua. Quem não consegue entrar pede
 **gleyton.dev@gmail.com**, com o e-mail da conta; o pedido é atendido em até **30 dias** (manual: a
 mesma anonimização e a exclusão no Cognito). Esse é o link informado à Google Play.
 
+## F-CONTA-003 — Versão visível no menu
+
+O rodapé do menu lateral mostra a versão do site, com ou sem login, em texto pequeno abaixo da
+conta: **Versão AAAA.MM.DD (commit)**, por exemplo `Versão 2026.12.02 (a50d10a)`. Data e commit
+são gravados no build do deploy (Firebase Hosting). Por isso a versão muda a cada publicação do
+site, que é o que chega ao Android pelo TWA ([ADR-0017](../../adr/0017-android-como-twa.md)). O
+número do pacote na Play (`versionName`) não aparece aqui. Em desenvolvimento aparece `Versão dev`.
+Serve para o suporte: quem relata um problema diz qual versão vê.
+
 ## Segurança dos dados (Google Play)
 
 Coletados, opcionais, criptografados em trânsito e não compartilhados: nome, e-mail, IDs do usuário
