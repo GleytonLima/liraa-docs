@@ -71,6 +71,21 @@ dono responde 409.
 3. Apagar a organização (dono, com confirmação digitando o nome) apaga os envios, os membros e os
    convites dela.
 
+## F-ORG-008 — Baixar os envios em CSV
+
+No painel de envios, dono e gestor tocam em **Baixar CSV**: o app busca **todas** as páginas dos
+filtros atuais (organização, país, região, município e ano; de 100 em 100, até 5.000 envios) e monta
+o arquivo no aparelho, sem rota nova no servidor.
+
+- Uma linha por envio: país, estado ou região, município, código do município (`BR1302603`,
+  `HN0801`), tipo, início, fim, IIP e IB de *Ae. aegypti* e *Ae. albopictus*, estratos por risco
+  (baixo, médio, alto), recipientes A1 a E, enviado em e enviado por ("(conta excluída)" quando a
+  conta foi excluída, F-CONTA-001).
+- Cabeçalho no idioma do app. Em português e espanhol, `;` e vírgula decimal (o Excel dessas regiões
+  abre direto); em inglês, `,` e ponto. UTF-8 com BOM, datas `AAAA-MM-DD`, números com até 4 casas.
+- Nome: `liraa-envios-<organizacao>-<pais>-<ano>.csv`, sem acentos nem espaços.
+- Sem envios nos filtros, avisa em vez de baixar um arquivo vazio; com falha, avisa e nada é baixado.
+
 ## F-TER — Território do envio
 
 | Nível | Brasil | Demais países |
