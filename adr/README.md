@@ -25,3 +25,4 @@ contexto reconstruído a partir do TCC e do código.
 | [0015](0015-idiomas-com-troca-em-tempo-de-execucao.md) | Oferecer português, espanhol e inglês com troca em tempo de execução | Aceita | Nova |
 | [0016](0016-perfil-de-pais.md) | Escolher o país por um perfil, mantendo o método LIRAa explícito | Aceita | Nova |
 | [0017](0017-android-como-twa.md) | Publicar o Android como TWA do PWA, no lugar do app Capacitor | Aceita | Nova |
+| [0018](0018-organizacoes-multi-tenant.md) | Organizações self-service como inquilinos (multi-tenant) | Aceita | Nova |

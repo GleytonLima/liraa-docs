@@ -110,7 +110,7 @@ Honduras, a capital é o município "Distrito Central" e é encontrada por "Tegu
 |---|---|---|
 | Arquivo `.lira`/`.lia` | Sim (F-ARQ-004) | **Não** — o arquivo é do programa oficial brasileiro |
 | PDF de índices | Sim | Sim, com o aviso de método |
-| Envio ao servidor | Sim (opcional) | **Não**, até o painel aceitar outros países |
+| Envio ao servidor | Sim (opcional) | Sim (opcional), para a organização ativa ([organizações](organizacoes.md)) |
 | Rodapé | "Não é um sistema oficial do Ministério da Saúde." | "No es un sistema oficial del ministerio de salud de {país}." |
 
 Sem arquivo nem envio, a etapa de Entrega fora do Brasil oferece o PDF de índices e se conclui ao

@@ -33,8 +33,10 @@ com o resto do app). Um site à parte (GitHub Pages) não abriria sem rede.
 | `recipientes` | Tipos de recipientes A1 a E (Manual do LIRAa, 2013, item 4.6.1) |
 | `indices` | IIP, IB, índice por tipo de recipiente, perda na amostra e risco (RN-IND-001 a 006) |
 | `entrega` | Revisão e entrega: arquivo `.lira`/`.lia`, PDF e envio opcional ao servidor |
+| `organizacoes` | Organizações, organização ativa, convites e papéis ([organizações](organizacoes.md)) |
 | `dados` | Onde ficam os dados (no aparelho), uso offline e cuidados ao trocar de aparelho |
 | `fora-do-brasil` | Uso em outros países (F-PAIS-003, F-PAIS-004) |
+| `excluir-conta` | Excluir conta e dados ([conta](conta.md), F-CONTA-002) |
 | `documentos` | Documentos oficiais (lista abaixo) |
 
 As faixas de risco seguem o Sistema LIRAa/LIA (RN-IND-006); a Ajuda não as atribui ao manual.

@@ -5,6 +5,13 @@
   MongoDB Atlas); [ADR-0013](../../adr/0013-mapa-de-risco-por-municipio.md) (mapa por município).
 - **Contrato:** `liraa-backend-serverless/infra/openapi.yaml`.
 
+> Desde a [ADR-0018](../../adr/0018-organizacoes-multi-tenant.md), cada envio pertence a uma
+> organização e as chaves levam a organização e o território (`ORG#<org>#MUN#BR1302603`,
+> `ORG#<org>#REG#BR13`, `ORG#<org>#ANO#BR#2026`, `ORG#<org>#MAPA#BR#2026`). A listagem pede `org` e
+> `pais` (ou `regiao`/`municipio`), e o acesso segue os papéis da [spec de organizações](organizacoes.md).
+> Onde abaixo se lê IBGE e UF, vale o território; `municipio_uf` e `municipio_ibge` seguem como
+> atalhos do Brasil.
+
 ## F-API-001 — Gravar um envio
 
 A Lambda de processamento recebe o envio já validado (fila SQS) e grava:
