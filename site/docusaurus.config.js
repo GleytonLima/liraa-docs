@@ -23,7 +23,17 @@ const config = {
         hooks: { onBrokenMarkdownLinks: 'throw' },
     },
 
-    i18n: { defaultLocale: 'pt-BR', locales: ['pt-BR'] },
+    // Português é a fonte. Espanhol e inglês ficam em i18n/<idioma>/docusaurus-plugin-content-docs/current/,
+    // com os mesmos caminhos; página sem tradução mostra o original em português.
+    i18n: {
+        defaultLocale: 'pt-BR',
+        locales: ['pt-BR', 'es', 'en'],
+        localeConfigs: {
+            'pt-BR': { label: 'Português', htmlLang: 'pt-BR' },
+            es: { label: 'Español', htmlLang: 'es' },
+            en: { label: 'English', htmlLang: 'en' },
+        },
+    },
 
     presets: [
         [
@@ -61,7 +71,7 @@ const config = {
             require.resolve('@easyops-cn/docusaurus-search-local'),
             {
                 hashed: true,
-                language: ['pt', 'en'],
+                language: ['pt', 'es', 'en'],
                 docsRouteBasePath: '/',
                 docsDir: '..',
                 indexBlog: false,
@@ -77,9 +87,7 @@ const config = {
                 title: 'LIRAa — Documentação',
                 logo: { alt: 'LIRAa', src: 'img/logo.svg' },
                 items: [
-                    { type: 'doc', docId: 'specs/README', label: 'Specs', position: 'left' },
-                    { type: 'doc', docId: 'adr/README', label: 'Decisões (ADR)', position: 'left' },
-                    { type: 'doc', docId: 'ux/decisoes-de-experiencia', label: 'Experiência (UX)', position: 'left' },
+                    { type: 'localeDropdown', position: 'right' },
                     { href: 'https://liraa.maolabs.com.br', label: 'Abrir o app', position: 'right' },
                     { href: 'https://github.com/GleytonLima/liraa-docs', label: 'GitHub', position: 'right' },
                 ],

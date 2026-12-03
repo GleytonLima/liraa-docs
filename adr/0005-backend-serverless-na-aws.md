@@ -41,6 +41,13 @@ O backend passa a ser serverless na AWS, provisionado com Terraform (`liraa-back
   Node.js 14, sem suporte.
 - Os repositórios de 2022 ficam como histórico e devem ser arquivados no GitHub.
 
+## Atualização (2026-12-02)
+
+As três Lambdas usam `nodejs22.x` e o AWS SDK v3. O banco é o DynamoDB
+([ADR-0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md)). A Lambda de gerenciamento também cuida de
+organizações, convites e conta, e decide o acesso pelo papel na organização
+([ADR-0018](0018-organizacoes-multi-tenant.md)).
+
 ## Referências
 
 - `liraa-backend-serverless/infra/*.tf`, `liraa-docs/diagramas/backend.puml`.

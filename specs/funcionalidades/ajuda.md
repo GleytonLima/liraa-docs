@@ -1,6 +1,6 @@
 # Funcionalidade: Ajuda dentro do app
 
-- **Status:** Aprovada em 2026-12-01 (Ajuda dentro do app, com os principais conceitos e links para
+- **Status:** Implementada no `liraa-app` em 2026-12-01 (Ajuda dentro do app, com os principais conceitos e links para
   as páginas oficiais).
 - **Base:** [idiomas](idiomas.md) (ADR-0015); [jornada](jornada.md); [fluxo do LIA](fluxo-lia.md);
   [perfil de país](perfil-pais.md); regras em [regras-negocio.md](../dominio/regras-negocio.md).

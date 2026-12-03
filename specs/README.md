@@ -27,6 +27,7 @@ Cada regra tem um ID estável no formato `RN-<ÁREA>-NNN`:
 | `IND` | Índices (IIP, IB, ITR, perda) e classificação de risco |
 | `ARQ` | Arquivos `.lira` / `.lia` |
 | `NEC` | Planejamento de necessidades |
+| `GER` | Regras gerais (arredondamento, índice sem inspecionados) |
 
 Cada regra traz:
 
@@ -35,7 +36,7 @@ Cada regra traz:
 - **Exemplos** — entradas e saídas esperadas, que viram testes;
 - **Fonte** — manual, nota técnica, ou programa oficial (com link para a evidência);
 - **Certeza** — *confirmado* (lido no código ou norma) ou *provável* (inferido);
-- **Implementação** — onde está no código, e se diverge.
+- **Implementação** — a situação no código (onde está e se diverge) fica em [situação da calculadora](dominio/situacao-calculadora.md).
 
 IDs nunca são reaproveitados. Uma regra que deixa de valer é marcada como **revogada**, com o
 motivo.

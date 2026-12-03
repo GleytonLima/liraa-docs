@@ -3,7 +3,7 @@
 - **Status:** Aprovada em 2026-12-01 (Brasil e Honduras); ampliada no mesmo dia para os 19 países de
   língua espanhola e portuguesa da América Latina. Implementados no `liraa-app` (2026-12-01):
   F-PAIS-001, F-PAIS-002, o aviso do F-PAIS-003 no cadastro e na Revisão, e do F-PAIS-004 a parte
-  de esconder arquivo e envio fora do Brasil. Pendentes: aviso no PDF de índices, conclusão da
+  de esconder o arquivo fora do Brasil (o envio à organização vale em todos os países, ADR-0018). Pendentes: aviso no PDF de índices, conclusão da
   Entrega fora do Brasil pelo PDF e rodapé por país.
 - **Base:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [idiomas](idiomas.md) (ADR-0015);
   [jornada](jornada.md); [arquivos para a vigilância](arquivos-svs.md); [API de envios](api-envios.md).
@@ -116,14 +116,13 @@ Honduras, a capital é o município "Distrito Central" e é encontrada por "Tegu
 Sem arquivo nem envio, a etapa de Entrega fora do Brasil oferece o PDF de índices e se conclui ao
 baixá-lo (F-JOR-002 ganha esse caso).
 
-**Critério de aceite:** fora do Brasil, a Entrega não mostra "Baixar arquivo .lia" nem "Enviar ao
-servidor", e baixar o PDF conclui a etapa.
+**Critério de aceite:** fora do Brasil, a Entrega não mostra "Baixar arquivo .lia"; mostra o envio à
+organização ativa.
 
 ## F-PAIS-005 — Fora do escopo
 
 - Regras de amostragem, faixas de risco ou tipos de recipiente próprios de outros países.
 - Haiti e países do Caribe não hispânicos.
-- Painel de envios por país.
 
 ## Pendências
 

@@ -42,6 +42,12 @@ amostragem do LIRAa e do LIA — e se integra às ferramentas existentes em vez 
 - O backend próprio passa a ser opcional (dashboards e histórico), não o canal oficial.
 - Risco: a Fiocruz pode incluir um módulo de LIRAa no Conta Ovos; reavaliar periodicamente.
 
+## Atualização (2026-12-02)
+
+Os itens 1 e 2 estão implementados: regras do sistema oficial em `liraa-calculadora-typescript`
+([ADR-0009](0009-sistema-oficial-como-oraculo-das-regras.md)) e arquivos `.lira`/`.lia` na etapa de
+Entrega. O item 3 (envio ao Conta Ovos) continua em avaliação, por isso o status segue Proposta.
+
 ## Referências
 
 - Diretrizes Nacionais para Prevenção e Controle das Arboviroses Urbanas — Vigilância entomológica

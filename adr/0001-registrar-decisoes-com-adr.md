@@ -39,6 +39,11 @@ uma nova ADR que **substitui** a anterior.
 - O índice em [README.md](README.md) precisa ser mantido.
 - Custo baixo: um arquivo markdown por decisão.
 
+## Atualização (2026-12-02)
+
+Além do status, uma ADR aceita pode receber no fim uma nota curta "Atualização (AAAA-MM-DD)"
+quando parte dela fica desatualizada sem justificar uma nova ADR. O texto original não muda.
+
 ## Referências
 
 - Michael Nygard, *Documenting Architecture Decisions* (2011).

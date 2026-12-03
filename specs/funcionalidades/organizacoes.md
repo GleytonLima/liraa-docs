@@ -1,6 +1,6 @@
 # Funcionalidade: organizações (multi-tenant self-service)
 
-- **Status:** Aprovada em 2026-12-02.
+- **Status:** Implementada em 2026-12-02 no `liraa-backend-serverless` e no `liraa-app` (inclui F-ORG-008).
 - **Base:** [ADR-0018](../../adr/0018-organizacoes-multi-tenant.md); [API de envios](api-envios.md);
   [conta](conta.md); [perfil de país](perfil-pais.md) (F-PAIS-004).
 
@@ -67,7 +67,7 @@ dono responde 409.
 1. O envio leva o `organizacao` (id) e o território (F-TER abaixo). O servidor confere que a pessoa
    é membro dessa organização; senão, 403.
 2. O painel (`GET /liraa?org=<id>`) e apagar envio exigem dono ou gestor da organização. Filtros:
-   país (obrigatório), região, município e período, como na [API de envios](api-envios.md).
+   país, região ou município (ao menos um) e ano, como na [API de envios](api-envios.md).
 3. Apagar a organização (dono, com confirmação digitando o nome) apaga os envios, os membros e os
    convites dela.
 

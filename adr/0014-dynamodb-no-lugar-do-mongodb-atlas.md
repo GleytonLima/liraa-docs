@@ -107,6 +107,14 @@ Uma tabela só, com chaves desenhadas a partir das consultas acima:
      troca, exportá-los do Atlas e regravá-los com um script único.
   6. Marcar a [ADR-0006](0006-mongodb-atlas-e-charts.md) como substituída por esta (feito na aceitação).
 
+## Atualização (2026-12-02)
+
+Todos os passos foram feitos (Lambdas em `nodejs22.x`, tabela em `infra/dynamodb.tf`, paginação
+por cursor, sem total). A [ADR-0018](0018-organizacoes-multi-tenant.md) pôs a organização na frente
+de todas as chaves e trocou `UF#` por região (`REG#`): `ORG#<org>#MUN#<município>`,
+`ORG#<org>#REG#<região>`, `ORG#<org>#ANO#<país>#<ano>` e `ORG#<org>#MAPA#<país>#<ano>`. A tabela e
+os índices (`por-uf`, `por-ano`) continuam os mesmos.
+
 ## Referências
 
 - `liraa-backend-serverless/lambda/adapters/database-adapter.js`,

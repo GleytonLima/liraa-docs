@@ -14,6 +14,10 @@ resolve RN-GER-003, RN-TIPO-002, RN-CON-001 a 003, RN-AMO-003, RN-AMO-008 e RN-S
 (`lia.ts`: `calcularIndicesLIA`; `LevantamentoResumo.gerarLevantamentoResumoLIA`), o risco pelo IIP
 em uma função só (`classificarRiscoIIP`) e a perda de RN-IND-004.
 
+**Atualização (2026-12-01):** a versão **0.0.7** traduz críticas, alertas e o PDF de índices
+(pt/es/en, ADR-0015); nenhuma regra muda de situação. As referências `arquivo:linha` abaixo são da
+versão 0.0.3 e servem como pista; procure pelo nome da função.
+
 Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 
 ## Divergências que mudam resultados
@@ -40,7 +44,7 @@ Legenda: ✅ conforme · ⚠️ diverge · ❌ não implementado.
 | RN-TIPO-001 | `functions.ts:101-110` |
 | RN-AMO-001, RN-AMO-002 | `functions.ts:151-156`, `181-190` |
 | RN-AMO-004 a RN-AMO-006 | `functions.ts:181-190`, `198-201`, `222-225` |
-| RN-IND-001, RN-IND-002 (exceto denominador zero) | `functions.ts:22-32` |
+| RN-IND-001, RN-IND-002 | `functions.ts:22-32` |
 | RN-IND-003 | `functions.ts:81-92` |
 | RN-IND-006 | `classificarRiscoIIP` (arredonda antes de comparar, RN-GER-002), usada por `classificarEstratosSegundoIIP` e pelo risco do município no LIA — 0.0.6 |
 | RN-IND-007 (IIP e IB municipais) | `models.ts:718-730` |

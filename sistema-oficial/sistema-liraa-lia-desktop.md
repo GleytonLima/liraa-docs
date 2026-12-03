@@ -105,8 +105,9 @@ delas ficaram mais precisas:
 
 ## Comportamentos do programa oficial que parecem erros
 
-Registrados para decisão. Por padrão, **não** serão reproduzidos sem ADR
-([ADR-0009](../adr/0009-sistema-oficial-como-oraculo-das-regras.md)):
+Decididos na [ADR-0010](../adr/0010-desvios-intencionais-do-sistema-oficial.md): o app não os
+reproduz, exceto o recálculo de bairro (*provável*), ainda sem decisão. Ver também a
+[ADR-0009](../adr/0009-sistema-oficial-como-oraculo-das-regras.md).
 
 | Comportamento | Onde |
 |---|---|

@@ -50,6 +50,11 @@ terão um `CLAUDE.md` apontando para este repositório.
 - Agentes que trabalham num repositório de código precisam ler o `liraa-docs` (instrução no
   `CLAUDE.md` de cada repo).
 
+## Atualização (2026-12-02)
+
+Cada repositório de código aponta para cá pelo `AGENTS.md`, não por `CLAUDE.md`. A documentação
+também é publicada como site Docusaurus ([ADR-0019](0019-site-da-documentacao-com-docusaurus.md)).
+
 ## Referências
 
 - [specs/README.md](../specs/README.md)

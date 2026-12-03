@@ -1,7 +1,6 @@
 # Funcionalidade: conta e exclusão de dados
 
-- **Status:** Aprovada em 2026-12-02 (exclusão automática; envios anonimizados; pedidos por e-mail em
-  até 30 dias).
+- **Status:** Implementada em 2026-12-02 (F-CONTA-001 a 003).
 - **Base:** [ADR-0007](../../adr/0007-autenticacao-com-cognito.md) (Cognito); [API de envios](api-envios.md);
   [organizações](organizacoes.md) ([ADR-0018](../../adr/0018-organizacoes-multi-tenant.md));
   [ajuda](ajuda.md). Exigência da Google Play para apps que permitem criar conta: exclusão dentro do

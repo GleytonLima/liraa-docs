@@ -10,7 +10,7 @@ contexto reconstruído a partir do TCC e do código.
 |---|---|---|---|
 | [0001](0001-registrar-decisoes-com-adr.md) | Registrar decisões de arquitetura com ADRs | Aceita | Nova |
 | [0002](0002-liraa-docs-como-hub-de-specs-e-adrs.md) | Usar o liraa-docs como hub de specs, regras e ADRs | Aceita | Nova |
-| [0003](0003-app-ionic-angular-offline-first.md) | App em Ionic + Angular + Capacitor, offline-first | Aceita | Retroativa |
+| [0003](0003-app-ionic-angular-offline-first.md) | App em Ionic + Angular + Capacitor, offline-first | Aceita; substituída em parte por [0017](0017-android-como-twa.md) | Retroativa |
 | [0004](0004-regras-de-calculo-em-biblioteca-separada.md) | Isolar as regras de cálculo numa biblioteca TypeScript | Aceita | Retroativa |
 | [0005](0005-backend-serverless-na-aws.md) | Backend serverless na AWS no lugar de Spring Boot + PostgreSQL | Aceita | Retroativa |
 | [0006](0006-mongodb-atlas-e-charts.md) | MongoDB Atlas como banco e MongoDB Charts para dashboards | Substituída por [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Retroativa |
@@ -21,7 +21,7 @@ contexto reconstruído a partir do TCC e do código.
 | [0011](0011-pc-como-alvo-principal-pwa.md) | Navegador do PC como alvo principal, distribuído como PWA | Aceita | Nova |
 | [0012](0012-padrao-digital-de-governo-sem-marca-govbr.md) | Seguir o Padrão Digital de Governo, sem usar a marca gov.br | Aceita | Nova |
 | [0013](0013-mapa-de-risco-por-municipio.md) | Mapa de risco por município, sem mapa de quarteirões | Aceita | Nova |
-| [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Trocar o MongoDB Atlas pelo Amazon DynamoDB | Aceita | Nova |
+| [0014](0014-dynamodb-no-lugar-do-mongodb-atlas.md) | Trocar o MongoDB Atlas pelo Amazon DynamoDB | Aceita; chaves alteradas por [0018](0018-organizacoes-multi-tenant.md) | Nova |
 | [0015](0015-idiomas-com-troca-em-tempo-de-execucao.md) | Oferecer português, espanhol e inglês com troca em tempo de execução | Aceita | Nova |
 | [0016](0016-perfil-de-pais.md) | Escolher o país por um perfil, mantendo o método LIRAa explícito | Aceita | Nova |
 | [0017](0017-android-como-twa.md) | Publicar o Android como TWA do PWA, no lugar do app Capacitor | Aceita | Nova |

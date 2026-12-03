@@ -49,6 +49,11 @@ Foram considerados três tipos de mapa:
   medir o tamanho por UF depois de simplificar e registrar a licença e a atribuição na tela.
 - Se um dia usar OpenStreetMap como fundo, é obrigatório exibir o crédito.
 
+## Atualização (2026-12-02)
+
+O mapa fica no painel da organização ativa, visível a donos e gestores, com filtros por país,
+região e ciclo ([ADR-0018](0018-organizacoes-multi-tenant.md)). Ainda não implementado.
+
 ## Referências
 
 - [ADR-0008](0008-complementar-conta-ovos-e-sistema-oficial.md), [ADR-0012](0012-padrao-digital-de-governo-sem-marca-govbr.md)

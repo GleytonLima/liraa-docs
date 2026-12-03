@@ -1,7 +1,7 @@
 # Funcionalidade: impressos do sorteio (relação de quarteirões e folha de campo)
 
 - **Status:** Implementada no `liraa-app` (2026-11-28). `gerarRelatorioSorteioAmostra` marcado como
-  obsoleto no código da calculadora, para sair na próxima versão publicada.
+  obsoleto desde a 0.0.5 da calculadora; ainda presente na 0.0.7.
 - **Base:** [plano e sorteio](plano-e-sorteio.md) F-SOR-003 ("Baixar PDF");
   [estudo do sistema oficial](../../sistema-oficial/sistema-liraa-lia-desktop.md);
   manual do LIRAa (Ministério da Saúde, 2013), seções 4.3, 5 e 6.1 e Anexo III;
@@ -131,7 +131,7 @@ o PDF com 2 estratos e avisa que o terceiro ficou de fora.
   como está.
 - Mapa ou croqui dos quarteirões ([ADR-0013](../../adr/0013-mapa-de-risco-por-municipio.md)).
 
-## Plano de implementação
+## Plano de implementação (concluído em 2026-11-28)
 
 1. `liraa-app/src/app/levantamento/impressos-sorteio.ts`: funções puras que montam o conteúdo das
    duas impressões (seções, tabelas, avisos) a partir dos estratos, com testes; e a geração do PDF

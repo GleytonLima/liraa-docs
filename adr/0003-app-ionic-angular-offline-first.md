@@ -5,6 +5,7 @@
 - **Decisores:** Gleyton Lima
 - **Tipo:** Retroativa
 - **Alterada por:** [ADR-0011](0011-pc-como-alvo-principal-pwa.md) (prioridade de dispositivo)
+- **Substituída em parte por:** [ADR-0017](0017-android-como-twa.md) (empacotamento Android)
 
 ## Contexto
 
@@ -34,6 +35,13 @@ login no momento do envio. A versão web é publicada no Firebase Hosting.
   apaga o trabalho. Não há sincronização nem backup.
 - A tela inicial (`/levantamentos`) mostra apenas dados locais; os dados enviados aparecem em
   `/levantamentos/admin`, restrito ao grupo `admin-group`.
+
+## Atualização (2026-12-02)
+
+O Android passou a ser uma TWA do site ([ADR-0017](0017-android-como-twa.md)); o Capacitor não é
+mais publicado. A tela `/levantamentos/admin` mostra os envios da organização ativa a donos e
+gestores, com download em CSV ([ADR-0018](0018-organizacoes-multi-tenant.md)); o grupo
+`admin-group` não existe mais.
 
 ## Referências
 

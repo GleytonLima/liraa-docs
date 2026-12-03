@@ -231,12 +231,9 @@ desenho da tela, não de cálculo. Falta confirmar no Chrome com a CPU reduzida 
 
 - **Volumes reais desconhecidos** (F-VOL-001): se forem maiores, revisar a spec.
 - **Custo de salvar:** hoje cada salvamento recalcula e grava o levantamento inteiro. Com 500
-  estratos pode passar de 100 ms. Mitigação no plano de implementação (fase 6).
+  estratos mediu 10 ms (fase 6); sem mitigação.
 - **Atalhos:** Alt + ↑/↓ pode colidir com atalhos do navegador, do sistema ou de leitores de tela.
   Testar com NVDA no Chrome e no Edge; se colidir, trocar o atalho antes de entregar.
-- **Rolagem virtual,** se for adotada (fase 6): itens fora da tela saem da página, o que afeta o
-  Ctrl+F do navegador e a leitura do tamanho da lista pelos leitores de tela. Se adotada, a lista
-  informa posição e tamanho (`aria-setsize`, `aria-posinset`).
 - **Renumeração ao remover** (já existe hoje): remover o estrato 3 renumera todos os seguintes,
   inclusive os já sorteados cujas listas foram entregues aos agentes. Com centenas de estratos o
   efeito cresce. Não é resolvido aqui; fica registrado para uma spec própria.
@@ -251,7 +248,7 @@ desenho da tela, não de cálculo. Falta confirmar no Chrome com a CPU reduzida 
 - Mudar a renumeração ao remover estratos ou qualquer regra RN-*.
 - Lista de levantamentos da tela inicial e área administrativa adaptadas ao volume.
 
-## Plano de implementação
+## Plano de implementação (concluído em 2026-11-28)
 
 Repositório `liraa-app`. A biblioteca de cálculo (`liraa-calculadora-typescript`) não muda: só se
 usa a função que ela já exporta, `alertasComposicaoEstrato`.

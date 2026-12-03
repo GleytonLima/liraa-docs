@@ -48,6 +48,11 @@ navegação lateral (`ion-split-pane`) se adapta a telas largas; as telas de con
 - O app Android pode ser descontinuado no futuro, se a Fase 0 de entrevistas confirmar que ninguém
   o usa; isso exigiria nova ADR.
 
+## Atualização (2026-12-02)
+
+O Android não foi descontinuado: passou a ser uma TWA do próprio PWA
+([ADR-0017](0017-android-como-twa.md)), atualizada a cada deploy do site.
+
 ## Referências
 
 - [ux/decisoes-de-experiencia.md](../ux/decisoes-de-experiencia.md)

@@ -19,7 +19,7 @@ tela só (`TFormLIA`): total de imóveis, percentual e imóveis programados, o c
 a crítica por espécie, os índices e o arquivo `.lia`. Não há estratos, bairros nem sorteio
 (RN-TIPO-002).
 
-Hoje o app mostra no cadastro que o município faz LIA, mas manda "usar um único estrato". Com isso:
+Antes desta spec, o app mandava "usar um único estrato". Com isso:
 
 - o LIA passa pelas etapas de plano amostral e sorteio, que ele não tem;
 - o estrato único calcula a amostra pela regra do LIRAa (RN-AMO-001), e não pelo percentual do LIA;
@@ -143,7 +143,7 @@ município**:
 - **Envio por tipo:** o app guarda o tipo com que enviou (`enviadoComoTipo`, ao lado de `enviadoEm`).
   A Entrega por envio só conta se esse tipo for o atual. Se o tipo mudar depois de um envio, a
   Entrega diz "Enviado como LIRAa em 28/11; envie de novo como LIA" (o registro antigo continua no
-  servidor; o administrador pode excluí-lo, F-API-003).
+  servidor; o dono ou gestor da organização pode excluí-lo, F-API-003).
 
 **Critério de aceite:** enviar o levantamento do critério 1 de F-LIA-003 manda `tipo: "LIA"`,
 `iip_aegypti: 2`, `ib_aegypti: 3`, classificações vazias e os criadouros A1 a E com as quantidades.
@@ -215,18 +215,17 @@ sem mudar nada não grava `consolidadoLIA`.
 ## Riscos
 
 - **Dados escondidos depois da troca de tipo:** a nota do cadastro diz o que ficou guardado.
-- **Registro antigo no servidor após trocar de tipo:** a Entrega avisa e o administrador pode
-  excluir.
+- **Registro antigo no servidor após trocar de tipo:** a Entrega avisa e o dono ou gestor da
+  organização pode excluir.
 - **Consolidado antigo que passava na crítica combinada e falha na por espécie:** o LIA antigo pode
   voltar a "Com pendências". É o comportamento correto (RN-CON-003); a mensagem diz o que conferir.
 
 ## Fora do escopo
 
 - Estatística dos estratos (RN-IND-008).
-- Mostrar o risco do município no painel do administrador.
-- Aplicativo nativo (Capacitor).
+- Mostrar o risco do município no painel de envios da organização.
 
-## Plano de implementação
+## Plano de implementação (concluído em 2026-11-30)
 
 1. **Calculadora 0.0.6:** `classificarRiscoIIP`, `calcularIndicesLIA`, `gerarLevantamentoResumoLIA`,
    perda de RN-IND-004, com os critérios de F-LIA-003 como testes. Atualizar a

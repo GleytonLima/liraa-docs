@@ -21,7 +21,8 @@ Os repositórios de código (`liraa-calculadora-typescript`, `liraa-app`,
   é marcada como revogada, com o motivo.
 - Toda regra traz fonte e grau de certeza (*confirmado* ou *provável*). Não apresente como
   confirmado o que foi inferido.
-- ADRs aceitas não são reescritas: só o status muda. Mudança de rumo = nova ADR que substitui a
+- ADRs aceitas não são reescritas: só mudam o status ou ganham no fim uma nota datada
+  "Atualização (AAAA-MM-DD)". Mudança de rumo = nova ADR que substitui a
   anterior. Use `adr/0000-template.md` e atualize o índice em `adr/README.md`.
 - ADRs retroativas marcam com *(inferido)* o que não está documentado em nenhuma fonte.
 - Não versione aqui o executável, o banco ou os PDFs oficiais; só a documentação extraída deles.

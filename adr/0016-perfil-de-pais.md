@@ -55,6 +55,12 @@ redesenho previsto na EGI.
 - Riscos: alguém pode tomar os índices e faixas brasileiros como norma hondurenha — por isso o
   aviso de método é obrigatório e não pode ser escondido.
 
+## Atualização (2026-12-02)
+
+O perfil cobre 19 países da América Latina (listas COD-AB do OCHA). Com as organizações
+([ADR-0018](0018-organizacoes-multi-tenant.md)), o envio ao servidor vale para todos os países; o
+arquivo `.lira`/`.lia` continua só no Brasil.
+
 ## Referências
 
 - Spec: [perfil de país](../specs/funcionalidades/perfil-pais.md).

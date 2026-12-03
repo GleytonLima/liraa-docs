@@ -33,4 +33,4 @@ Também em site, com busca e diagramas: **https://gleytonlima.github.io/liraa-do
 
 ## Diagramas
 
-Gerados com [PlantUML](http://www.plantuml.com/) e [Visual Paradigm](https://online.visual-paradigm.com/).
+Gerados com [PlantUML](http://www.plantuml.com/).

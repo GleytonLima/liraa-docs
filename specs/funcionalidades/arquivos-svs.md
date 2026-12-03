@@ -22,8 +22,7 @@ de texto com os índices do município: `.lira` no LIRAa (tela "Arquivo para a S
 Secretaria de Vigilância em Saúde (SVS). Substituir o programa oficial depende de gerar esse arquivo
 igual ao dele.
 
-O app ainda não gera nenhum dos dois. O LIRAa já tem todo o caminho até o consolidado, então o
-`.lira` pode sair antes do fluxo próprio do LIA.
+O app gera os dois na etapa de Entrega (F-ARQ-004).
 
 **Referência real:** `liraa-backend-serverless/docs/Alvarães-AM.lira`, gravado pelo programa
 oficial: 32 linhas terminadas em `0D 0A`, sem BOM, `ã` = `0xE3`, linhas 1 e 2 `1` e `30`, período
@@ -134,8 +133,8 @@ comparação com o programa oficial.
 - **Como baixa** (PC e PWA, ADR-0011): um serviço único do app, `salvarArquivo(bytes, nome, tipo)`,
   usado também pelos PDFs do sorteio. Ele baixa por `Blob` e link de download; quando o navegador
   aceitar compartilhar arquivos (`navigator.canShare({ files })`, comum no celular), mostra também
-  **"Compartilhar arquivo"** (WhatsApp, e-mail). O aplicativo nativo (Capacitor) fica fora do
-  escopo.
+  **"Compartilhar arquivo"** (WhatsApp, e-mail). No Android (TWA do site, ADR-0017) vale o mesmo
+  caminho do navegador.
 - **Registro:** ao baixar, o app guarda `arquivoSVS: { geradoEm, linhas }` no levantamento.
 - **Entrega concluída** (muda F-JOR-002) quando **o arquivo foi gerado com os dados atuais**
   (as `linhas` guardadas são iguais às geradas agora) **ou** o levantamento foi enviado ao servidor
@@ -175,8 +174,8 @@ export const codigoIBGESeisDigitos = (codigo: number): number;
 - Índice nulo (RN-GER-003) é gravado como `0`, como o índice municipal.
 - Período: `formatarDataDDMMYYY` em início e fim.
 
-**App:** botão, prévia e `salvarArquivo` na revisão; `arquivoSVS` no levantamento; situação da
-Entrega em `calcularJornada`. O app passa a depender da calculadora 0.0.5 (hoje fixa em 0.0.4).
+**App:** botão e prévia na Entrega, `salvarArquivo` (`salvar-arquivo.ts`), `arquivoSVS` no
+levantamento e situação da Entrega em `calcularJornada`.
 
 ## Alternativas consideradas
 
@@ -207,17 +206,7 @@ Se alguma resposta divergir, só `formatarNumeroSVS` ou o gerador mudam; o resto
 - Gerar o arquivo a partir de envios no painel do administrador.
 - Ler (importar) arquivos `.lira` e `.lia`.
 - Enviar o arquivo direto à SVS (não há serviço público para isso).
-- Aplicativo nativo (Capacitor).
 
-## Plano de implementação
+## Pendente
 
-1. **Calculadora:** `formatarNumeroSVS`, `codigoIBGESeisDigitos`, os dois geradores,
-   `codificarArquivoSVS` e `nomeArquivoSVS`, com os critérios de aceite
-   como testes (incluindo a comparação com `Alvarães-AM.lira`). Marcar RN-ARQ-001 a 005 em
-   [situação da calculadora](../dominio/situacao-calculadora.md).
-2. **Publicar a calculadora 0.0.5** no npm, com autorização explícita do usuário (o `npm version`
-   faz push), e subir a dependência no app.
-3. **App:** `salvarArquivo` (e os PDFs do sorteio passam a usá-lo), botão e prévia na revisão,
-   `arquivoSVS` e a nova regra da Entrega em `calcularJornada`.
-4. **Comparação com o programa oficial** (questões em aberto); ajustar o formatador se preciso.
-5. Atualizar F-JOR-002 e F-JOR-007 em [jornada](jornada.md) e esta spec para "Implementada".
+Comparar com o programa oficial (questões em aberto) e ajustar `formatarNumeroSVS` se preciso.
