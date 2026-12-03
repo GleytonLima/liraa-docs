@@ -5,7 +5,7 @@
 - **Depende de:** [arquivos para a vigilância](arquivos-svs.md) (gerador do `.lia`, `salvarArquivo`,
   regra da Entrega).
 - **Base:** [jornada](jornada.md) ("Fora do escopo da Fase 1: … fluxo do LIA sem estratos");
-  [plano de experiência](../../ux/plano-experiencia.md) seções 5.2, 5.5 a 5.7;
+  [decisões de experiência](../../ux/decisoes-de-experiencia.md);
   [API de envios](api-envios.md); [ADR-0004](../../adr/0004-regras-de-calculo-em-biblioteca-separada.md);
   [ADR-0010](../../adr/0010-desvios-intencionais-do-sistema-oficial.md);
   [ADR-0013](../../adr/0013-mapa-de-risco-por-municipio.md) (mapa colorido pelo IIP).

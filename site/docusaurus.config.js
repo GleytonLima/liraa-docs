@@ -79,7 +79,7 @@ const config = {
                 items: [
                     { type: 'doc', docId: 'specs/README', label: 'Specs', position: 'left' },
                     { type: 'doc', docId: 'adr/README', label: 'Decisões (ADR)', position: 'left' },
-                    { type: 'doc', docId: 'ux/plano-experiencia', label: 'UX', position: 'left' },
+                    { type: 'doc', docId: 'ux/decisoes-de-experiencia', label: 'Experiência (UX)', position: 'left' },
                     { href: 'https://liraa.maolabs.com.br', label: 'Abrir o app', position: 'right' },
                     { href: 'https://github.com/GleytonLima/liraa-docs', label: 'GitHub', position: 'right' },
                 ],

@@ -43,8 +43,7 @@ Foram considerados três tipos de mapa:
 ## Consequências
 
 - O mapa é legível sem cor: cada município tem rótulo ou dica com nome, IIP e risco, e há uma
-  tabela equivalente ao lado (acessibilidade, [plano de experiência](../ux/plano-experiencia.md)
-  seção 7).
+  tabela equivalente ao lado (acessibilidade, [decisões de experiência](../ux/decisoes-de-experiencia.md#acessibilidade)).
 - Municípios sem envio no ciclo aparecem em cinza, com a legenda "sem envio".
 - Antes de implementar: escolher a fonte da malha (arquivos do IBGE ou a API de malhas do IBGE),
   medir o tamanho por UF depois de simplificar e registrar a licença e a atribuição na tela.

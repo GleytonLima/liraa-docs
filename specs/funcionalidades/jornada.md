@@ -2,7 +2,7 @@
 
 - **Status:** Implementada no `liraa-app` (2026-11-28), validada em tela de PC (1366 px) e de
   celular (375 px)
-- **Base:** [plano de experiência](../../ux/plano-experiencia.md) seções 4, 5.1 e 5.2;
+- **Base:** [decisões de experiência](../../ux/decisoes-de-experiencia.md);
   [ADR-0011](../../adr/0011-pc-como-alvo-principal-pwa.md); [ADR-0012](../../adr/0012-padrao-digital-de-governo-sem-marca-govbr.md).
 - **Regras de domínio usadas:** RN-TIPO-001, RN-TIPO-002, RN-CON-001 a RN-CON-003, RN-GER-003.
 

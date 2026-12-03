@@ -1,7 +1,7 @@
 # Funcionalidade: telas preparadas para o volume real de dados (Fase 3)
 
 - **Status:** Implementada nas etapas 2 e 3 (`liraa-app`, 2026-11-28). Aprovada depois da revisão EGM.
-- **Base:** crítica [U16](../../ux/critica-app-atual.md); [plano de experiência, seção 3.1](../../ux/plano-experiencia.md#31-volume-real-de-dados);
+- **Base:** teste com 44 estratos (2026-11-28); [decisões de experiência, volume real](../../ux/decisoes-de-experiencia.md#volume-real-de-dados);
   [ADR-0011](../../adr/0011-pc-como-alvo-principal-pwa.md) (PC primeiro);
   [ADR-0012](../../adr/0012-padrao-digital-de-governo-sem-marca-govbr.md) (Padrão Digital de Governo).
 - **Altera:** [plano e sorteio](plano-e-sorteio.md) F-PLA-001 e F-SOR-001 (troca as abas e a lista
@@ -45,7 +45,7 @@ sempre vê as ações e os totais, e passa de um estrato ao próximo sem tirar a
 - **Manter as abas e acrescentar busca:** as abas continuam exigindo rolagem horizontal e não
   mostram a situação de cada estrato. Descartada.
 - **Seletor com busca também no PC:** esconde a visão geral (quais estratos faltam). Fica só para
-  telas estreitas (F-VOL-003). A [seção 3.1 do plano de experiência](../../ux/plano-experiencia.md#31-volume-real-de-dados)
+  telas estreitas (F-VOL-003). O [volume real nas decisões de experiência](../../ux/decisoes-de-experiencia.md#volume-real-de-dados)
   já apontava a lista lateral como preferida.
 - **Lista paginada (blocos de 50):** cria uma navegação a mais sem ganho sobre lista com rolagem
   própria e busca. Descartada.
@@ -71,7 +71,7 @@ digitar e sortear em lote vem numa spec seguinte, que reaproveita esta lista.
 
 **Pendente de confirmação:** o maior número real de estratos e de bairros por estrato. Fonte
 provável: arquivos `.lira` (exportação do programa oficial) de capitais ou os coordenadores
-entrevistados na Fase 0 do [plano de experiência](../../ux/plano-experiencia.md#9-roteiro-em-fases).
+entrevistados ([o que ainda não foi validado](../../ux/decisoes-de-experiencia.md#o-que-ainda-não-foi-validado-com-usuários)).
 Se os números reais passarem desses volumes, esta spec é revista.
 
 ## F-VOL-002 — Situação de cada estrato
@@ -352,8 +352,8 @@ antes desta spec.)
    `console.log` do levantamento inteiro em `levantamento.service.ts`, e por último rolagem virtual
    (`@angular/cdk/scrolling`, rolando com `scrollToIndex`).
 7. Validação no navegador (manual, com medições anotadas na PR) em 1366 × 768 e 375 × 812 px;
-   atualizar F-PLA-001 e F-SOR-001 em [plano e sorteio](plano-e-sorteio.md), marcar
-   [U16](../../ux/critica-app-atual.md) como resolvida nas etapas 2 e 3 e acrescentar à skill
+   atualizar F-PLA-001 e F-SOR-001 em [plano e sorteio](plano-e-sorteio.md), registrar o
+   problema do teste com 44 estratos como resolvido nas etapas 2 e 3 e acrescentar à skill
    `liraa-app/.claude/skills/padrao-digital-govbr/SKILL.md` o padrão lista e detalhe para volumes
    grandes.
 

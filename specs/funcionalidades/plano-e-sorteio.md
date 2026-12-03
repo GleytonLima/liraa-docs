@@ -1,7 +1,7 @@
 # Funcionalidade: plano amostral e sorteio (Fase 2)
 
 - **Status:** Implementada (calculadora 0.0.4 publicada no npm; `liraa-app` em 2026-11-28)
-- **Base:** [plano de experiência](../../ux/plano-experiencia.md) seções 5.3 e 5.4;
+- **Base:** [decisões de experiência](../../ux/decisoes-de-experiencia.md);
   [jornada](jornada.md) etapas 2 e 3; [ADR-0010](../../adr/0010-desvios-intencionais-do-sistema-oficial.md);
   [ADR-0011](../../adr/0011-pc-como-alvo-principal-pwa.md).
 - **Regras de domínio:** RN-AMO-001 a RN-AMO-008, RN-SOR-001 a RN-SOR-005.

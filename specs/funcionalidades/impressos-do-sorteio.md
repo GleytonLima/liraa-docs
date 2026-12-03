@@ -125,8 +125,8 @@ o PDF com 2 estratos e avisa que o terceiro ficou de fora.
 ## Fora do escopo
 
 - **Marcar quarteirões feitos dentro do app** (lista de conferência digital, sincronizada entre
-  agentes): é o "Campo digital" da Fase 4 do [plano de experiência](../../ux/plano-experiencia.md),
-  que depende de validar a demanda com coordenadores.
+  agentes): depende de validar a demanda com coordenadores
+  ([decisões de experiência](../../ux/decisoes-de-experiencia.md#o-que-ainda-não-foi-validado-com-usuários)).
 - Gerar ou imprimir o **BCL**: é formulário oficial do Ministério da Saúde e continua sendo usado
   como está.
 - Mapa ou croqui dos quarteirões ([ADR-0013](../../adr/0013-mapa-de-risco-por-municipio.md)).

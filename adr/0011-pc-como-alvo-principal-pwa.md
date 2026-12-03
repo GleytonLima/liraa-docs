@@ -10,7 +10,7 @@
 ## Contexto
 
 O app foi desenhado para celular (telas de uma coluna para 375 px). A análise do fluxo real do
-LIRAa/LIA ([plano de experiência](../ux/plano-experiencia.md), seção 2) mostra que o usuário
+LIRAa/LIA ([decisões de experiência](../ux/decisoes-de-experiencia.md#quem-usa-e-onde)) mostra que o usuário
 principal é o **coordenador municipal**. Ele monta estratos e bairros, faz o sorteio e transcreve
 o consolidado a partir do boletim de papel dos agentes, quase sempre num **computador** da
 secretaria. O agente em campo usa papel.
@@ -50,5 +50,5 @@ navegação lateral (`ion-split-pane`) se adapta a telas largas; as telas de con
 
 ## Referências
 
-- [ux/plano-experiencia.md](../ux/plano-experiencia.md), [ux/critica-app-atual.md](../ux/critica-app-atual.md)
+- [ux/decisoes-de-experiencia.md](../ux/decisoes-de-experiencia.md)
 - `liraa-app/angular.json`, `liraa-app/src/manifest.webmanifest`, `liraa-app/src/app/app.component.html`

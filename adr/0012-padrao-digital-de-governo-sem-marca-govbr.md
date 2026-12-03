@@ -57,4 +57,4 @@ Ao mesmo tempo:
 - Padrões digitais — https://www.gov.br/governodigital/pt-br/padroes-digitais
 - Manual da marca gov.br — https://www.gov.br/governodigital/pt-br/legislacao/gov-br/govbr-manualmarca.pdf
 - Design System 4.0 (Serpro) — https://www.serpro.gov.br/menu/noticias/noticias-2024/design-system-4.0
-- [ux/plano-experiencia.md](../ux/plano-experiencia.md)
+- [ux/decisoes-de-experiencia.md](../ux/decisoes-de-experiencia.md)

@@ -2,7 +2,7 @@
 
 - **Status:** Implementada (2026-11-28) na calculadora 0.0.5, publicada no npm em 2026-11-30, e no
   `liraa-app`. Falta a comparação com o programa oficial (questões em aberto).
-- **Base:** [plano de experiência](../../ux/plano-experiencia.md) seção 5.7 (Entrega: o arquivo é "a
+- **Base:** [decisões de experiência](../../ux/decisoes-de-experiencia.md#decisões-por-tela) (Entrega: o arquivo é "a
   entrega obrigatória", o envio ao servidor é opcional); [jornada](jornada.md) F-JOR-001, F-JOR-002
   e F-JOR-007; [ADR-0004](../../adr/0004-regras-de-calculo-em-biblioteca-separada.md) (regras na
   biblioteca); [ADR-0009](../../adr/0009-sistema-oficial-como-oraculo-das-regras.md) (programa
