@@ -1,0 +1,30 @@
+{
+  "version.label": {
+    "message": "Current",
+    "description": "The label for version current"
+  },
+  "sidebar.documentacao.category.Specs": {
+    "message": "Specs",
+    "description": "The label for category 'Specs' in sidebar 'documentacao'"
+  },
+  "sidebar.documentacao.category.Domínio": {
+    "message": "Domain",
+    "description": "The label for category 'Domínio' in sidebar 'documentacao'"
+  },
+  "sidebar.documentacao.category.Funcionalidades": {
+    "message": "Features",
+    "description": "The label for category 'Funcionalidades' in sidebar 'documentacao'"
+  },
+  "sidebar.documentacao.category.Decisões (ADR)": {
+    "message": "Decisions (ADR)",
+    "description": "The label for category 'Decisões (ADR)' in sidebar 'documentacao'"
+  },
+  "sidebar.documentacao.category.Experiência (UX)": {
+    "message": "Experience (UX)",
+    "description": "The label for category 'UX' in sidebar 'documentacao'"
+  },
+  "sidebar.documentacao.category.Sistema oficial": {
+    "message": "Official system",
+    "description": "The label for category 'Sistema oficial' in sidebar 'documentacao'"
+  }
+}

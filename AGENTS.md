@@ -14,6 +14,9 @@ Os repositórios de código (`liraa-calculadora-typescript`, `liraa-app`,
   GitHub Pages a cada push. Ele só lê as pastas acima. Para ver no computador:
   `cd site && npm ci && npm start`. Links entre documentos apontam para arquivos `.md`, nunca para
   pastas: link quebrado falha o build.
+- `site/i18n/{es,en}/docusaurus-plugin-content-docs/current/` — traduções do site, com os mesmos
+  caminhos do original. O português é a fonte: ao mudar uma página, atualize as traduções no mesmo
+  commit (página sem tradução aparece em português). Links e âncoras ficam iguais ao original.
 
 ## Regras de trabalho
 

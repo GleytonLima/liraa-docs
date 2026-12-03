@@ -30,7 +30,11 @@ module.exports = function remarkPlantuml() {
             if (no.type !== 'image' || !/\.puml$/i.test(no.url || '')) {
                 return;
             }
-            const caminho = path.resolve(path.dirname(arquivo.path), decodeURI(no.url));
+            let caminho = path.resolve(path.dirname(arquivo.path), decodeURI(no.url));
+            if (!fs.existsSync(caminho)) {
+                // Página traduzida (site/i18n/<idioma>/.../current/): o .puml fica só no original.
+                caminho = caminho.replace(/[\\/]site[\\/]i18n[\\/][^\\/]+[\\/]docusaurus-plugin-content-docs[\\/]current/, '');
+            }
             no.url = `https://www.plantuml.com/plantuml/svg/${codificar(fs.readFileSync(caminho, 'utf8'))}`;
         });
     };
