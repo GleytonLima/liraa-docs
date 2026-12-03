@@ -56,6 +56,20 @@ Three types of map were considered:
 The map is in the active organization's dashboard, visible to owners and managers, with filters by
 country, region and cycle ([ADR-0018](0018-organizacoes-multi-tenant.md)). Not yet implemented.
 
+## Update (2026-12-03): implemented
+
+Implemented in `liraa-app` as the **Dashboard** tab of the submissions screen
+([risk dashboard](../specs/funcionalidades/painel-de-risco.md), F-PNL-004). Choices for the "Before
+implementing" item:
+
+- **Mesh source:** IBGE meshes API v3, minimum quality, TopoJSON per state, stored in the app in
+  `assets/malhas/<UF>.json` (27 files, 5,570 municipalities, 1.4 MB in total; the largest, MG, is
+  200 KB). The PWA caches each file the first time it is opened.
+- **Drawing:** SVG made in the app, without a map library (equirectangular projection corrected by
+  the mean latitude, enough for one state).
+- **Attribution:** "Municipal boundaries: IBGE" below the map. Public IBGE data.
+- **Cycle:** month the period starts. Outside Brazil, for now, only the table.
+
 ## References
 
 - [ADR-0008](0008-complementar-conta-ovos-e-sistema-oficial.md), [ADR-0012](0012-padrao-digital-de-governo-sem-marca-govbr.md)

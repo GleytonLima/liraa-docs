@@ -54,6 +54,20 @@ Se consideraron tres tipos de mapa:
 El mapa queda en el panel de la organización activa, visible para propietarios y gestores, con filtros por país,
 región y ciclo ([ADR-0018](0018-organizacoes-multi-tenant.md)). Aún no implementado.
 
+## Actualización (2026-12-03): implementado
+
+Implementado en `liraa-app` como pestaña **Panel** de la pantalla de envíos
+([panel de riesgo](../specs/funcionalidades/painel-de-risco.md), F-PNL-004). Decisiones del punto
+"Antes de implementar":
+
+- **Fuente de la malla:** API de mallas v3 del IBGE, calidad mínima, TopoJSON por UF, guardada en
+  la app en `assets/malhas/<UF>.json` (27 archivos, 5.570 municipios, 1,4 MB en total; el mayor, MG,
+  tiene 200 KB). La PWA guarda cada archivo la primera vez que se abre.
+- **Dibujo:** SVG hecho en la app, sin biblioteca de mapas (proyección equirrectangular corregida
+  por la latitud media, suficiente para un estado).
+- **Atribución:** "Malla municipal: IBGE" debajo del mapa. Dato público del IBGE.
+- **Ciclo:** mes del inicio del período. Fuera de Brasil, por ahora, solo la tabla.
+
 ## Referencias
 
 - [ADR-0008](0008-complementar-conta-ovos-e-sistema-oficial.md), [ADR-0012](0012-padrao-digital-de-governo-sem-marca-govbr.md)
