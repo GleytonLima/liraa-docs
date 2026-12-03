@@ -3,8 +3,9 @@
 - **Status:** Aprovada em 2026-12-01 (Brasil e Honduras); ampliada no mesmo dia para os 19 países de
   língua espanhola e portuguesa da América Latina. Implementados no `liraa-app` (2026-12-01):
   F-PAIS-001, F-PAIS-002, o aviso do F-PAIS-003 no cadastro e na Revisão, e do F-PAIS-004 a parte
-  de esconder o arquivo fora do Brasil (o envio à organização vale em todos os países, ADR-0018). Pendentes: aviso no PDF de índices, conclusão da
-  Entrega fora do Brasil pelo PDF e rodapé por país.
+  de esconder o arquivo fora do Brasil (o envio à organização vale em todos os países, ADR-0018). Concluídos em
+  2026-12-03: aviso no PDF de índices (calculadora 0.0.8), Entrega fora do Brasil concluída pelo PDF,
+  rodapé (ver F-PAIS-004) e nomes acentuados de Honduras.
 - **Base:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [idiomas](idiomas.md) (ADR-0015);
   [jornada](jornada.md); [arquivos para a vigilância](arquivos-svs.md); [API de envios](api-envios.md).
 - **Origem:** comentário na Play Store perguntando se o app serve para Honduras.
@@ -86,8 +87,10 @@ Honduras, a capital é o município "Distrito Central" e é encontrada por "Tegu
 
 **Qualidade dos dados (listas geradas em 2026-12-01):**
 
-- Honduras e Peru vêm quase sem acentos (os 18 departamentos de Honduras foram acentuados à mão);
-  a busca ignora acentos, mas a exibição precisa de fonte acentuada — pendência.
+- Honduras e Peru vêm quase sem acentos. Em Honduras, os 18 departamentos foram acentuados à mão e,
+  em 2026-12-03, 75 municípios pela lista da Wikipédia em espanhol (Anexo:Municipios de Honduras,
+  revisão de 13/03/2026), casando nome sem acento dentro do departamento; nomes que diferem além do
+  acento ficaram como no HDX (ex.: "Wampusirpi", "San Juan de Flores"). Peru: pendência.
 - Algumas listas são de anos anteriores (ex.: Panamá tem 76 distritos no HDX; hoje são mais).
 - Em Honduras, seis municípios têm nomes diferentes entre camadas do HDX (ex.: HN0413 "Nueva
   Arcadia" × "La Entrada"); vale o da camada de limites.
@@ -111,10 +114,15 @@ Honduras, a capital é o município "Distrito Central" e é encontrada por "Tegu
 | Arquivo `.lira`/`.lia` | Sim (F-ARQ-004) | **Não** — o arquivo é do programa oficial brasileiro |
 | PDF de índices | Sim | Sim, com o aviso de método |
 | Envio ao servidor | Sim (opcional) | Sim (opcional), para a organização ativa ([organizações](organizacoes.md)) |
-| Rodapé | "Não é um sistema oficial do Ministério da Saúde." | "No es un sistema oficial del ministerio de salud de {país}." |
+| Rodapé | "Não é um sistema oficial do Ministério da Saúde do Brasil nem de outro governo." | o mesmo |
 
-Sem arquivo nem envio, a etapa de Entrega fora do Brasil oferece o PDF de índices e se conclui ao
-baixá-lo (F-JOR-002 ganha esse caso).
+No LIRAa, a etapa de Entrega fora do Brasil oferece o PDF de índices (com o aviso de método em todas
+as páginas) e se conclui ao baixá-lo; como o arquivo, o PDF fica "desatualizado" se os dados mudarem
+depois. O LIA não tem PDF de índices: fora do Brasil, a Entrega dele se conclui pelo envio.
+
+**Rodapé (decisão de 2026-12-03):** o rodapé aparece nas telas de lista e de Ajuda, que não pertencem
+a um levantamento, então não há país para citar. Um texto só, que nega vínculo com qualquer governo,
+serve a todos os países e atende à política da Google Play (app com informação de governo).
 
 **Critério de aceite:** fora do Brasil, a Entrega não mostra "Baixar arquivo .lia"; mostra o envio à
 organização ativa.
@@ -129,6 +137,6 @@ organização ativa.
 - **Licença do GADM**: Cuba, El Salvador, Nicarágua, Panamá e Uruguai vêm do GADM no HDX. O HDX
   publica como CC BY-IGO, mas os termos do GADM permitem só uso não comercial e restringem a
   redistribuição. Confirmar antes de divulgar o app nesses países, ou trocar por fonte oficial.
-- Nomes acentuados de Honduras e Peru (fontes oficiais: INE de Honduras, INEI/IGN do Peru).
+- Nomes acentuados do Peru (fonte oficial: INEI/IGN do Peru).
 - Revisão do glossário em espanhol (F-IDI-004) por quem trabalha com vigilância nesses países.
 - Perguntar a quem comentou na Play Store qual formulário/método usa hoje.

@@ -3,8 +3,9 @@
 - **Estado:** Aprobada el 2026-12-01 (Brasil y Honduras); ampliada el mismo día a los 19 países de
   lengua española y portuguesa de América Latina. Implementados en `liraa-app` (2026-12-01):
   F-PAIS-001, F-PAIS-002, el aviso del F-PAIS-003 en el registro y en la Revisión, y del F-PAIS-004 la parte
-  de ocultar el archivo fuera de Brasil (el envío a la organización vale en todos los países, ADR-0018). Pendientes: aviso en el PDF de índices, conclusión de la
-  Entrega fuera de Brasil por el PDF y pie de página por país.
+  de ocultar el archivo fuera de Brasil (el envío a la organización vale en todos los países, ADR-0018). Concluidos el
+  2026-12-03: aviso en el PDF de índices (calculadora 0.0.8), Entrega fuera de Brasil concluida por el PDF,
+  pie de página (ver F-PAIS-004) y nombres acentuados de Honduras.
 - **Base:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [idiomas](idiomas.md) (ADR-0015);
   [jornada](jornada.md); [archivos para la vigilancia](arquivos-svs.md); [API de envíos](api-envios.md).
 - **Origen:** comentario en la Play Store preguntando si la app sirve para Honduras.
@@ -87,8 +88,10 @@ y "Comayagüela".
 
 **Calidad de los datos (listas generadas el 2026-12-01):**
 
-- Honduras y Perú vienen casi sin tildes (los 18 departamentos de Honduras se acentuaron a mano);
-  la búsqueda ignora las tildes, pero la visualización necesita una fuente acentuada — pendiente.
+- Honduras y Perú vienen casi sin tildes. En Honduras, los 18 departamentos se acentuaron a mano y,
+  el 2026-12-03, 75 municipios con la lista de Wikipedia en español (Anexo:Municipios de Honduras,
+  revisión del 13/03/2026), comparando el nombre sin tildes dentro del departamento; los nombres que
+  difieren en algo más que la tilde quedaron como en el HDX (ej.: "Wampusirpi", "San Juan de Flores"). Perú: pendiente.
 - Algunas listas son de años anteriores (ej.: Panamá tiene 76 distritos en HDX; hoy son más).
 - En Honduras, seis municipios tienen nombres distintos entre capas de HDX (ej.: HN0413 "Nueva
   Arcadia" × "La Entrada"); vale el de la capa de límites.
@@ -113,10 +116,16 @@ municipio.
 | Archivo `.lira`/`.lia` | Sí (F-ARQ-004) | **No** — el archivo es del programa oficial brasileño |
 | PDF de índices | Sí | Sí, con el aviso de método |
 | Envío al servidor | Sí (opcional) | Sí (opcional), a la organización activa ([organizaciones](organizacoes.md)) |
-| Pie de página | "No es un sistema oficial del Ministerio de Salud de Brasil." | "No es un sistema oficial del ministerio de salud de {país}." |
+| Pie de página | "No es un sistema oficial del Ministerio de Salud de Brasil ni de otro gobierno." | el mismo |
 
-Sin archivo ni envío, la etapa de Entrega fuera de Brasil ofrece el PDF de índices y se concluye al
-descargarlo (F-JOR-002 gana ese caso).
+En el LIRAa, la etapa de Entrega fuera de Brasil ofrece el PDF de índices (con el aviso de método en todas
+las páginas) y se concluye al descargarlo; como el archivo, el PDF queda "desactualizado" si los datos
+cambian después. El LIA no tiene PDF de índices: fuera de Brasil, su Entrega se concluye por el envío.
+
+**Pie de página (decisión del 2026-12-03):** el pie aparece en las pantallas de lista y de Ayuda, que no
+pertenecen a un levantamiento, así que no hay país que citar. Un solo texto, que niega vínculo con
+cualquier gobierno, sirve para todos los países y cumple la política de Google Play (app con información
+de gobierno).
 
 **Criterio de aceptación:** fuera de Brasil, la Entrega no muestra "Descargar archivo .lia"; muestra
 el envío a la organización activa.
@@ -131,6 +140,6 @@ el envío a la organización activa.
 - **Licencia de GADM**: Cuba, El Salvador, Nicaragua, Panamá y Uruguay vienen de GADM en HDX. HDX
   los publica como CC BY-IGO, pero los términos de GADM permiten solo uso no comercial y restringen la
   redistribución. Confirmar antes de divulgar la app en esos países, o cambiar por una fuente oficial.
-- Nombres acentuados de Honduras y Perú (fuentes oficiales: INE de Honduras, INEI/IGN del Perú).
+- Nombres acentuados del Perú (fuente oficial: INEI/IGN del Perú).
 - Revisión del glosario en español (F-IDI-004) por quien trabaja en vigilancia en esos países.
 - Preguntar a quien comentó en la Play Store qué formulario/método usa hoy.

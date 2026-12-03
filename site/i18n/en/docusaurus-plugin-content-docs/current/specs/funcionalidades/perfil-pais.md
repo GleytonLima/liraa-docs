@@ -3,8 +3,9 @@
 - **Status:** Approved on 2026-12-01 (Brazil and Honduras); expanded the same day to the 19
   Spanish- and Portuguese-speaking countries of Latin America. Implemented in `liraa-app` (2026-12-01):
   F-PAIS-001, F-PAIS-002, the F-PAIS-003 notice in registration and in the Review, and from F-PAIS-004 the
-  part that hides the file outside Brazil (submission to the organization works in all countries, ADR-0018). Pending: notice in the indices PDF,
-  completing the Delivery outside Brazil through the PDF, and footer by country.
+  part that hides the file outside Brazil (submission to the organization works in all countries, ADR-0018). Done on
+  2026-12-03: notice in the indices PDF (calculadora 0.0.8), Delivery outside Brazil completed through the PDF,
+  footer (see F-PAIS-004) and accented names for Honduras.
 - **Basis:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [languages](idiomas.md) (ADR-0015);
   [journey](jornada.md); [files for surveillance](arquivos-svs.md); [submissions API](api-envios.md).
 - **Origin:** a Play Store comment asking whether the app works for Honduras.
@@ -86,8 +87,10 @@ Honduras, the capital is the municipality "Distrito Central" and is found by "Te
 
 **Data quality (lists generated on 2026-12-01):**
 
-- Honduras and Peru come almost without accents (the 18 departments of Honduras were accented by hand);
-  the search ignores accents, but the display needs an accented source — pending.
+- Honduras and Peru come almost without accents. In Honduras, the 18 departments were accented by hand
+  and, on 2026-12-03, 75 municipalities from the Spanish Wikipedia list (Anexo:Municipios de Honduras,
+  revision of 2026-03-13), matching the unaccented name within the department; names that differ by more
+  than the accent were kept as in HDX (e.g. "Wampusirpi", "San Juan de Flores"). Peru: pending.
 - Some lists are from previous years (e.g. Panama has 76 districts on HDX; today there are more).
 - In Honduras, six municipalities have different names across HDX layers (e.g. HN0413 "Nueva
   Arcadia" × "La Entrada"); the boundaries layer name prevails.
@@ -111,10 +114,15 @@ Honduras, the capital is the municipality "Distrito Central" and is found by "Te
 | `.lira`/`.lia` file | Yes (F-ARQ-004) | **No** — the file belongs to the official Brazilian program |
 | Indices PDF | Yes | Yes, with the method notice |
 | Submission to the server | Yes (optional) | Yes (optional), to the active organization ([organizations](organizacoes.md)) |
-| Footer | "Not an official system of the Brazilian Ministry of Health." | "Not an official system of the ministry of health of {país}." |
+| Footer | "Not an official system of the Brazilian Ministry of Health or of any other government." | the same |
 
-With neither file nor submission, the Delivery step outside Brazil offers the indices PDF and is completed by
-downloading it (F-JOR-002 gains this case).
+In LIRAa, the Delivery step outside Brazil offers the indices PDF (with the method notice on every page)
+and is completed by downloading it; like the file, the PDF becomes "out of date" if the data change
+afterwards. LIA has no indices PDF: outside Brazil, its Delivery is completed by the submission.
+
+**Footer (decision of 2026-12-03):** the footer appears on the list and Help screens, which do not belong
+to a survey, so there is no country to name. A single text that denies ties to any government works for
+every country and meets the Google Play policy (app with government information).
 
 **Acceptance criterion:** outside Brazil, the Delivery does not show "Download .lia file"; it shows the submission to the
 active organization.
@@ -129,6 +137,6 @@ active organization.
 - **GADM license**: Cuba, El Salvador, Nicaragua, Panama and Uruguay come from GADM on HDX. HDX
   publishes them as CC BY-IGO, but the GADM terms allow only non-commercial use and restrict
   redistribution. Confirm before promoting the app in those countries, or switch to an official source.
-- Accented names for Honduras and Peru (official sources: INE of Honduras, INEI/IGN of Peru).
+- Accented names for Peru (official source: INEI/IGN of Peru).
 - Review of the Spanish glossary (F-IDI-004) by people working in surveillance in those countries.
 - Ask the Play Store commenter which form/method they use today.
