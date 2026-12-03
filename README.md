@@ -8,15 +8,18 @@ O LIRAa App é uma versão web/mobile, offline-first, do Levantamento Rápido de
 LIRAa/LIA, um programa desktop do Ministério da Saúde. O projeto começou como TCC da
 pós-graduação em Desenvolvimento Web Full Stack da PUC Minas (2024).
 
+Também em site, com busca e diagramas: **https://gleytonlima.github.io/liraa-docs/**
+([ADR-0019](adr/0019-site-da-documentacao-com-docusaurus.md)).
+
 ## Onde está cada coisa
 
 | Pasta | Conteúdo |
 |---|---|
 | [`specs/`](specs/README.md) | Especificações e regras de negócio (`RN-*`). Fonte de verdade do comportamento. |
 | [`adr/`](adr/README.md) | Decisões de arquitetura, incluindo as retroativas do TCC. |
-| [`engenharia-reversa/`](engenharia-reversa/) | Evidências extraídas do Sistema LIRAa/LIA oficial. |
-| [`ux/`](ux/) | Crítica do app atual e plano de experiência. |
-| [`diagramas/`](diagramas/) | Diagramas PlantUML (classes, casos de uso, backend). |
+| [`engenharia-reversa/`](engenharia-reversa/sistema-liraa-lia-desktop.md) | Evidências extraídas do Sistema LIRAa/LIA oficial. |
+| [`ux/`](ux/critica-app-atual.md) | [Crítica do app atual](ux/critica-app-atual.md) e [plano de experiência](ux/plano-experiencia.md). |
+| [`diagramas/`](diagramas/README.md) | Diagramas PlantUML (classes, casos de uso, backend). |
 
 ## Repositórios
 

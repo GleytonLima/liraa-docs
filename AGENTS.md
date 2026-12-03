@@ -9,7 +9,11 @@ Os repositórios de código (`liraa-calculadora-typescript`, `liraa-app`,
 - `specs/` — fonte de verdade do comportamento. Leia `specs/README.md` antes de editar.
 - `adr/` — decisões de arquitetura. Leia `adr/README.md`.
 - `engenharia-reversa/` — evidências do Sistema LIRAa/LIA oficial.
-- `diagramas/` — PlantUML.
+- `diagramas/` — PlantUML. No site, `![Título](arquivo.puml)` desenha o diagrama.
+- `site/` — site Docusaurus ([ADR-0019](adr/0019-site-da-documentacao-com-docusaurus.md)), publicado no
+  GitHub Pages a cada push. Ele só lê as pastas acima. Para ver no computador:
+  `cd site && npm ci && npm start`. Links entre documentos apontam para arquivos `.md`, nunca para
+  pastas: link quebrado falha o build.
 
 ## Regras de trabalho
 

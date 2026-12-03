@@ -1,6 +1,6 @@
 # ADR-NNNN: Título curto no imperativo
 
-- **Status:** Proposta | Aceita | Rejeitada | Substituída por [ADR-XXXX](XXXX-titulo.md) | Obsoleta
+- **Status:** Proposta | Aceita | Rejeitada | Substituída por `[ADR-XXXX](XXXX-titulo.md)` | Obsoleta
 - **Data:** AAAA-MM-DD
 - **Decisores:** quem decidiu
 - **Tipo:** Nova | Retroativa (registro de decisão já tomada, contexto reconstruído)
