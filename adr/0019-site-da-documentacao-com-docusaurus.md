@@ -16,7 +16,7 @@ como texto. A documentação da calculadora já é um site no GitHub Pages.
 Um site **Docusaurus** em `site/`, publicado no **GitHub Pages**
 (`https://gleytonlima.github.io/liraa-docs/`) a cada push na `main`:
 
-- Os documentos **ficam onde estão** (`specs/`, `adr/`, `ux/`, `engenharia-reversa/`,
+- Os documentos **ficam onde estão** (`specs/`, `adr/`, `ux/`, `sistema-oficial/`,
   `diagramas/`). O site só os lê, e o GitHub continua mostrando tudo como antes.
 - Os `.md` são lidos como Markdown comum (`format: 'detect'`), sem MDX. Nada precisa mudar na
   escrita: `<`, `{` e tabelas largas funcionam.

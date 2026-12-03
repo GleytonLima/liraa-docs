@@ -8,8 +8,8 @@ Fonte de verdade das regras de cálculo do LIRAa App. Convenções de IDs e rast
 - **MS-2013** — Manual do LIRAa, Ministério da Saúde, 2013.
 - **MS-2025** — Diretrizes Nacionais para Prevenção e Controle das Arboviroses Urbanas, 2025.
 - **CEVS-RS** — *Dúvidas frequentes LIRAa/LIA* e *Instruções para uso do Sistema LIRAa/LIA*.
-- **SIS** — Sistema LIRAa/LIA oficial, versão de 2020-12-02, por engenharia reversa
-  ([evidências](../../engenharia-reversa/sistema-liraa-lia-desktop.md)). Quando o manual é omisso,
+- **SIS** — Sistema LIRAa/LIA oficial, versão de 2020-12-02, pelo estudo do programa
+  ([evidências](../../sistema-oficial/sistema-liraa-lia-desktop.md)). Quando o manual é omisso,
   **SIS** é a referência ([ADR-0009](../../adr/0009-sistema-oficial-como-oraculo-das-regras.md)).
 
 **Certeza:** *confirmado* = lido no código ou norma; *provável* = inferido.
@@ -164,7 +164,7 @@ O quarteirão inicial `IC` é um **inteiro** sorteado entre 1 e `round(IA, 0)`.
 - **Fonte:** SIS (`IC = Random(round(IA)) + Random(2)`, com 0 virando 1). **Certeza:** confirmado.
 - **Observação:** o MS-2013 fala em início casual decimal entre 0 e IA (ex.: 0,70). O programa
   oficial usa inteiro e uma distribuição não uniforme. O LIRAa App adota inteiro **uniforme** em
-  `[1, round(IA, 0)]`; desvio registrado na engenharia reversa.
+  `[1, round(IA, 0)]`; desvio registrado no estudo do sistema oficial.
 
 ### RN-SOR-002 — Número de bairros do estrato
 
@@ -202,7 +202,7 @@ bairro **é incluída**.
 - **Exemplo (TCC):** estrato com 30 quarteirões, Qa = 3, IA = 10, IC = 4.
   Bairro A (20): 4, 14 → sobra 24 − 20 = 4. Bairro B (10): 4.
 - **Nota:** quando `inicio > Qb`, o programa oficial **não** desconta o bairro e o próximo bairro
-  reaproveita o mesmo início (comportamento tratado como erro; ver engenharia reversa). O LIRAa App
+  reaproveita o mesmo início (comportamento tratado como erro; ver o estudo do sistema oficial). O LIRAa App
   desconta `Qb`, mantendo a amostragem sistemática contínua.
 
 ### RN-SOR-004 — Bairro sem quarteirão sorteado

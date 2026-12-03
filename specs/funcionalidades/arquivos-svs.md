@@ -9,7 +9,7 @@
   oficial como referência); [ADR-0010](../../adr/0010-desvios-intencionais-do-sistema-oficial.md)
   ("o arquivo `.lira`/`.lia` continua idêntico ao oficial");
   [ADR-0011](../../adr/0011-pc-como-alvo-principal-pwa.md) (PC e PWA como alvo principal);
-  [engenharia reversa](../../engenharia-reversa/sistema-liraa-lia-desktop.md).
+  [estudo do sistema oficial](../../sistema-oficial/sistema-liraa-lia-desktop.md).
 - **Regras de domínio:** RN-GER-001 a RN-GER-003, RN-IND-003, RN-IND-006, RN-IND-007,
   RN-ARQ-001 a RN-ARQ-005.
 - **Depois desta:** [fluxo do LIA](fluxo-lia.md), que usa o gerador do `.lia` definido aqui.

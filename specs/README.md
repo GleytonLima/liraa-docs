@@ -12,7 +12,7 @@ por PR (ver [ADR-0002](../adr/0002-liraa-docs-como-hub-de-specs-e-adrs.md)).
 | `funcionalidades/` | Especificações de funcionalidades do app (fluxo, telas, critérios de aceite) |
 
 O porquê das escolhas de arquitetura fica em [`../adr/`](../adr/README.md). A evidência das regras
-extraídas do programa oficial fica em [`../engenharia-reversa/`](../engenharia-reversa/sistema-liraa-lia-desktop.md).
+extraídas do programa oficial fica em [`../sistema-oficial/`](../sistema-oficial/sistema-liraa-lia-desktop.md).
 
 ## Regras de negócio
 

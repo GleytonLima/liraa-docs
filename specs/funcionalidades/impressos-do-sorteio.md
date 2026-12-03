@@ -3,7 +3,7 @@
 - **Status:** Implementada no `liraa-app` (2026-11-28). `gerarRelatorioSorteioAmostra` marcado como
   obsoleto no código da calculadora, para sair na próxima versão publicada.
 - **Base:** [plano e sorteio](plano-e-sorteio.md) F-SOR-003 ("Baixar PDF");
-  [engenharia reversa do sistema oficial](../../engenharia-reversa/sistema-liraa-lia-desktop.md);
+  [estudo do sistema oficial](../../sistema-oficial/sistema-liraa-lia-desktop.md);
   manual do LIRAa (Ministério da Saúde, 2013), seções 4.3, 5 e 6.1 e Anexo III;
   [ADR-0009](../../adr/0009-sistema-oficial-como-oraculo-das-regras.md) (sistema oficial como referência);
   [ADR-0004](../../adr/0004-regras-de-calculo-em-biblioteca-separada.md) (cálculo na biblioteca).

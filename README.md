@@ -17,7 +17,7 @@ Também em site, com busca e diagramas: **https://gleytonlima.github.io/liraa-do
 |---|---|
 | [`specs/`](specs/README.md) | Especificações e regras de negócio (`RN-*`). Fonte de verdade do comportamento. |
 | [`adr/`](adr/README.md) | Decisões de arquitetura, incluindo as retroativas do TCC. |
-| [`engenharia-reversa/`](engenharia-reversa/sistema-liraa-lia-desktop.md) | Evidências extraídas do Sistema LIRAa/LIA oficial. |
+| [`sistema-oficial/`](sistema-oficial/sistema-liraa-lia-desktop.md) | Estudo do Sistema LIRAa/LIA oficial: regras e evidências. |
 | [`ux/`](ux/critica-app-atual.md) | [Crítica do app atual](ux/critica-app-atual.md) e [plano de experiência](ux/plano-experiencia.md). |
 | [`diagramas/`](diagramas/README.md) | Diagramas PlantUML (classes, casos de uso, backend). |
 

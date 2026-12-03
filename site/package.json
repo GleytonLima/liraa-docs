@@ -1,7 +1,7 @@
 {
   "name": "liraa-docs-site",
   "private": true,
-  "description": "Site da liraa-docs (Docusaurus). Lê as pastas specs/, adr/, ux/, engenharia-reversa/ e diagramas/ do repositório.",
+  "description": "Site da liraa-docs (Docusaurus). Lê as pastas specs/, adr/, ux/, sistema-oficial/ e diagramas/ do repositório.",
   "scripts": {
     "start": "docusaurus start",
     "build": "docusaurus build",

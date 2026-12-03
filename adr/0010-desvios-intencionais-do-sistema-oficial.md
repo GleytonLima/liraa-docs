@@ -8,8 +8,8 @@
 ## Contexto
 
 A [ADR-0009](0009-sistema-oficial-como-oraculo-das-regras.md) adota o programa oficial como
-referência das regras, e exige ADR para qualquer desvio intencional. A engenharia reversa
-([evidências](../engenharia-reversa/sistema-liraa-lia-desktop.md)) encontrou comportamentos que
+referência das regras, e exige ADR para qualquer desvio intencional. O estudo do sistema oficial
+([evidências](../sistema-oficial/sistema-liraa-lia-desktop.md)) encontrou comportamentos que
 parecem erros do programa oficial ou que contrariam o Manual do LIRAa.
 
 ## Decisão
@@ -48,4 +48,4 @@ alertas e as telas, nunca o formato entregue às regionais.
 ## Referências
 
 - [regras-negocio.md](../specs/dominio/regras-negocio.md)
-- [engenharia-reversa/sistema-liraa-lia-desktop.md](../engenharia-reversa/sistema-liraa-lia-desktop.md)
+- [sistema-oficial/sistema-liraa-lia-desktop.md](../sistema-oficial/sistema-liraa-lia-desktop.md)

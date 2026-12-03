@@ -29,7 +29,7 @@ O repositório `liraa-docs` passa a ser a **fonte única** de:
 - `specs/` — especificações de domínio e de funcionalidades, com regras identificadas
   (`RN-<ÁREA>-NNN`);
 - `adr/` — registros de decisões de arquitetura;
-- `engenharia-reversa/` — evidências extraídas do Sistema LIRAa/LIA oficial;
+- `sistema-oficial/` — evidências extraídas do Sistema LIRAa/LIA oficial;
 - `diagramas/` — diagramas PlantUML (já existentes).
 
 Os repositórios de código referenciam as regras pelos IDs (em testes, comentários e PRs) e

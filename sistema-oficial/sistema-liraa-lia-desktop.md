@@ -1,4 +1,4 @@
-# Engenharia reversa do Sistema LIRAa/LIA (desktop)
+# Estudo do Sistema LIRAa/LIA oficial
 
 Análise **estática** do programa oficial, feita em 2026-11-28 para servir de referência das regras
 do LIRAa App ([ADR-0009](../adr/0009-sistema-oficial-como-oraculo-das-regras.md)). O programa

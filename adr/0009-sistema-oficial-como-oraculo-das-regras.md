@@ -21,7 +21,7 @@ foram extraídos e as rotinas de cálculo foram desmontadas, sem executar o prog
 Quando o manual for omisso ou ambíguo, o **comportamento do Sistema LIRAa/LIA oficial** é a
 referência das regras do LIRAa App. Cada regra extraída é registrada em
 [specs/dominio](../specs/dominio/regras-negocio.md) com ID `RN-*`, com a evidência em
-[engenharia-reversa](../engenharia-reversa/sistema-liraa-lia-desktop.md) (rotina e endereço no executável) e o grau de
+[estudo do sistema oficial](../sistema-oficial/sistema-liraa-lia-desktop.md) (rotina e endereço no executável) e o grau de
 certeza (*confirmado* ou *provável*).
 
 Divergências intencionais em relação ao programa oficial (por exemplo, corrigir um erro dele)
@@ -42,6 +42,6 @@ exigem ADR própria.
 
 ## Referências
 
-- [engenharia-reversa/sistema-liraa-lia-desktop.md](../engenharia-reversa/sistema-liraa-lia-desktop.md)
+- [sistema-oficial/sistema-liraa-lia-desktop.md](../sistema-oficial/sistema-liraa-lia-desktop.md)
 - Manual do LIRAa, MS, 2013.
 - CEVS/RS, *Dúvidas frequentes LIRAa/LIA* e *Instruções para uso do Sistema LIRAa/LIA*.

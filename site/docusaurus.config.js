@@ -1,6 +1,6 @@
 // @ts-check
 // Site da liraa-docs (ADR-0019). Os documentos continuam nas pastas do repositório (specs/, adr/,
-// ux/, engenharia-reversa/, diagramas/); o site só os lê. Em `.md` vale Markdown comum (sem MDX),
+// ux/, sistema-oficial/, diagramas/); o site só os lê. Em `.md` vale Markdown comum (sem MDX),
 // então `<`, `{` e tabelas largas não quebram o build.
 
 const { themes: prismThemes } = require('prism-react-renderer');
@@ -38,7 +38,7 @@ const config = {
                         'specs/**/*.md',
                         'adr/**/*.md',
                         'ux/**/*.md',
-                        'engenharia-reversa/**/*.md',
+                        'sistema-oficial/**/*.md',
                         'diagramas/**/*.md',
                     ],
                     exclude: ['**/node_modules/**', 'site/**'],
