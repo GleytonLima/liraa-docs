@@ -30,8 +30,27 @@ usuários entram sem grupo e um administrador os inclui manualmente.
 
 - Sem servidor de identidade para manter.
 - Gestão de usuários pelo console da AWS, sem tela no app.
-- O app ainda carrega configurações antigas de Keycloak e Azure em `environment.ts`, que devem
-  ser removidas.
+- ~~O app ainda carrega configurações antigas de Keycloak e Azure em `environment.ts`~~:
+  removidas em 2026-12-02.
+
+## Atualização (2026-12-02): login só com Google
+
+Os grupos deram lugar às organizações ([ADR-0018](0018-organizacoes-multi-tenant.md)), e o login
+passou a ser **só com Google**:
+
+- O pool não aceita mais cadastro com usuário e senha (`allow_admin_create_user_only`). O client
+  só oferece o Google, e o app vai direto para ele (`identity_provider=Google`), sem a tela de
+  escolha do Cognito.
+- **Por quê:** o cadastro com senha não pedia nem confirmava o e-mail. Três pessoas ficaram presas
+  como "não confirmadas", sem conseguir entrar. Quem entrava ora com Google, ora com senha, virava
+  duas pessoas, com organizações separadas. Todos os usuários de fora (21 em 2026-12-02) já usavam
+  Google.
+- Os usuários de exemplo, que tinham senhas no repositório público, e os grupos `user-group` e
+  `admin-group` foram apagados. As contas presas e as contas extras do mantenedor também foram
+  apagadas.
+- **Consequência:** quem não tem conta Google não consegue enviar. Continua podendo usar o app
+  offline. Se aparecer essa necessidade, a volta exige confirmar o e-mail no cadastro e juntar as
+  contas do mesmo e-mail (gatilho *pre sign-up*).
 
 ## Referências
 

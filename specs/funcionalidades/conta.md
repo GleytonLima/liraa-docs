@@ -9,7 +9,7 @@
 
 ## Contexto
 
-O app funciona sem conta. A conta (Cognito, com Google ou e-mail e senha) só serve para enviar
+O app funciona sem conta. A conta (Cognito, só com Google; [ADR-0007](../../adr/0007-autenticacao-com-cognito.md)) só serve para enviar
 levantamentos ao servidor e para participar de organizações. Dados pessoais: nome, e-mail e o
 identificador do Cognito (`sub`), gravados no login e em cada envio (`dados_recebimento.usuario`).
 
