@@ -1,4 +1,6 @@
 @startuml
+' Backend do LIRAa (atualizado em 2026-12-02): DynamoDB (ADR-0014), login só com Google (ADR-0007),
+' organizações (ADR-0018), app como PWA no Firebase Hosting e no Android como TWA (ADR-0011, ADR-0017).
 !define AWSPUML https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v15.0/dist
 !includeurl AWSPUML/AWSCommon.puml
 !includeurl AWSPUML/SecurityIdentityCompliance/Cognito.puml
@@ -6,34 +8,41 @@
 !includeurl AWSPUML/ApplicationIntegration/SimpleNotificationService.puml
 !includeurl AWSPUML/ApplicationIntegration/SimpleQueueService.puml
 !includeurl AWSPUML/Compute/Lambda.puml
+!includeurl AWSPUML/Database/DynamoDB.puml
 !define ICONURL https://raw.githubusercontent.com/tupadr3/plantuml-icon-font-sprites/v2.4.0
 !include ICONURL/common.puml
-!includeurl ICONURL/devicons2/mongodb.puml
 !includeurl ICONURL/devicons2/angularjs.puml
 
+skinparam defaultTextAlignment center
 
-actor "Usuário" as User
-DEV2_ANGULARJS(angular, "SPA\nAngular")
-DEV2_MONGODB(mongodb, "<b>Banco de Dados\n<b>MongoDB", "Database") #YellowGreen
-DEV2_MONGODB(charts, "<b>Dashboards\n<b>MongoDB Atlas\n<b>Charts") #YellowGreen
-Cognito(cognito, "Cognito", "Autentica usuários")
-APIGateway(apiGateway, "API Gateway", "Recebe LIRAa via REST API")
-Lambda(validationLambda, "Validation Lambda", "Valida dados do LIRAa")
-SimpleNotificationService(validationSNS, "Validation SNS", "Topico dados validados")
-SimpleQueueService(validationSQS, "Validation SQS", "Recebe os dados validados para processamento")
-Lambda(processingLambda, "Processing Lambda", "Processa os dados do LIRAa")
+actor "Agente, gestor\nou dono" as User
+DEV2_ANGULARJS(app, "<b>LIRAa App</b>\nPWA no navegador\nou Android (TWA)\n<i>Firebase Hosting</i>")
+rectangle "<b>Google</b>\n(conta do usuário)" as Google
 
-User --> angular : Acessa SPA
-angular --> cognito : Autenticação
-angular --> apiGateway : Envia dados LIRAa\nvia REST API
-apiGateway -> cognito: Valida token
-cognito -> apiGateway : Autoriza acesso
-apiGateway -->  validationLambda
+Cognito(cognito, "Cognito", "Login só com Google")
+APIGateway(apiGateway, "API Gateway", "REST, autorizador Cognito")
+
+Lambda(validationLambda, "Validação", "POST /liraa: valida o envio e o papel na organização")
+SimpleNotificationService(validationSNS, "SNS", "Envios validados")
+SimpleQueueService(validationSQS, "SQS", "Fila de processamento\n(com fila de erros)")
+Lambda(processingLambda, "Processamento", "Grava o envio e o mapa de risco")
+Lambda(manageLambda, "Gestão", "Envios (lista, exclui, CSV),\norganizações, membros,\nconvites e conta")
+DynamoDB(dynamo, "DynamoDB", "liraa-levantamentos:\nenvios, organizações,\nmembros e convites")
+
+User --> app : Usa offline;\nentra só para enviar
+app --> cognito : Entrar com Google
+cognito --> Google : OAuth
+app --> apiGateway : Token do Cognito
+apiGateway --> cognito : Valida o token
+
+apiGateway --> validationLambda
+validationLambda ..> dynamo : Lê o papel
 validationLambda --> validationSNS
 validationSNS --> validationSQS
 validationSQS --> processingLambda
-processingLambda --> mongodb
+processingLambda --> dynamo
 
-charts --> mongodb
-User -------> charts
+apiGateway --> manageLambda
+manageLambda --> dynamo
+manageLambda ..> cognito : Exclui a conta
 @enduml
