@@ -59,7 +59,10 @@ steps completed shows "Submitted on dd/mm/aaaa".
   submitted, its next step and a button that takes you to it.
 - Card per survey: **municipality – UF** highlighted, period, type (LIRAa or LIA), progress
   bar of the type's steps, 6 in LIRAa and 4 in LIA (each segment accessible as text), status and next-step button.
-- **Empty state:** explains what the app does and offers "New survey".
+- **Empty state (first use):** a "Start here" block with the 6 steps in order, each with its name,
+  what is done in it and "Learn more" leading to the [Help](ajuda.md) article (`liraa-e-lia`,
+  `estratos`, `sorteio`, `consolidado`, `indices`, `entrega`); a note that LIA has no strata and no
+  draw (4 steps) and the "New survey" button (the one in the title is hidden, so there are not two).
 - Permanent indication that the data is **saved on this device**.
 
 ## F-JOR-005 — Stepper on the survey screens

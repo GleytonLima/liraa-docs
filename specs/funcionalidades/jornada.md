@@ -59,7 +59,10 @@ as etapas concluídas mostra "Enviado em dd/mm/aaaa".
   enviado, seu próximo passo e um botão que leva até ele.
 - Cartão por levantamento: **município – UF** em destaque, período, tipo (LIRAa ou LIA), barra de
   progresso das etapas do tipo, 6 no LIRAa e 4 no LIA (cada segmento acessível por texto), situação e botão de próximo passo.
-- **Estado vazio:** explica o que o app faz e oferece "Novo levantamento".
+- **Estado vazio (primeiro uso):** bloco "Comece aqui" com as 6 etapas em ordem, cada uma com nome,
+  o que se faz nela e "Saiba mais" para o artigo da [Ajuda](ajuda.md) (`liraa-e-lia`, `estratos`,
+  `sorteio`, `consolidado`, `indices`, `entrega`); nota de que o LIA não tem estratos nem sorteio
+  (4 etapas) e o botão "Novo levantamento" (o do título some, para não haver dois).
 - Indicação permanente de que os dados ficam **salvos neste aparelho**.
 
 ## F-JOR-005 — Stepper nas telas do levantamento
