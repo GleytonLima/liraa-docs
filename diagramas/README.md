@@ -1,25 +1,24 @@
 # Diagramas
 
 Os `.puml` desta pasta são a fonte. No site eles são desenhados a partir do arquivo atual, pelo
-servidor público do PlantUML. Os modelos C4 foram feitos no Visual Paradigm (`.vpd`) e exportados em
-PNG.
+servidor público do PlantUML. Todos foram revistos em 2026-12-02. Os modelos C4 de 2023, feitos no
+Visual Paradigm (`.vpd` e PNG), deram lugar ao `c4-containers.puml` e continuam no histórico do git.
 
-## Casos de uso
+## C4: contêineres
 
-![Casos de uso](casos-uso.puml)
+![C4: contêineres](c4-containers.puml)
 
 ## Backend na AWS
 
 ![Backend na AWS](backend.puml)
 
-## Classes do app
+## Casos de uso
 
-![Classes do app](app-diagrama-classes.puml)
+![Casos de uso](casos-uso.puml)
 
-## C4: contêineres do app
+## Classes da calculadora
 
-![C4: contêineres do app](c4-model-containers-liraa-app.png)
+As regras de cálculo ficam na biblioteca `liraa-calculadora-typescript`
+([ADR-0004](../adr/0004-regras-de-calculo-em-biblioteca-separada.md)). O app só a chama.
 
-## C4: contêineres do dashboard
-
-![C4: contêineres do dashboard](c4-model-containers-dashboard.png)
+![Classes da calculadora](classes-calculadora.puml)

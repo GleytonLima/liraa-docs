@@ -1,0 +1,41 @@
+@startuml
+' C4, nível de contêineres (atualizado em 2026-12-02). Substitui os C4 de 2023 feitos no Visual
+' Paradigm (MongoDB Atlas e MongoDB Charts saíram na ADR-0014; o painel de envios fica no app).
+!include <C4/C4_Container>
+
+LAYOUT_WITH_LEGEND()
+
+Person(agente, "Agente de endemias", "Faz o levantamento em campo, no celular ou no PC; envia à organização")
+Person(gestor, "Gestor ou dono", "Acompanha os envios da organização, convida a equipe e baixa o CSV")
+
+System_Ext(google, "Google", "Conta do usuário (login)")
+System_Ext(oficial, "Sistema LIRAa/LIA oficial", "Programa desktop do Ministério da Saúde; importa o .lira/.lia")
+
+System_Boundary(liraa, "LIRAa") {
+    Container(app, "LIRAa App", "Ionic 8, Angular 17, PWA", "Levantamento offline no aparelho, cálculo dos índices, impressos, arquivo .lira/.lia, painel de envios. Firebase Hosting; Android como TWA")
+    Container(calc, "Calculadora", "Biblioteca TypeScript", "Regras de cálculo do LIRAa e do LIA (ADR-0004), usada dentro do app")
+    Container(cognito, "Amazon Cognito", "User pool", "Login só com Google; token para a API")
+    Container(api, "API Gateway", "REST, autorizador Cognito", "/liraa, /organizacoes, /convites, /conta")
+    Container(validacao, "Validação", "AWS Lambda, Node 22", "Valida o envio e o papel na organização")
+    Container(fila, "SNS + SQS", "Tópico e fila, com fila de erros", "Desacopla o recebimento do processamento")
+    Container(processamento, "Processamento", "AWS Lambda, Node 22", "Grava o envio e atualiza o mapa de risco")
+    Container(gestao, "Gestão", "AWS Lambda, Node 22", "Lista, exclui e exporta envios; organizações, membros, convites e exclusão de conta")
+    ContainerDb(dynamo, "liraa-levantamentos", "Amazon DynamoDB", "Envios, organizações, membros e convites")
+}
+
+Rel(agente, app, "Usa", "HTTPS, offline")
+Rel(gestor, app, "Usa", "HTTPS")
+Rel(agente, oficial, "Entrega o arquivo .lira/.lia")
+Rel_R(app, calc, "Calcula com")
+Rel(app, cognito, "Entrar com Google", "OAuth 2.0 / OIDC")
+Rel_R(cognito, google, "Federa o login", "OIDC")
+Rel(app, api, "Envia e consulta", "HTTPS/JSON, token")
+Rel(api, validacao, "POST /liraa")
+Rel(validacao, fila, "Publica o envio validado")
+Rel(fila, processamento, "Entrega da fila")
+Rel(processamento, dynamo, "Grava")
+Rel(validacao, dynamo, "Lê o papel")
+Rel(api, gestao, "Demais rotas")
+Rel(gestao, dynamo, "Lê e grava")
+Rel(gestao, cognito, "Exclui a conta")
+@enduml

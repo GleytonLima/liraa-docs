@@ -1,0 +1,218 @@
+@startuml
+' Classes da calculadora (liraa-calculadora-typescript, ADR-0004), atualizado em 2026-12-02 a partir
+' de src/models.ts, functions.ts, lia.ts, critica.ts e arquivos-svs.ts. O app só chama a biblioteca.
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+
+package "Levantamento (models.ts)" {
+  class Levantamento {
+    id: string
+    municipio: Municipio
+    ano: number
+    periodoInicio: string
+    periodoFim: string
+    quantidadeImoveisProgramados: number
+    estratos: Estrato[]
+    execucoes?: Execucao[]
+    levantamentoResumo?: LevantamentoResumo
+    deserialize(json): Levantamento
+    gerarRelatorioSorteioAmostra(nome)
+  }
+
+  interface Municipio {
+    municipioUF: string
+    municipioNome: string
+    municipioIBGE: number
+    quantidadeImoveis: number
+  }
+
+  class Estrato {
+    numero: number
+    quantidadeImoveis: number
+    bairros: Bairro[]
+    quantidadeQuarteiroes?: number
+    dadosAmostra?: DadosAmostraEstrato
+    extrairTotalImoveisProgramados(): number
+    extrairQuantidadeQuarteiroes(): number
+    extrairSomaQuarteiroesBairros(): number
+    definirDadosAmostra(dados)
+  }
+
+  interface Bairro {
+    numero: number
+    nome: string
+    quantidadeQuarteiroes: number
+  }
+
+  class Execucao {
+    estrato: Estrato
+    imoveisInspecionados: number
+    execucaoAedesAegypti: ExecucaoAedes
+    execucaoAedesAlbopictus: ExecucaoAedes
+    calcularIIP(): number | null
+  }
+
+  class ExecucaoAedes {
+    quantidadeTerrenoBaldio: number
+    outrosImoveis: number
+    criadourosLevantamento: CriadouroLevantamento[]
+    calcularTotalImoveis(): number
+    calcularTotalRecipientes(): number
+    extrairQuantidade(sigla): number
+  }
+
+  interface CriadouroLevantamento {
+    criadouro: Criadouro
+    quantidade: number
+    percentual?: number
+  }
+
+  interface Criadouro {
+    sigla: string
+    descricao?: string
+  }
+
+  class LevantamentoResumo {
+    iipAegypti / ibAegypti: number
+    iipAlbopictus / ibAlbopictus: number
+    classificacoesEstratoIipAegypti: ClassificacaoEstratoIIP[]
+    criadourosAegypti: CriadouroLevantamento[]
+    relatorioIndice: RelatorioIndice
+    serialize(): ResumoSVS
+    gerarLevantamentoResumoTodasExecucoes(execucoes)
+    gerarLevantamentoResumoUnicaExecucao(execucao)
+    gerarLevantamentoResumoLIA(dados: DadosCampo)
+    gerarRelatorioExecucao(execucoes, nome, idioma?)
+  }
+
+  class RelatorioIndice {
+    estratoNumero: string
+    totalImoveisProgramados / Inspecionados: number
+    totalTB / OutrosInspecionados (aegypti, albopictus)
+    percentualPerda: number
+    iip / ib (aegypti, albopictus): number
+    totalRecipientes (aegypti, albopictus): number
+    tiposRecipientesAegypti: mapa sigla → quantidade
+    calcularPercentualPerda(): number | null
+    atualizarTipoRecipiente(c)
+  }
+
+  interface ClassificacaoEstratoIIP {
+    ordem: number
+    quantidade: number
+    percentual: number
+    risco: string
+  }
+
+  interface TipoLevantamento {
+    nome: string
+  }
+}
+
+package "Plano amostral e sorteio (models.ts, functions.ts)" {
+  interface DadosAmostraEstrato {
+    quantidadeImoveisProgramados: number
+    estimativaImoveisPorQuarteirao: number
+    quantidadeQuarteiroes: number
+    percentualQuarteiroes: number
+    intervaloQuarteiroes: number
+    quarteiraoInicial: number
+    bairros: BairroAmostra[]
+  }
+
+  interface BairroAmostra {
+    bairro: Bairro
+    quarteiroesSorteados: number[]
+  }
+
+  interface ConferenciaEstrato {
+    quarteiroesEstrato: number
+    somaQuarteiroesBairros: number
+    quarteiroesAmostra: number
+    quarteiroesSorteados: number
+    itens: AlertaEstrato[]
+  }
+
+  interface AlertaEstrato {
+    codigo: CodigoAlertaEstrato
+    texto: string
+  }
+
+  enum CodigoAlertaEstrato {
+    soma-bairros
+    sorteio
+    estrato-grande
+    estrato-pequeno
+  }
+}
+
+package "LIA, crítica e entrega (lia.ts, critica.ts, arquivos-svs.ts)" {
+  interface DadosCampo {
+    imoveisInspecionados
+    terreno baldio e outros (aegypti, albopictus)
+    criadouros A1, A2, B, C, D1, D2, E (aegypti)
+    criadouroAlbopictus
+  }
+
+  interface IndicesLIA {
+    imoveisProgramados: number
+    iip / ib (aegypti, albopictus): number
+    percentualPerda: number | null
+    percentuaisPositivos
+    criadourosAegypti: CriadouroLevantamento[]
+    risco: RiscoIIP | null
+  }
+
+  interface ResumoSVS {
+    municipio_uf, municipio_nome, municipio_ibge
+    periodo_inicio, periodo_fim, tipo
+    dados: índices, estratos por risco, criadouros
+  }
+
+  enum RiscoIIP {
+    Baixo
+    Médio
+    Alto
+  }
+}
+
+Levantamento *-- "1" Municipio
+Levantamento *-- "1..*" Estrato
+Levantamento *-- "0..*" Execucao
+Levantamento o-- "0..1" LevantamentoResumo
+Estrato o-- "0..*" Bairro
+Estrato o-- "0..1" DadosAmostraEstrato
+DadosAmostraEstrato *-- "0..*" BairroAmostra
+BairroAmostra --> Bairro
+Execucao --> "1" Estrato
+Execucao *-- "2" ExecucaoAedes : aegypti e albopictus
+ExecucaoAedes *-- "0..*" CriadouroLevantamento
+CriadouroLevantamento --> Criadouro
+LevantamentoResumo --> Levantamento
+LevantamentoResumo *-- RelatorioIndice
+LevantamentoResumo *-- "0..*" ClassificacaoEstratoIIP
+LevantamentoResumo ..> DadosCampo : LIA
+LevantamentoResumo ..> ResumoSVS : serialize()
+ConferenciaEstrato *-- "0..*" AlertaEstrato
+AlertaEstrato --> CodigoAlertaEstrato
+IndicesLIA --> RiscoIIP
+IndicesLIA *-- "0..*" CriadouroLevantamento
+
+note bottom of TipoLevantamento
+  calcularTipoLevantamentoDadoMunicipio(municipio):
+  LIRAa ou LIA, pelo número de imóveis
+end note
+
+note as Funcoes
+  <b>Funções principais</b> (functions.ts, lia.ts, critica.ts, arquivos-svs.ts)
+  Plano: calcularPlanoAmostralEstrato, calcularDadosAmostraEstrato,
+    calcularIntervaloQuarteiroes, calcularQuarteiraoInicial
+  Sorteio: sortearQuarteiroesEstrato, calcularBairrosAmostra, conferirEstrato
+  Índices: calcularIIP, calcularIB, classificarRiscoIIP, classificarEstratosSegundoIIP
+  LIA: calcularAmostraLIA, calcularIndicesLIA
+  Crítica: criticarDadosCampo
+  Arquivos: gerarLinhasArquivoLira, gerarLinhasArquivoLia, codificarArquivoSVS, nomeArquivoSVS
+  Idioma: traduzir, normalizarIdioma (pt, es, en)
+end note
+@enduml
