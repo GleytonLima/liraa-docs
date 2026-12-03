@@ -11,6 +11,7 @@
 The app works without an account. The account (Cognito, Google only; [ADR-0007](../../adr/0007-autenticacao-com-cognito.md)) is only used to submit
 surveys to the server and to join organizations. Personal data: name, email and the
 Cognito identifier (`sub`), stored at login and in each submission (`dados_recebimento.usuario`).
+The server logs keep none of this data ([error logging](registro-de-erros.md), F-LOG-001).
 
 ## F-CONTA-001 — Delete account
 

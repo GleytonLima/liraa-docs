@@ -11,7 +11,8 @@
 La app funciona sin cuenta. La cuenta (Cognito, solo con Google; [ADR-0007](../../adr/0007-autenticacao-com-cognito.md)) solo sirve para enviar
 levantamientos al servidor y para participar en organizaciones. Datos personales: nombre, correo
 electrónico y el identificador de Cognito (`sub`), grabados en el inicio de sesión y en cada envío
-(`dados_recebimento.usuario`).
+(`dados_recebimento.usuario`). Los registros (logs) del servidor no guardan ninguno de estos datos
+([registro de errores](registro-de-erros.md), F-LOG-001).
 
 ## F-CONTA-001 — Eliminar cuenta
 
