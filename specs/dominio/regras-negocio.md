@@ -380,7 +380,8 @@ Arquivo de texto com **32 linhas**, um valor por linha:
 - **Fonte:** SIS (`TFormSVS.SpeedButton1Click`), exemplo real `Alvarães-AM.lira`. **Certeza:**
   confirmado.
 - **Observação:** as linhas 1 e 2 são o número de colunas e de linhas da grade usada pelo programa
-  para montar o arquivo, e não identificador e quantidade de linhas, como descrito no TCC.
+  para montar o arquivo. Em 2024, deduzidas pela tela, foram lidas como identificador e
+  quantidade de linhas.
 
 ### RN-ARQ-002 — Codificação do arquivo
 

@@ -91,15 +91,17 @@ passos acima bastam.
 | `0x404bf4` / `0x404bb4` | `Ln` / `Exp` |
 | `0x4f0524` / `0x4efc04` | `InputBox` / `ShowMessage` |
 
-## Achados que contradizem o TCC (2024)
+## Regras refinadas desde a versão de 2024
 
-- As duas primeiras linhas do `.lira` não são "identificador" e "quantidade de linhas no arquivo":
-  são `ColCount` (sempre `1`) e `RowCount` (sempre `30`) da grade usada para montar o arquivo.
-- O sorteio de quarteirões é **contínuo entre bairros** do mesmo estrato, e não recomeça em cada
-  bairro.
-- O número de imóveis por quarteirão é **arredondado para cima**, e não para o inteiro mais
-  próximo.
-- O quarteirão inicial é um **inteiro** entre 1 e o intervalo amostral, e não um decimal.
+Em 2024 as regras foram deduzidas observando a tela do programa. Com a análise do código, quatro
+delas ficaram mais precisas:
+
+| Regra | Como foi deduzida em 2024 | Como o programa faz |
+|---|---|---|
+| Duas primeiras linhas do `.lira` | Identificador e quantidade de linhas no arquivo | `ColCount` (sempre `1`) e `RowCount` (sempre `30`) da grade usada para montar o arquivo |
+| Sorteio de quarteirões | Recomeça em cada bairro | **Contínuo entre os bairros** do mesmo estrato |
+| Imóveis por quarteirão | Arredondado para o inteiro mais próximo | **Arredondado para cima** |
+| Quarteirão inicial | Número decimal | **Inteiro** entre 1 e o intervalo amostral |
 
 ## Comportamentos do programa oficial que parecem erros
 
