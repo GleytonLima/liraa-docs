@@ -62,6 +62,13 @@ reach Android through the site deploy, with no new store version.
   URLs; the Capacitor `android/` project can be removed after the first
   TWA version is published.
 
+## Update (2026-12-02)
+
+The Capacitor `android/` project, `capacitor.config.ts` and the `@capacitor/*` dependencies were
+removed from `liraa-app`, along with the code that only served the native app (storing the login
+in Preferences and the login callback through `com.maolabs.liraa://`). Android is now only the TWA
+in `twa/`.
+
 ## References
 
 - Trusted Web Activity: https://developer.chrome.com/docs/android/trusted-web-activity
