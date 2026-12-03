@@ -102,4 +102,21 @@ const config = {
         }),
 };
 
-module.exports = config;
+// O título vai na aba do navegador e não passa pelos arquivos de tradução (o da barra superior está
+// em i18n/<idioma>/docusaurus-theme-classic/navbar.json). Por isso exportamos uma função: o build
+// carrega este arquivo uma vez e chama a função para cada idioma, com DOCUSAURUS_CURRENT_LOCALE
+// já definido.
+const textosDoSite = {
+    es: {
+        title: 'LIRAa — Documentación',
+        tagline: 'Specs, reglas de negocio y decisiones de arquitectura de LIRAa App',
+    },
+    en: {
+        title: 'LIRAa — Documentation',
+        tagline: 'Specs, business rules and architecture decisions for LIRAa App',
+    },
+};
+
+module.exports = function criarConfig() {
+    return { ...config, ...textosDoSite[process.env.DOCUSAURUS_CURRENT_LOCALE] };
+};
