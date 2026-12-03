@@ -1,19 +1,76 @@
 @startuml
+' Casos de uso (atualizado em 2026-12-02). O app funciona sem conta e offline; a conta (só Google,
+' ADR-0007) serve para enviar e para as organizações (ADR-0018). Papéis: specs/funcionalidades/organizacoes.md.
 left to right direction
-actor "Usuário comum" as user
-actor "Administrador" as admin
-actor "Sistema externo" as system
-user --> (Registrar-se, \nmediante confirmação admin)
-user --> (Gerenciamento Levantamentos)
-admin --> (Gerenciar usuários)
-(Gerenciamento Levantamentos) ..> (Configurar Estratos)
-(Gerenciamento Levantamentos) ..> (Gerar Sorteio Quarteirões)
-(Gerenciamento Levantamentos) ..> (Registrar Trabalho LIRAa)
-(Visualizar Resumo LIRAa) ..> (Enviar dados LIRAa)
-(Gerenciamento Levantamentos) ..> (Visualizar Resumo LIRAa)
-(Configurar Estratos) ..> (Configurar Bairros)
-admin --> (Gerenciar Dashboards)
-admin --> (Listar dados LIRAa)
-admin --> (Deletar dados LIRAa)
-system ----> (Enviar dados LIRAa)
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Pessoa no aparelho\n(sem conta, offline)" as pessoa
+actor "Agente" as agente
+actor "Gestor" as gestor
+actor "Dono" as dono
+actor "Google" as google
+actor "Sistema LIRAa/LIA\noficial" as oficial
+
+pessoa <|-- agente
+agente <|-- gestor
+gestor <|-- dono
+
+rectangle "No aparelho (offline)" {
+  usecase "Fazer levantamento\nLIRAa" as UC_LIRAA
+  usecase "Fazer levantamento\nLIA" as UC_LIA
+  usecase "Cadastrar município\ne amostra" as UC_CAD
+  usecase "Montar plano amostral\n(estratos)" as UC_PLANO
+  usecase "Sortear quarteirões\npor bairro" as UC_SORT
+  usecase "Imprimir relação e\nfolhas de campo" as UC_IMP
+  usecase "Registrar o\nconsolidado" as UC_CONS
+  usecase "Revisar índices\ne risco" as UC_REV
+  usecase "Baixar arquivo\n.lira / .lia" as UC_ARQ
+  usecase "Consultar a Ajuda\ne trocar o idioma" as UC_AJUDA
+}
+
+rectangle "Com conta" {
+  usecase "Entrar com Google" as UC_LOGIN
+  usecase "Criar organização" as UC_CRIAR
+  usecase "Entrar por convite" as UC_ACEITAR
+  usecase "Enviar levantamento\nà organização ativa" as UC_ENVIAR
+  usecase "Excluir a conta" as UC_EXCLUIR
+  usecase "Ver o painel de envios\ne apagar envio" as UC_PAINEL
+  usecase "Baixar os envios\nem CSV" as UC_CSV
+  usecase "Convidar por link\n(gestor ou agente)" as UC_CONVIDAR
+  usecase "Remover agente" as UC_REMOVER
+  usecase "Mudar papéis e\ntornar dono" as UC_PAPEL
+  usecase "Renomear ou apagar\na organização" as UC_ORG
+}
+
+pessoa --> UC_LIRAA
+pessoa --> UC_LIA
+pessoa --> UC_AJUDA
+UC_LIRAA ..> UC_CAD : <<include>>
+UC_LIRAA ..> UC_PLANO : <<include>>
+UC_LIRAA ..> UC_SORT : <<include>>
+UC_LIRAA ..> UC_CONS : <<include>>
+UC_LIRAA ..> UC_REV : <<include>>
+UC_LIA ..> UC_CAD : <<include>>
+UC_LIA ..> UC_CONS : <<include>>
+UC_LIA ..> UC_REV : <<include>>
+UC_IMP ..> UC_SORT : <<extend>>
+UC_ARQ ..> UC_REV : <<extend>>
+UC_ARQ --> oficial : importado no
+
+pessoa --> UC_LOGIN
+UC_LOGIN --> google
+pessoa --> UC_CRIAR
+pessoa --> UC_ACEITAR
+agente --> UC_ENVIAR
+agente --> UC_EXCLUIR
+UC_ENVIAR ..> UC_REV : <<extend>>
+
+gestor --> UC_PAINEL
+gestor --> UC_CSV
+gestor --> UC_CONVIDAR
+gestor --> UC_REMOVER
+
+dono --> UC_PAPEL
+dono --> UC_ORG
 @enduml
