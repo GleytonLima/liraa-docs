@@ -27,3 +27,4 @@ contexto reconstruido a partir del TCC y del código.
 | [0017](0017-android-como-twa.md) | Publicar Android como TWA de la PWA, en lugar de la app Capacitor | Aceptada | Nueva |
 | [0018](0018-organizacoes-multi-tenant.md) | Organizaciones self-service como inquilinos (multi-tenant) | Aceptada | Nueva |
 | [0019](0019-site-da-documentacao-com-docusaurus.md) | Publicar la documentación como sitio Docusaurus en GitHub Pages | Aceptada | Nueva |
+| [0020](0020-notificacoes-com-web-push.md) | Notificaciones con Web Push enviado por AWS, sin Firebase Cloud Messaging | Aceptada | Nueva |

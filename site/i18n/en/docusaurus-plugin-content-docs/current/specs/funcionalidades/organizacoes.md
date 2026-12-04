@@ -47,6 +47,8 @@ use the active one. With only one, it is the active one; when joining a new one 
 2. Whoever opens the link sees the organization name and the role; without login, they sign in first and come back to the invite.
    On accepting, they become a member with that role. Someone who is already a member keeps their current role.
 3. Owner and manager see the active invites and can revoke them.
+4. Whoever joins triggers the "joined the organization" notification for owners and managers who
+   turned it on ([notifications](notificacoes.md), F-NOT-002).
 
 **Acceptance criteria:**
 
@@ -61,6 +63,10 @@ Anyone can leave the organization, except the only owner.
 
 **Acceptance criterion:** with two owners, one demotes the other to manager; with only one, demoting the last
 owner returns 409.
+
+**Cycle months.** Owner and manager mark on the organization page the months in which the team
+does the LIRAa; members can get a reminder 7 days before ([notifications](notificacoes.md),
+F-NOT-004).
 
 ## F-ORG-005 — Submission and dashboard
 

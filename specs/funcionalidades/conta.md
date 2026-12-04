@@ -27,7 +27,9 @@ F-LOG-001).
    2. tira a pessoa de todas as organizações;
    3. **anonimiza** os envios da pessoa: troca `dados_recebimento.usuario` por
       `{ anonimizado: true, anonimizadoEm }` e mantém os índices (dado de saúde pública do município);
-   4. **apaga** o usuário do Cognito (`AdminDeleteUser`, com o `cognito:username` do token).
+   4. apaga as inscrições de avisos dos aparelhos da pessoa ([notificações](notificacoes.md),
+      F-NOT-005);
+   5. **apaga** o usuário do Cognito (`AdminDeleteUser`, com o `cognito:username` do token).
    O id vem do token, nunca do pedido: cada pessoa só exclui a própria conta. Nessa ordem, uma falha
    no meio pode ser repetida sem deixar dado pessoal para trás.
 4. Com sucesso, o app limpa a sessão neste aparelho e avisa "Conta excluída". Com erro, avisa e a

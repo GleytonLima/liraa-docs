@@ -27,7 +27,9 @@ electrónico y el identificador de Cognito (`sub`), grabados en el inicio de ses
    2. saca a la persona de todas las organizaciones;
    3. **anonimiza** los envíos de la persona: cambia `dados_recebimento.usuario` por
       `{ anonimizado: true, anonimizadoEm }` y mantiene los índices (dato de salud pública del municipio);
-   4. **borra** el usuario de Cognito (`AdminDeleteUser`, con el `cognito:username` del token).
+   4. borra las suscripciones de avisos de los dispositivos de la persona
+      ([notificaciones](notificacoes.md), F-NOT-005);
+   5. **borra** el usuario de Cognito (`AdminDeleteUser`, con el `cognito:username` del token).
    El id viene del token, nunca de la solicitud: cada persona solo elimina su propia cuenta. En ese orden, una falla
    en el medio puede repetirse sin dejar datos personales atrás.
 4. Con éxito, la app limpia la sesión en este dispositivo y avisa "Cuenta eliminada". Con error, avisa y la

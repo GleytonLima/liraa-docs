@@ -26,7 +26,9 @@ The server logs keep none of this data ([error logging](registro-de-erros.md), F
    2. removes the person from all organizations;
    3. **anonymizes** the person's submissions: replaces `dados_recebimento.usuario` with
       `{ anonimizado: true, anonimizadoEm }` and keeps the indices (public health data of the municipality);
-   4. **deletes** the Cognito user (`AdminDeleteUser`, with the token's `cognito:username`).
+   4. deletes the notification subscriptions of the person's devices
+      ([notifications](notificacoes.md), F-NOT-005);
+   5. **deletes** the Cognito user (`AdminDeleteUser`, with the token's `cognito:username`).
    The id comes from the token, never from the request: each person can only delete their own account. In this order, a failure
    midway can be retried without leaving personal data behind.
 4. On success, the app clears the session on this device and shows "Account deleted". On error, it warns and the

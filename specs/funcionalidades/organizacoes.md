@@ -47,6 +47,8 @@ usam a ativa. Com uma só, ela é a ativa; ao entrar numa nova pelo convite, a n
 2. Quem abre o link vê o nome da organização e o papel; sem login, entra primeiro e volta ao convite.
    Ao aceitar, vira membro com aquele papel. Quem já é membro continua com o papel que tem.
 3. Dono e gestor veem os convites ativos e podem revogar.
+4. Quem entra gera o aviso "entrou na organização" para donos e gestores que o ligaram
+   ([notificações](notificacoes.md), F-NOT-002).
 
 **Critérios de aceite:**
 
@@ -61,6 +63,10 @@ Qualquer um sai da organização, menos o único dono.
 
 **Critério de aceite:** com dois donos, um rebaixa o outro a gestor; com um só, rebaixar o último
 dono responde 409.
+
+**Meses de ciclo.** Dono e gestor marcam na página da organização os meses em que a equipe faz o
+LIRAa; os membros podem receber um lembrete 7 dias antes ([notificações](notificacoes.md),
+F-NOT-004).
 
 ## F-ORG-005 — Envio e painel
 

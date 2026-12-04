@@ -51,6 +51,8 @@ invitación, la nueva pasa a ser la activa.
    vuelve a la invitación. Al aceptar, pasa a ser miembro con ese rol. Quien ya es miembro sigue con
    el rol que tiene.
 3. El propietario y el gestor ven las invitaciones activas y pueden revocarlas.
+4. Quien entra genera el aviso "entró en la organización" para los propietarios y gestores que lo
+   activaron ([notificaciones](notificacoes.md), F-NOT-002).
 
 **Criterios de aceptación:**
 
@@ -65,6 +67,10 @@ el gestor quita agentes. Cualquiera sale de la organización, menos el único pr
 
 **Criterio de aceptación:** con dos propietarios, uno degrada al otro a gestor; con uno solo,
 degradar al último propietario responde 409.
+
+**Meses de ciclo.** El propietario y el gestor marcan en la página de la organización los meses en
+que el equipo hace el LIRAa; los miembros pueden recibir un recordatorio 7 días antes
+([notificaciones](notificacoes.md), F-NOT-004).
 
 ## F-ORG-005 — Envío y panel
 
