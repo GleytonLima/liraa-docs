@@ -102,6 +102,8 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
 4. Inscrição que o serviço de push responde como vencida (404 ou 410) é apagada.
 5. Excluir a conta (F-CONTA-001) apaga as inscrições da pessoa; sair de uma organização para os
    avisos dela (os destinatários saem da lista de membros na hora do envio).
+6. Os avisos saem com **urgência alta** (Web Push, RFC 8030): com urgência normal, o Android em
+   repouso segura o aviso até o aparelho acordar.
 
 ## F-NOT-006 — Android (TWA)
 

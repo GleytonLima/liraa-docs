@@ -117,6 +117,8 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
 5. Eliminar la cuenta (F-CONTA-001) borra las suscripciones de la persona; salir de una
    organización detiene sus avisos (los destinatarios salen de la lista de miembros en el momento
    del envío).
+6. Los avisos salen con **urgencia alta** (Web Push, RFC 8030): con urgencia normal, Android en
+   reposo retiene el aviso hasta que el dispositivo se activa.
 
 ## F-NOT-006 — Android (TWA)
 

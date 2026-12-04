@@ -109,6 +109,8 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
 4. A subscription that the push service reports as expired (404 or 410) is deleted.
 5. Deleting the account (F-CONTA-001) deletes the person's subscriptions; leaving an organization
    stops its notifications (recipients come from the members list at sending time).
+6. Notifications go out with **high urgency** (Web Push, RFC 8030): with normal urgency, an idle
+   Android device holds the notification until it wakes up.
 
 ## F-NOT-006 — Android (TWA)
 
