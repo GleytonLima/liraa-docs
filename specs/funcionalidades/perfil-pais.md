@@ -1,11 +1,13 @@
-# Funcionalidade: perfil de país (Brasil e América Latina)
+# Funcionalidade: perfil de país (Brasil, América Latina e países de língua portuguesa)
 
 - **Status:** Aprovada em 2026-12-01 (Brasil e Honduras); ampliada no mesmo dia para os 19 países de
   língua espanhola e portuguesa da América Latina. Implementados no `liraa-app` (2026-12-01):
   F-PAIS-001, F-PAIS-002, o aviso do F-PAIS-003 no cadastro e na Revisão, e do F-PAIS-004 a parte
   de esconder o arquivo fora do Brasil (o envio à organização vale em todos os países, ADR-0018). Concluídos em
   2026-12-03: aviso no PDF de índices (calculadora 0.0.8), Entrega fora do Brasil concluída pelo PDF,
-  rodapé (ver F-PAIS-004) e nomes acentuados de Honduras.
+  rodapé (ver F-PAIS-004) e nomes acentuados de Honduras. Ampliada em 2026-12-03 para os países de
+  língua portuguesa: Angola, Cabo Verde, Guiné-Bissau, Moçambique, Portugal, São Tomé e Príncipe e
+  Timor-Leste (26 países ao todo).
 - **Base:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [idiomas](idiomas.md) (ADR-0015);
   [jornada](jornada.md); [arquivos para a vigilância](arquivos-svs.md); [API de envios](api-envios.md).
 - **Origem:** comentário na Play Store perguntando se o app serve para Honduras.
@@ -20,7 +22,7 @@ método brasileiro é norma de outro país.
 
 ## F-PAIS-001 — Escolha do país
 
-1. O cadastro do levantamento tem o campo **País**, antes do município, com os 19 países abaixo:
+1. O cadastro do levantamento tem o campo **País**, antes do município, com os 26 países abaixo:
    Brasil no topo e os demais em ordem alfabética do nome no idioma ativo.
 2. Valor inicial: o país do último levantamento criado no aparelho; no primeiro, Brasil — exceto
    com o app em espanhol, quando o campo começa vazio e é obrigatório (não adivinhamos o país).
@@ -37,9 +39,11 @@ método brasileiro é norma de outro país.
 
 ## F-PAIS-002 — Território
 
-O Brasil usa a lista do IBGE (`estados.json`, 27 UFs, 5.570 municípios). Os demais usam o COD-AB
-(*Subnational Administrative Boundaries*) do OCHA/HDX, licença **CC BY-IGO**, que exige citar a
-fonte: o app mostra o crédito ("Municípios: OCHA/HDX, a partir de {fonte}") junto da busca.
+O Brasil usa a lista do IBGE (`estados.json`, 27 UFs, 5.570 municípios). Portugal usa a CAOP 2025
+da Direção-Geral do Território (licença CC BY 4.0). Os demais usam o COD-AB (*Subnational
+Administrative Boundaries*) do OCHA/HDX, licença **CC BY-IGO**. As duas licenças exigem citar a
+fonte: o app mostra o crédito ("Municípios: OCHA/HDX, a partir de {fonte}"; em Portugal, "Municípios:
+{fonte}") junto da busca.
 
 | País | Nível usado | Unidade | Quantidade | Agrupado por | Origem no HDX |
 |---|---|---|---|---|---|
@@ -61,6 +65,13 @@ fonte: o app mostra o crédito ("Municípios: OCHA/HDX, a partir de {fonte}") ju
 | República Dominicana (DO) | 3 | município | 155 | província | Oficina Nacional de Estadística |
 | Uruguai (UY) | 1 | departamento | 19 | — | **GADM** |
 | Venezuela (VE) | 2 | município | 336 | estado | Instituto Nacional de Estadística |
+| Angola (AO) | 2 | município (divisão anterior a 2024) | 161 | província | **GADM** e INE |
+| Cabo Verde (CV) | 1 | concelho | 22 | ilha | SALB (Nações Unidas) |
+| Guiné-Bissau (GW) | 2 | setor | 39 | região | SALB (Nações Unidas) |
+| Moçambique (MZ) | 2 | distrito | 161 | província | INE |
+| Portugal (PT) | — | concelho (município) | 308 | distrito ou ilha | CAOP 2025, Direção-Geral do Território (fora do HDX) |
+| São Tomé e Príncipe (ST) | 1 | distrito | 7 | ilha | **GADM** |
+| Timor-Leste (TL) | 1 | município | 13 | — | OMS |
 
 Escolhas que não são óbvias:
 
@@ -71,6 +82,21 @@ Escolhas que não são óbvias:
 - **Argentina**: o HDX não tem os municípios; o nível 2 são departamentos/partidos.
 - **Peru**: há distritos homônimos; o agrupamento mostra "província, departamento".
 - **República Dominicana**: o prefixo "Municipio" dos nomes foi retirado.
+- **Angola**: a reforma de 2024 passou o país para 21 províncias e 326 municípios; o HDX ainda tem a
+  divisão anterior (18 províncias, 161 municípios). Até sair uma lista nova, quem trabalha num
+  município novo escolhe o município de origem.
+- **Cabo Verde**: os 22 concelhos aparecem agrupados pela ilha (o código da região é o do país, `CV`).
+- **Moçambique**: as capitais provinciais são distritos à parte ("Cidade de Pemba"). A Cidade de
+  Maputo vem nos seus 7 distritos municipais (KaMpfumo, Nhlamankulo…), todos encontrados pela busca
+  "Maputo".
+- **Guiné-Bissau**: a capital é o "Setor Autónomo de Bissau", encontrado também por "Bissau".
+- **São Tomé e Príncipe**: os 6 distritos da ilha de São Tomé e a Região Autónoma do Príncipe (distrito
+  de Pagué), encontrada também por "Pagué" e "Santo António"; Água Grande também por "São Tomé".
+- **Timor-Leste**: a lista é de 2020 e não tem Ataúro, município desde 2022; quem trabalha lá escolhe
+  Díli, que a busca também acha por "Ataúro". Oecussi também é encontrado por "Oé-Cusse" e "Pante
+  Macassar".
+- **Portugal**: o código é o DTMN da CAOP com a sigla (`PT1106` é Lisboa); a região é o distrito no
+  Continente e a ilha nos Açores e na Madeira ("Ilha da Madeira (Madeira)").
 - Haiti fica de fora enquanto o app não falar francês.
 
 **Modelo.** O código do município fica em `municipioIBGE` no Brasil e em `municipioCodigo` nos demais
@@ -78,7 +104,7 @@ Escolhas que não são óbvias:
 código. `municipioUF` guarda a sigla da UF no Brasil e o nome do agrupamento nos demais (ex.:
 "Francisco Morazán"), que é o que aparece nos títulos. A busca aceita o código com ou sem a sigla.
 
-**Carregamento.** A lista do Brasil vai no app; as outras 18 são arquivos à parte (0,6 a 90 KB),
+**Carregamento.** A lista do Brasil vai no app; as outras 25 são arquivos à parte (0,3 a 90 KB),
 carregados quando o país é escolhido e guardados pelo service worker para uso offline.
 
 **Outros nomes.** A busca também acha o município por nomes conhecidos que não são o oficial: em
@@ -92,6 +118,8 @@ Honduras, a capital é o município "Distrito Central" e é encontrada por "Tegu
   revisão de 13/03/2026), casando nome sem acento dentro do departamento; nomes que diferem além do
   acento ficaram como no HDX (ex.: "Wampusirpi", "San Juan de Flores"). Peru: pendência.
 - Algumas listas são de anos anteriores (ex.: Panamá tem 76 distritos no HDX; hoje são mais).
+- Cabo Verde, Guiné-Bissau e parte de Moçambique vinham sem acentos; foram acentuados à mão em
+  2026-12-03 (ex.: "São Lourenço dos Órgãos", "Bafatá", "Gurúè").
 - Em Honduras, seis municípios têm nomes diferentes entre camadas do HDX (ex.: HN0413 "Nueva
   Arcadia" × "La Entrada"); vale o da camada de limites.
 
@@ -131,12 +159,15 @@ organização ativa.
 
 - Regras de amostragem, faixas de risco ou tipos de recipiente próprios de outros países.
 - Haiti e países do Caribe não hispânicos.
+- Guiné Equatorial (o português é língua oficial, mas não de uso corrente) e Macau.
 
 ## Pendências
 
-- **Licença do GADM**: Cuba, El Salvador, Nicarágua, Panamá e Uruguai vêm do GADM no HDX. O HDX
+- **Licença do GADM**: Cuba, El Salvador, Nicarágua, Panamá, Uruguai, Angola e São Tomé e Príncipe
+  vêm do GADM no HDX. O HDX
   publica como CC BY-IGO, mas os termos do GADM permitem só uso não comercial e restringem a
   redistribuição. Confirmar antes de divulgar o app nesses países, ou trocar por fonte oficial.
 - Nomes acentuados do Peru (fonte oficial: INEI/IGN do Peru).
+- Angola pela divisão de 2024 e Ataúro em Timor-Leste, quando houver lista publicada.
 - Revisão do glossário em espanhol (F-IDI-004) por quem trabalha com vigilância nesses países.
 - Perguntar a quem comentou na Play Store qual formulário/método usa hoje.

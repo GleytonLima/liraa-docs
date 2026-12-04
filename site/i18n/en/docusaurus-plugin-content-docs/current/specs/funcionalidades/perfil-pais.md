@@ -1,11 +1,13 @@
-# Feature: country profile (Brazil and Latin America)
+# Feature: country profile (Brazil, Latin America and Portuguese-speaking countries)
 
 - **Status:** Approved on 2026-12-01 (Brazil and Honduras); expanded the same day to the 19
   Spanish- and Portuguese-speaking countries of Latin America. Implemented in `liraa-app` (2026-12-01):
   F-PAIS-001, F-PAIS-002, the F-PAIS-003 notice in registration and in the Review, and from F-PAIS-004 the
   part that hides the file outside Brazil (submission to the organization works in all countries, ADR-0018). Done on
   2026-12-03: notice in the indices PDF (calculadora 0.0.8), Delivery outside Brazil completed through the PDF,
-  footer (see F-PAIS-004) and accented names for Honduras.
+  footer (see F-PAIS-004) and accented names for Honduras. Expanded on 2026-12-03 to the
+  Portuguese-speaking countries: Angola, Cabo Verde, Guinea-Bissau, Mozambique, Portugal, São Tomé and
+  Príncipe and Timor-Leste (26 countries in all).
 - **Basis:** [ADR-0016](../../adr/0016-perfil-de-pais.md); [languages](idiomas.md) (ADR-0015);
   [journey](jornada.md); [files for surveillance](arquivos-svs.md); [submissions API](api-envios.md).
 - **Origin:** a Play Store comment asking whether the app works for Honduras.
@@ -20,7 +22,7 @@ pretending that the Brazilian method is another country's standard.
 
 ## F-PAIS-001 — Choosing the country
 
-1. The survey registration has the **Country** field, before the municipality, with the 19 countries below:
+1. The survey registration has the **Country** field, before the municipality, with the 26 countries below:
    Brazil at the top and the others in alphabetical order of their name in the active language.
 2. Initial value: the country of the last survey created on the device; on the first one, Brazil — except
    with the app in Spanish, when the field starts empty and is required (we do not guess the country).
@@ -37,9 +39,11 @@ pretending that the Brazilian method is another country's standard.
 
 ## F-PAIS-002 — Territory
 
-Brazil uses the IBGE list (`estados.json`, 27 UFs, 5,570 municipalities). The others use the COD-AB
-(*Subnational Administrative Boundaries*) from OCHA/HDX, **CC BY-IGO** license, which requires citing the
-source: the app shows the credit ("Municipalities: OCHA/HDX, from {fonte}") next to the search.
+Brazil uses the IBGE list (`estados.json`, 27 UFs, 5,570 municipalities). Portugal uses CAOP 2025
+from the Direção-Geral do Território (CC BY 4.0 license). The others use the COD-AB (*Subnational
+Administrative Boundaries*) from OCHA/HDX, **CC BY-IGO** license. Both licenses require citing the
+source: the app shows the credit ("Municipalities: OCHA/HDX, from {fonte}"; in Portugal,
+"Municipalities: {fonte}") next to the search.
 
 | Country | Level used | Unit | Count | Grouped by | Source on HDX |
 |---|---|---|---|---|---|
@@ -61,6 +65,13 @@ source: the app shows the credit ("Municipalities: OCHA/HDX, from {fonte}") next
 | Dominican Republic (DO) | 3 | municipality | 155 | province | Oficina Nacional de Estadística |
 | Uruguay (UY) | 1 | department | 19 | — | **GADM** |
 | Venezuela (VE) | 2 | municipality | 336 | state | Instituto Nacional de Estadística |
+| Angola (AO) | 2 | municipality (division before 2024) | 161 | province | **GADM** and INE |
+| Cabo Verde (CV) | 1 | concelho | 22 | island | SALB (United Nations) |
+| Guinea-Bissau (GW) | 2 | sector | 39 | region | SALB (United Nations) |
+| Mozambique (MZ) | 2 | district | 161 | province | INE |
+| Portugal (PT) | — | concelho (municipality) | 308 | district or island | CAOP 2025, Direção-Geral do Território (not on HDX) |
+| São Tomé and Príncipe (ST) | 1 | district | 7 | island | **GADM** |
+| Timor-Leste (TL) | 1 | municipality | 13 | — | WHO |
 
 Choices that are not obvious:
 
@@ -71,6 +82,20 @@ Choices that are not obvious:
 - **Argentina**: HDX does not have the municipalities; level 2 is departments/partidos.
 - **Peru**: there are districts with the same name; the grouping shows "province, department".
 - **Dominican Republic**: the "Municipio" prefix was removed from the names.
+- **Angola**: the 2024 reform moved the country to 21 provinces and 326 municipalities; HDX still has
+  the previous division (18 provinces, 161 municipalities). Until a new list is out, people working in a
+  new municipality choose the municipality it came from.
+- **Cabo Verde**: the 22 concelhos are grouped by island (the region code is the country's, `CV`).
+- **Mozambique**: provincial capitals are separate districts ("Cidade de Pemba"). Maputo City comes as
+  its 7 municipal districts (KaMpfumo, Nhlamankulo…), all found by searching "Maputo".
+- **Guinea-Bissau**: the capital is the "Setor Autónomo de Bissau", also found by "Bissau".
+- **São Tomé and Príncipe**: the 6 districts of São Tomé island and the Autonomous Region of Príncipe
+  (Pagué district), also found by "Pagué" and "Santo António"; Água Grande also by "São Tomé".
+- **Timor-Leste**: the list is from 2020 and lacks Ataúro, a municipality since 2022; people working
+  there choose Díli, which the search also finds by "Ataúro". Oecussi is also found by "Oé-Cusse" and
+  "Pante Macassar".
+- **Portugal**: the code is the CAOP DTMN with the prefix (`PT1106` is Lisbon); the region is the
+  district on the mainland and the island in the Azores and Madeira ("Ilha da Madeira (Madeira)").
 - Haiti is left out while the app does not speak French.
 
 **Model.** The municipality code is stored in `municipioIBGE` in Brazil and in `municipioCodigo` in the others
@@ -78,7 +103,7 @@ Choices that are not obvious:
 systems. `municipioUF` stores the UF abbreviation in Brazil and the grouping name in the others (e.g.
 "Francisco Morazán"), which is what appears in the titles. The search accepts the code with or without the prefix.
 
-**Loading.** The Brazil list ships with the app; the other 18 are separate files (0.6 to 90 KB),
+**Loading.** The Brazil list ships with the app; the other 25 are separate files (0.3 to 90 KB),
 loaded when the country is chosen and kept by the service worker for offline use.
 
 **Other names.** The search also finds the municipality by well-known names that are not the official one: in
@@ -92,6 +117,8 @@ Honduras, the capital is the municipality "Distrito Central" and is found by "Te
   revision of 2026-03-13), matching the unaccented name within the department; names that differ by more
   than the accent were kept as in HDX (e.g. "Wampusirpi", "San Juan de Flores"). Peru: pending.
 - Some lists are from previous years (e.g. Panama has 76 districts on HDX; today there are more).
+- Cabo Verde, Guinea-Bissau and part of Mozambique came without accents; they were accented by hand
+  on 2026-12-03 (e.g. "São Lourenço dos Órgãos", "Bafatá", "Gurúè").
 - In Honduras, six municipalities have different names across HDX layers (e.g. HN0413 "Nueva
   Arcadia" × "La Entrada"); the boundaries layer name prevails.
 
@@ -131,12 +158,15 @@ active organization.
 
 - Sampling rules, risk ranges or container types specific to other countries.
 - Haiti and non-Spanish-speaking Caribbean countries.
+- Equatorial Guinea (Portuguese is official but not in everyday use) and Macau.
 
 ## Pending
 
-- **GADM license**: Cuba, El Salvador, Nicaragua, Panama and Uruguay come from GADM on HDX. HDX
+- **GADM license**: Cuba, El Salvador, Nicaragua, Panama, Uruguay, Angola and São Tomé and Príncipe come
+  from GADM on HDX. HDX
   publishes them as CC BY-IGO, but the GADM terms allow only non-commercial use and restrict
   redistribution. Confirm before promoting the app in those countries, or switch to an official source.
 - Accented names for Peru (official source: INEI/IGN of Peru).
+- Angola by the 2024 division and Ataúro in Timor-Leste, once a list is published.
 - Review of the Spanish glossary (F-IDI-004) by people working in surveillance in those countries.
 - Ask the Play Store commenter which form/method they use today.
