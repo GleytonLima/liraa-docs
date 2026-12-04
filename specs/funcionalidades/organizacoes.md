@@ -64,9 +64,9 @@ Qualquer um sai da organização, menos o único dono.
 **Critério de aceite:** com dois donos, um rebaixa o outro a gestor; com um só, rebaixar o último
 dono responde 409.
 
-**Meses de ciclo.** Dono e gestor marcam na página da organização os meses em que a equipe faz o
-LIRAa; os membros podem receber um lembrete 7 dias antes ([notificações](notificacoes.md),
-F-NOT-004).
+**Avisos da organização.** Dono e gestor escrevem avisos para a equipe na página da organização,
+para mandar na hora ou agendar (uma vez, toda semana ou todo mês), escolhendo os papéis que recebem
+([notificações](notificacoes.md), F-NOT-004).
 
 ## F-ORG-005 — Envio e painel
 

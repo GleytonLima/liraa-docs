@@ -68,9 +68,9 @@ el gestor quita agentes. Cualquiera sale de la organización, menos el único pr
 **Criterio de aceptación:** con dos propietarios, uno degrada al otro a gestor; con uno solo,
 degradar al último propietario responde 409.
 
-**Meses de ciclo.** El propietario y el gestor marcan en la página de la organización los meses en
-que el equipo hace el LIRAa; los miembros pueden recibir un recordatorio 7 días antes
-([notificaciones](notificacoes.md), F-NOT-004).
+**Avisos de la organización.** El propietario y el gestor escriben avisos para el equipo en la
+página de la organización, para enviar al momento o programar (una vez, cada semana o cada mes),
+eligiendo los roles que reciben ([notificaciones](notificacoes.md), F-NOT-004).
 
 ## F-ORG-005 — Envío y panel
 

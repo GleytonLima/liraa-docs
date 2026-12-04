@@ -8,9 +8,10 @@
 ## Contexto
 
 Dono e gestor só sabem que alguém entrou na organização ou que um município enviou o levantamento
-quando abrem o app, e ninguém lembra a equipe de que um ciclo vai começar. Três avisos resolvem
-isso: **entrada na organização**, **envio novo** e **lembrete de ciclo**. O app continua funcionando
-sem eles: o aviso é um atalho, não o único caminho para a informação.
+quando abrem o app, e não têm como chamar a equipe (início do ciclo, reunião, prazo de envio) sem
+sair do LIRAa. Três avisos resolvem isso: **entrada na organização**, **envio novo** e **avisos da
+organização**, escritos por dono ou gestor e mandados na hora ou agendados. O app continua
+funcionando sem eles: o aviso é um atalho, não o único caminho para a informação.
 
 Os convites são por link (F-ORG-003) e o servidor não sabe quem recebeu o link. Por isso o aviso é
 para quem convidou, quando alguém **entra**, e não para o convidado.
@@ -21,7 +22,7 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    aparelho** abre um modal com três opções, todas desligadas no começo:
    - **Entradas na organização** (só aparece para quem é dono ou gestor de alguma organização);
    - **Envios novos da equipe** (idem);
-   - **Lembretes de ciclo** (todos).
+   - **Avisos da organização** (todos).
 2. Ligar a primeira opção pede a permissão do navegador (no Android, a do app). O pedido só acontece
    por essa ação, nunca ao abrir o app.
 3. Permissão negada: o modal explica que os avisos estão bloqueados e como liberar nas configurações
@@ -34,7 +35,7 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
 **Critérios de aceite**
 
 1. Abrir o app não mostra pedido de permissão.
-2. Um agente (sem papel de dono ou gestor em nenhuma organização) vê só "Lembretes de ciclo".
+2. Um agente (sem papel de dono ou gestor em nenhuma organização) vê só "Avisos da organização".
 3. Depois de sair da conta, o aparelho não recebe mais avisos.
 
 ## F-NOT-002 — Entrada na organização
@@ -56,23 +57,43 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    dia deixam um aviso só, o do último envio.
 4. Tocar no aviso abre o painel de envios da organização (`/levantamentos/admin`, com ela ativa).
 
-## F-NOT-004 — Calendário de ciclos e lembrete
+## F-NOT-004 — Avisos da organização (na hora ou agendados)
 
-1. Na página da organização, dono e gestor marcam os **meses de ciclo** (de janeiro a dezembro,
-   quantos quiserem; nenhum marcado no começo). Agentes veem os meses, sem editar.
-2. **7 dias antes do dia 1** de cada mês marcado, os membros que ligaram "Lembretes de ciclo"
-   recebem: **"O ciclo de {mês} de {organização} começa em 7 dias."** Tocar abre a lista de
-   levantamentos (`/levantamentos`).
-3. O lembrete sai uma vez por dia, às 12h UTC (manhã nas Américas, tarde na África e em Portugal,
-   noite em Timor-Leste). Sem meses marcados, não há lembrete.
+1. Na página da organização, dono e gestor veem a seção **Avisos da organização**, com os avisos
+   agendados e a ação **Novo aviso**. Agentes não veem a seção.
+2. **Novo aviso** abre um modal com:
+   - **Título** (obrigatório, até 60 caracteres) e **Mensagem** (obrigatória, até 200);
+   - **Para quem**: caixas Donos, Gestores e Agentes, todas marcadas no começo (pelo menos uma);
+   - **Quando**: **Enviar agora** ou **Agendar**, com data e hora (de 15 em 15 minutos, no fuso do
+     aparelho de quem agenda) e **Repetir**: não repete, toda semana ou todo mês.
+3. Recebem os membros com os papéis marcados que ligaram "Avisos da organização" em algum aparelho,
+   **inclusive quem escreveu**, se ligou. O aviso mostra o título e a mensagem como foram escritos
+   (não são traduzidos) e, tocado, abre a lista de levantamentos (`/levantamentos`).
+4. **Enviar agora** manda na hora e informa a quantos aparelhos o aviso chegou ("Aviso enviado a 3
+   aparelhos"); nada fica guardado.
+5. **Agendado** sai no horário marcado, com atraso de até 15 minutos. O que repete:
+   - **toda semana**: no mesmo dia da semana e horário;
+   - **todo mês**: no mesmo dia do mês e horário; em mês sem esse dia (31 em abril), no último dia.
+   Repetição só para quando alguém cancela.
+6. A lista mostra, de cada aviso agendado: título, próximo envio (data e hora no fuso do aparelho),
+   repetição e para quem. Dono e gestor **cancelam** qualquer aviso da organização (confirmação
+   antes). Um aviso que não repete sai da lista depois de enviado.
+7. No máximo **20 avisos agendados** por organização. Data no passado ou a mais de um ano é recusada.
+8. O horário é guardado em UTC: em país com horário de verão, um aviso que repete pode sair uma hora
+   antes ou depois quando o horário muda.
 
-**Critério de aceite:** com março marcado, o lembrete chega em 22 de fevereiro (23 em ano
-bissexto: o servidor conta 7 dias pela data) a quem o ligou, e não chega a quem não ligou.
+**Critérios de aceite**
+
+1. Um aviso agendado para quinta às 9h00, toda semana, chega às quintas entre 9h00 e 9h15 a quem
+   ligou "Avisos da organização" e tem um dos papéis marcados, e não chega aos demais.
+2. Um aviso mensal agendado para o dia 31 sai em 30 de abril e em 31 de maio.
+3. Excluir a organização apaga os seus avisos agendados.
 
 ## F-NOT-005 — Idioma, texto e privacidade
 
-1. O texto do aviso sai no idioma do app no aparelho (pt, es ou en), guardado na inscrição e
-   atualizado quando a pessoa troca de idioma.
+1. O texto dos avisos automáticos (entrada e envio) sai no idioma do app no aparelho (pt, es ou en),
+   guardado na inscrição e atualizado quando a pessoa troca de idioma. Os avisos da organização saem
+   como foram escritos.
 2. O conteúdo do aviso viaja cifrado de ponta a ponta (Web Push); o serviço de push do navegador
    não o lê. O aviso de entrada leva o nome de quem entrou, que donos e gestores já veem na lista de
    membros (F-ORG-004).
@@ -92,13 +113,17 @@ bissexto: o servidor conta 7 dias pela data) a quem o ligou, e não chega a quem
 ## Modelo (servidor)
 
 - Inscrição: PK `USUARIO#<sub>`, SK `PUSH#<hash do endpoint>`
-  (`{endpoint, chaves, idioma, entradas, envios, lembretes, criadaEm}`).
-- Meses de ciclo: campo `ciclos` (lista de 1 a 12) no `META` da organização e, para o agendamento,
-  um item por mês: PK `CICLO#<mês>`, SK `ORG#<org>`.
+  (`{endpoint, chaves, idioma, entradas, envios, organizacao, criadaEm}`).
+- Aviso agendado: PK `ORG#<org>`, SK `AVISO#<id>`
+  (`{titulo, mensagem, papeis, repeticao, proximo, dia, criadoPor, criadoEm}`; `proximo` em UTC,
+  `dia` é o dia do mês original, para o mensal) e, para o agendamento, um item por horário:
+  PK `AGENDA#<horário UTC de 15 em 15 min>`, SK `ORG#<org>#AVISO#<id>`.
 - Rotas novas (autenticadas): `PUT /avisos` (cria ou atualiza a inscrição deste aparelho),
-  `DELETE /avisos` (apaga), `PUT /organizacoes/<id>/ciclos` (dono ou gestor).
-- O processador (envio novo), a aceitação do convite (entrada) e uma Lambda agendada diária
-  (lembrete) montam a lista de destinatários a partir dos membros da organização e mandam os avisos.
+  `DELETE /avisos` (apaga); dono ou gestor: `GET` e `POST /organizacoes/<id>/avisos` (lista;
+  manda agora ou agenda) e `DELETE /organizacoes/<id>/avisos/<aviso>` (cancela).
+- O processador (envio novo), a aceitação do convite (entrada), a rota de aviso (enviar agora) e uma
+  Lambda agendada a cada 15 minutos (avisos agendados) montam a lista de destinatários a partir dos
+  membros da organização e mandam os avisos.
 
 ## Fora do escopo
 

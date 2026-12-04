@@ -8,10 +8,11 @@
 ## Context
 
 Owner and manager only learn that someone joined the organization or that a municipality submitted
-the survey when they open the app, and nobody reminds the team that a cycle is about to start. Three
-notifications solve this: **joining the organization**, **new submission** and **cycle reminder**.
-The app keeps working without them: the notification is a shortcut, not the only path to the
-information.
+the survey when they open the app, and they have no way to call the team (cycle start, meeting,
+submission deadline) without leaving LIRAa. Three notifications solve this: **joining the
+organization**, **new submission** and **organization notices**, written by an owner or manager and
+sent right away or scheduled. The app keeps working without them: the notification is a shortcut,
+not the only path to the information.
 
 Invites are by link (F-ORG-003) and the server does not know who received the link. That is why the
 notification goes to whoever invited, when someone **joins**, and not to the invitee.
@@ -22,7 +23,7 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
    **Notifications on this device** action opens a modal with three options, all off at first:
    - **Organization joins** (only shown to people who are owner or manager of some organization);
    - **New team submissions** (same);
-   - **Cycle reminders** (everyone).
+   - **Organization notices** (everyone).
 2. Turning on the first option asks for the browser permission (on Android, the app's). The request
    only happens through this action, never when opening the app.
 3. Permission denied: the modal explains that notifications are blocked and how to allow them in the
@@ -35,7 +36,7 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
 **Acceptance criteria**
 
 1. Opening the app does not show a permission request.
-2. An agent (with no owner or manager role in any organization) sees only "Cycle reminders".
+2. An agent (with no owner or manager role in any organization) sees only "Organization notices".
 3. After signing out, the device no longer receives notifications.
 
 ## F-NOT-002 — Joining the organization
@@ -59,24 +60,47 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
 4. Tapping the notification opens the organization's submissions dashboard
    (`/levantamentos/admin`, with it active).
 
-## F-NOT-004 — Cycle calendar and reminder
+## F-NOT-004 — Organization notices (right away or scheduled)
 
-1. On the organization page, owner and manager mark the **cycle months** (January to December, as
-   many as they want; none marked at first). Agents see the months, without editing.
-2. **7 days before the 1st** of each marked month, members who turned on "Cycle reminders"
-   receive: **"The {mês} cycle of {organização} starts in 7 days."** Tapping opens the surveys list
+1. On the organization page, owner and manager see the **Organization notices** section, with the
+   scheduled notices and the **New notice** action. Agents do not see the section.
+2. **New notice** opens a modal with:
+   - **Title** (required, up to 60 characters) and **Message** (required, up to 200);
+   - **Who for**: checkboxes Owners, Managers and Agents, all checked at first (at least one);
+   - **When**: **Send now** or **Schedule**, with date and time (every 15 minutes, in the time zone
+     of the device of whoever schedules) and **Repeat**: does not repeat, every week or every month.
+3. Members with the checked roles who turned on "Organization notices" on some device receive it,
+   **including whoever wrote it**, if they turned it on. The notification shows the title and the
+   message as written (they are not translated) and, when tapped, opens the surveys list
    (`/levantamentos`).
-3. The reminder goes out once a day, at 12:00 UTC (morning in the Americas, afternoon in Africa and
-   Portugal, evening in Timor-Leste). With no months marked, there is no reminder.
+4. **Send now** sends right away and reports how many devices the notice reached ("Notice sent to 3
+   devices"); nothing is stored.
+5. **Scheduled** goes out at the set time, with a delay of up to 15 minutes. What repeats:
+   - **every week**: on the same day of the week and time;
+   - **every month**: on the same day of the month and time; in a month without that day (31 in
+     April), on the last day.
+   A repetition only stops when someone cancels it.
+6. The list shows, for each scheduled notice: title, next send (date and time in the device's time
+   zone), repetition and who it is for. Owner and manager **cancel** any notice of the organization
+   (with confirmation first). A notice that does not repeat leaves the list after being sent.
+7. At most **20 scheduled notices** per organization. A date in the past or more than a year away is
+   refused.
+8. The time is stored in UTC: in a country with daylight saving time, a repeating notice may go out
+   an hour earlier or later when the clocks change.
 
-**Acceptance criterion:** with March marked, the reminder arrives on February 22 (23 in a leap
-year: the server counts 7 days by the date) to whoever turned it on, and does not arrive to whoever
-did not.
+**Acceptance criteria**
+
+1. A notice scheduled for Thursday at 9:00, every week, arrives on Thursdays between 9:00 and 9:15
+   to whoever turned on "Organization notices" and has one of the checked roles, and does not arrive
+   to the others.
+2. A monthly notice scheduled for the 31st goes out on April 30 and on May 31.
+3. Deleting the organization deletes its scheduled notices.
 
 ## F-NOT-005 — Language, text and privacy
 
-1. The notification text comes out in the app's language on the device (pt, es or en), stored in
-   the subscription and updated when the person switches language.
+1. The text of automatic notifications (join and submission) comes out in the app's language on the
+   device (pt, es or en), stored in the subscription and updated when the person switches language.
+   Organization notices go out as written.
 2. The notification content travels end-to-end encrypted (Web Push); the browser's push service
    does not read it. The join notification carries the name of who joined, which owners and
    managers already see in the members list (F-ORG-004).
@@ -97,13 +121,17 @@ did not.
 ## Model (server)
 
 - Subscription: PK `USUARIO#<sub>`, SK `PUSH#<hash do endpoint>`
-  (`{endpoint, chaves, idioma, entradas, envios, lembretes, criadaEm}`).
-- Cycle months: field `ciclos` (list from 1 to 12) in the organization's `META` and, for
-  scheduling, one item per month: PK `CICLO#<mês>`, SK `ORG#<org>`.
+  (`{endpoint, chaves, idioma, entradas, envios, organizacao, criadaEm}`).
+- Scheduled notice: PK `ORG#<org>`, SK `AVISO#<id>`
+  (`{titulo, mensagem, papeis, repeticao, proximo, dia, criadoPor, criadoEm}`; `proximo` in UTC,
+  `dia` is the original day of the month, for the monthly one) and, for scheduling, one item per
+  time slot: PK `AGENDA#<horário UTC de 15 em 15 min>`, SK `ORG#<org>#AVISO#<id>`.
 - New routes (authenticated): `PUT /avisos` (creates or updates this device's subscription),
-  `DELETE /avisos` (deletes it), `PUT /organizacoes/<id>/ciclos` (owner or manager).
-- The processor (new submission), invite acceptance (join) and a daily scheduled Lambda (reminder)
-  build the recipient list from the organization's members and send the notifications.
+  `DELETE /avisos` (deletes it); owner or manager: `GET` and `POST /organizacoes/<id>/avisos`
+  (list; send now or schedule) and `DELETE /organizacoes/<id>/avisos/<aviso>` (cancel).
+- The processor (new submission), invite acceptance (join), the notice route (send now) and a
+  Lambda scheduled every 15 minutes (scheduled notices) build the recipient list from the
+  organization's members and send the notifications.
 
 ## Out of scope
 

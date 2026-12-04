@@ -8,8 +8,9 @@
 ## Contexto
 
 Dono e gestor de uma organização ([ADR-0018](0018-organizacoes-multi-tenant.md)) só descobrem que
-alguém entrou pelo convite ou que um município enviou o levantamento quando abrem o app. E ninguém
-lembra a equipe de que um ciclo do LIRAa vai começar. Avisos no aparelho resolvem isso.
+alguém entrou pelo convite ou que um município enviou o levantamento quando abrem o app. E não têm
+como chamar a equipe (início do ciclo, reunião, prazo) pelo LIRAa. Avisos no aparelho, inclusive
+agendados, resolvem isso.
 
 O app é um PWA ([ADR-0011](0011-pc-como-alvo-principal-pwa.md)) e, no Android, uma TWA que abre o
 site no Chrome ([ADR-0017](0017-android-como-twa.md)). Nos dois casos, a notificação chega pelo
@@ -24,7 +25,11 @@ serviço de push do navegador.
    inscrição. A inscrição (endpoint e chaves) fica no DynamoDB, ligada à pessoa.
 3. A chave privada VAPID fica num secret do GitHub e vai para a Lambda por variável do Terraform,
    como os demais segredos; a chave pública vai no build do app.
-4. Na TWA, ligamos a **delegação de notificações** do Android Browser Helper: o aviso aparece como do
+4. Os avisos agendados ficam no DynamoDB, indexados pelo horário (de 15 em 15 minutos), e uma Lambda
+   disparada pelo EventBridge a cada 15 minutos manda os do horário. Descartamos um agendamento por
+   aviso no EventBridge Scheduler: mais permissões e um recurso por aviso para criar e apagar, por
+   uma precisão de minuto que um aviso de equipe não precisa.
+5. Na TWA, ligamos a **delegação de notificações** do Android Browser Helper: o aviso aparece como do
    LIRAa, com o ícone do app, e o Android 13+ pede a permissão `POST_NOTIFICATIONS` em nome do app.
    Isso exige um novo pacote na Play.
 
@@ -36,7 +41,7 @@ serviço de push do navegador.
 - **Amazon SNS mobile push**: fala com o FCM e o APNs, não com o Web Push dos navegadores.
 - **E-mail (Amazon SES)**: alcança quem não instalou o app, mas exige liberação do SES e chega
   misturado na caixa de entrada; a ADR-0018 já o descartou para convites.
-- **Lembrete agendado só no aparelho**: navegadores não garantem acordar o app fechado numa data;
+- **Aviso agendado só no aparelho**: navegadores não garantem acordar o app fechado numa data;
   sem servidor, o lembrete falha justamente quando é necessário.
 
 ## Consequências

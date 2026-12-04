@@ -64,9 +64,9 @@ Anyone can leave the organization, except the only owner.
 **Acceptance criterion:** with two owners, one demotes the other to manager; with only one, demoting the last
 owner returns 409.
 
-**Cycle months.** Owner and manager mark on the organization page the months in which the team
-does the LIRAa; members can get a reminder 7 days before ([notifications](notificacoes.md),
-F-NOT-004).
+**Organization notices.** Owner and manager write notices for the team on the organization page, to
+send right away or schedule (once, every week or every month), choosing the roles that receive them
+([notifications](notificacoes.md), F-NOT-004).
 
 ## F-ORG-005 — Submission and dashboard
 

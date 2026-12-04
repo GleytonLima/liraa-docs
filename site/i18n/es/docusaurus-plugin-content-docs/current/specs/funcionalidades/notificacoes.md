@@ -8,9 +8,11 @@
 ## Contexto
 
 El propietario y el gestor solo saben que alguien entró en la organización o que un municipio envió
-el levantamiento cuando abren la app, y nadie le recuerda al equipo que un ciclo va a empezar. Tres
-avisos resuelven esto: **entrada en la organización**, **envío nuevo** y **recordatorio de ciclo**.
-La app sigue funcionando sin ellos: el aviso es un atajo, no el único camino hacia la información.
+el levantamiento cuando abren la app, y no tienen cómo convocar al equipo (inicio del ciclo,
+reunión, plazo de envío) sin salir de LIRAa. Tres avisos resuelven esto: **entrada en la
+organización**, **envío nuevo** y **avisos de la organización**, escritos por el propietario o el
+gestor y enviados al momento o programados. La app sigue funcionando sin ellos: el aviso es un
+atajo, no el único camino hacia la información.
 
 Las invitaciones son por enlace (F-ORG-003) y el servidor no sabe quién recibió el enlace. Por eso
 el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
@@ -23,7 +25,7 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
    - **Entradas en la organización** (solo aparece para quien es propietario o gestor de alguna
      organización);
    - **Envíos nuevos del equipo** (ídem);
-   - **Recordatorios de ciclo** (todos).
+   - **Avisos de la organización** (todos).
 2. Activar la primera opción pide el permiso del navegador (en Android, el de la app). La solicitud
    solo ocurre por esta acción, nunca al abrir la app.
 3. Permiso denegado: el modal explica que los avisos están bloqueados y cómo habilitarlos en la
@@ -37,8 +39,8 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
 **Criterios de aceptación**
 
 1. Abrir la app no muestra solicitud de permiso.
-2. Un agente (sin rol de propietario ni gestor en ninguna organización) ve solo "Recordatorios de
-   ciclo".
+2. Un agente (sin rol de propietario ni gestor en ninguna organización) ve solo "Avisos de la
+   organización".
 3. Después de cerrar sesión, el dispositivo ya no recibe avisos.
 
 ## F-NOT-002 — Entrada en la organización
@@ -62,24 +64,50 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
 4. Tocar el aviso abre el panel de envíos de la organización (`/levantamentos/admin`, con ella
    activa).
 
-## F-NOT-004 — Calendario de ciclos y recordatorio
+## F-NOT-004 — Avisos de la organización (al momento o programados)
 
-1. En la página de la organización, el propietario y el gestor marcan los **meses de ciclo** (de
-   enero a diciembre, cuantos quieran; ninguno marcado al principio). Los agentes ven los meses, sin
-   editar.
-2. **7 días antes del día 1** de cada mes marcado, los miembros que activaron "Recordatorios de
-   ciclo" reciben: **"El ciclo de {mês} de {organização} empieza en 7 días."** Tocarlo abre la
-   lista de levantamientos (`/levantamentos`).
-3. El recordatorio sale una vez al día, a las 12h UTC (mañana en las Américas, tarde en África y en
-   Portugal, noche en Timor Oriental). Sin meses marcados, no hay recordatorio.
+1. En la página de la organización, el propietario y el gestor ven la sección **Avisos de la
+   organización**, con los avisos programados y la acción **Nuevo aviso**. Los agentes no ven la
+   sección.
+2. **Nuevo aviso** abre un modal con:
+   - **Título** (obligatorio, hasta 60 caracteres) y **Mensaje** (obligatorio, hasta 200);
+   - **Para quién**: casillas Propietarios, Gestores y Agentes, todas marcadas al principio (al
+     menos una);
+   - **Cuándo**: **Enviar ahora** o **Programar**, con fecha y hora (cada 15 minutos, en la zona
+     horaria del dispositivo de quien programa) y **Repetir**: no se repite, cada semana o cada mes.
+3. Reciben los miembros con los roles marcados que activaron "Avisos de la organización" en algún
+   dispositivo, **incluso quien lo escribió**, si lo activó. El aviso muestra el título y el mensaje
+   tal como fueron escritos (no se traducen) y, al tocarlo, abre la lista de levantamientos
+   (`/levantamentos`).
+4. **Enviar ahora** lo manda al momento e informa a cuántos dispositivos llegó el aviso ("Aviso
+   enviado a 3 dispositivos"); nada queda guardado.
+5. **Programado** sale a la hora marcada, con un retraso de hasta 15 minutos. Lo que se repite:
+   - **cada semana**: el mismo día de la semana y a la misma hora;
+   - **cada mes**: el mismo día del mes y a la misma hora; en un mes sin ese día (31 en abril), el
+     último día.
+   La repetición solo se detiene cuando alguien la cancela.
+6. La lista muestra, de cada aviso programado: título, próximo envío (fecha y hora en la zona
+   horaria del dispositivo), repetición y para quién. El propietario y el gestor **cancelan**
+   cualquier aviso de la organización (con confirmación previa). Un aviso que no se repite sale de
+   la lista después de enviado.
+7. Como máximo **20 avisos programados** por organización. Una fecha en el pasado o a más de un año
+   se rechaza.
+8. La hora se guarda en UTC: en un país con horario de verano, un aviso que se repite puede salir
+   una hora antes o después cuando cambia el horario.
 
-**Criterio de aceptación:** con marzo marcado, el recordatorio llega el 22 de febrero (el 23 en año
-bisiesto: el servidor cuenta 7 días por la fecha) a quien lo activó, y no llega a quien no lo activó.
+**Criterios de aceptación**
+
+1. Un aviso programado para el jueves a las 9h00, cada semana, llega los jueves entre las 9h00 y
+   las 9h15 a quien activó "Avisos de la organización" y tiene uno de los roles marcados, y no llega
+   a los demás.
+2. Un aviso mensual programado para el día 31 sale el 30 de abril y el 31 de mayo.
+3. Eliminar la organización borra sus avisos programados.
 
 ## F-NOT-005 — Idioma, texto y privacidad
 
-1. El texto del aviso sale en el idioma de la app en el dispositivo (pt, es o en), guardado en la
-   suscripción y actualizado cuando la persona cambia de idioma.
+1. El texto de los avisos automáticos (entrada y envío) sale en el idioma de la app en el
+   dispositivo (pt, es o en), guardado en la suscripción y actualizado cuando la persona cambia de
+   idioma. Los avisos de la organización salen tal como fueron escritos.
 2. El contenido del aviso viaja cifrado de extremo a extremo (Web Push); el servicio de push del
    navegador no lo lee. El aviso de entrada lleva el nombre de quien entró, que los propietarios y
    gestores ya ven en la lista de miembros (F-ORG-004).
@@ -101,14 +129,17 @@ bisiesto: el servidor cuenta 7 días por la fecha) a quien lo activó, y no lleg
 ## Modelo (servidor)
 
 - Suscripción: PK `USUARIO#<sub>`, SK `PUSH#<hash do endpoint>`
-  (`{endpoint, chaves, idioma, entradas, envios, lembretes, criadaEm}`).
-- Meses de ciclo: campo `ciclos` (lista de 1 a 12) en el `META` de la organización y, para la
-  programación, un ítem por mes: PK `CICLO#<mês>`, SK `ORG#<org>`.
+  (`{endpoint, chaves, idioma, entradas, envios, organizacao, criadaEm}`).
+- Aviso programado: PK `ORG#<org>`, SK `AVISO#<id>`
+  (`{titulo, mensagem, papeis, repeticao, proximo, dia, criadoPor, criadoEm}`; `proximo` en UTC,
+  `dia` es el día del mes original, para el mensual) y, para la programación, un ítem por hora:
+  PK `AGENDA#<horário UTC de 15 em 15 min>`, SK `ORG#<org>#AVISO#<id>`.
 - Rutas nuevas (autenticadas): `PUT /avisos` (crea o actualiza la suscripción de este dispositivo),
-  `DELETE /avisos` (la borra), `PUT /organizacoes/<id>/ciclos` (propietario o gestor).
-- El procesador (envío nuevo), la aceptación de la invitación (entrada) y una Lambda programada
-  diaria (recordatorio) arman la lista de destinatarios a partir de los miembros de la organización
-  y mandan los avisos.
+  `DELETE /avisos` (la borra); propietario o gestor: `GET` y `POST /organizacoes/<id>/avisos`
+  (lista; envía ahora o programa) y `DELETE /organizacoes/<id>/avisos/<aviso>` (cancela).
+- El procesador (envío nuevo), la aceptación de la invitación (entrada), la ruta de aviso (enviar
+  ahora) y una Lambda programada cada 15 minutos (avisos programados) arman la lista de
+  destinatarios a partir de los miembros de la organización y mandan los avisos.
 
 ## Fuera del alcance
 

@@ -9,8 +9,8 @@
 
 The owner and the manager of an organization ([ADR-0018](0018-organizacoes-multi-tenant.md)) only
 find out that someone joined through the invite or that a municipality submitted the survey when
-they open the app. And nobody reminds the team that a LIRAa cycle is about to start. Notifications
-on the device solve this.
+they open the app. And they have no way to call the team (cycle start, meeting, deadline) through
+LIRAa. Notifications on the device, including scheduled ones, solve this.
 
 The app is a PWA ([ADR-0011](0011-pc-como-alvo-principal-pwa.md)) and, on Android, a TWA that opens
 the site in Chrome ([ADR-0017](0017-android-como-twa.md)). In both cases, the notification arrives
@@ -26,7 +26,11 @@ through the site's service worker, which the app already has (`ngsw-worker.js`).
    the person.
 3. The VAPID private key lives in a GitHub secret and reaches the Lambda through a Terraform
    variable, like the other secrets; the public key goes into the app build.
-4. In the TWA, we turn on Android Browser Helper's **notification delegation**: the notification
+4. Scheduled notifications are stored in DynamoDB, indexed by time (every 15 minutes), and a Lambda
+   triggered by EventBridge every 15 minutes sends the ones due. We ruled out one EventBridge
+   Scheduler schedule per notification: more permissions and one resource per notification to create
+   and delete, for a minute-level precision that a team notification does not need.
+5. In the TWA, we turn on Android Browser Helper's **notification delegation**: the notification
    shows up as coming from LIRAa, with the app icon, and Android 13+ asks for the
    `POST_NOTIFICATIONS` permission on behalf of the app. This requires a new package on Play.
 
@@ -38,7 +42,7 @@ through the site's service worker, which the app already has (`ngsw-worker.js`).
 - **Amazon SNS mobile push**: talks to FCM and APNs, not to browsers' Web Push.
 - **Email (Amazon SES)**: reaches people who have not installed the app, but requires getting SES
   approved and arrives mixed into the inbox; ADR-0018 already ruled it out for invites.
-- **Reminder scheduled only on the device**: browsers do not guarantee waking up a closed app on a
+- **Notification scheduled only on the device**: browsers do not guarantee waking up a closed app on a
   given date; without a server, the reminder fails exactly when it is needed.
 
 ## Consequences
