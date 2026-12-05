@@ -75,7 +75,7 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
    message as written (they are not translated) and, when tapped, opens the surveys list
    (`/levantamentos`).
 4. **Send now** sends right away and reports how many devices the notice reached ("Notice sent to 3
-   devices"); the notice is not stored. At most 3 per organization in 24 hours (F-NOT-007).
+   devices"); the notice is not stored. At most 5 per organization in 24 hours (F-NOT-007).
 5. **Scheduled** goes out at the set time, with a delay of up to 15 minutes. What repeats:
    - **every week**: on the same day of the week and time;
    - **every month**: on the same day of the month and time; in a month without that day (31 in
@@ -127,9 +127,9 @@ Notifications cost almost nothing (AWS free tier; the browser's push service doe
 limits protect **people** from too many notifications (a compromised manager account, a repeated
 click) and keep the browser from flagging LIRAa as spam.
 
-1. **Send now**: at most **3 per organization in 24 hours**, counted back from the sending time (a
-   rolling window, not the calendar day, so it does not depend on the time zone). The fourth is
-   refused and the modal says when the next one can go out: **"Limit of 3 notices in 24 hours. The
+1. **Send now**: at most **5 per organization in 24 hours**, counted back from the sending time (a
+   rolling window, not the calendar day, so it does not depend on the time zone). The sixth is
+   refused and the modal says when the next one can go out: **"Limit of 5 notices in 24 hours. The
    next one can go out from {date and time}."** (in the device's time zone and language). Scheduled
    notices do not count: they already have the limit of 20 per organization (F-NOT-004) and repeat
    at most weekly. Automatic notifications (join, new submission) do not count either: they only
@@ -143,9 +143,9 @@ click) and keep the browser from flagging LIRAa as spam.
 
 **Acceptance criteria**
 
-1. Three "Send now" in a row in the same organization go out; the fourth is refused with the time
-   when the first one turns 24 hours old, and no device receives that fourth notice.
-2. In the same organization, a scheduled notice still goes out after three "Send now".
+1. Five "Send now" in a row in the same organization go out; the sixth is refused with the time
+   when the first one turns 24 hours old, and no device receives that sixth notice.
+2. In the same organization, a scheduled notice still goes out after five "Send now".
 3. Turning notifications on in an 11th device leaves the person with 10 subscriptions, without the
    oldest one.
 

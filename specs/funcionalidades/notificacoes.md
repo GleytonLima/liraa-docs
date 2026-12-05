@@ -71,7 +71,7 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    **inclusive quem escreveu**, se ligou. O aviso mostra o título e a mensagem como foram escritos
    (não são traduzidos) e, tocado, abre a lista de levantamentos (`/levantamentos`).
 4. **Enviar agora** manda na hora e informa a quantos aparelhos o aviso chegou ("Aviso enviado a 3
-   aparelhos"); o aviso não fica guardado. No máximo 3 por organização em 24 horas (F-NOT-007).
+   aparelhos"); o aviso não fica guardado. No máximo 5 por organização em 24 horas (F-NOT-007).
 5. **Agendado** sai no horário marcado, com atraso de até 15 minutos. O que repete:
    - **toda semana**: no mesmo dia da semana e horário;
    - **todo mês**: no mesmo dia do mês e horário; em mês sem esse dia (31 em abril), no último dia.
@@ -119,9 +119,9 @@ O custo dos avisos é quase zero (cota gratuita da AWS; o serviço de push do na
 limites protegem as **pessoas** de avisos demais (uma conta de gestor invadida, um clique repetido) e
 o LIRAa de ser marcado como spam pelo navegador.
 
-1. **Enviar agora**: no máximo **3 por organização em 24 horas**, contadas para trás a partir do
-   envio (janela que corre, não o dia do calendário: assim não depende do fuso). O quarto é recusado
-   e o modal diz quando o próximo pode sair: **"Limite de 3 avisos em 24 horas. O próximo pode sair a
+1. **Enviar agora**: no máximo **5 por organização em 24 horas**, contadas para trás a partir do
+   envio (janela que corre, não o dia do calendário: assim não depende do fuso). O sexto é recusado
+   e o modal diz quando o próximo pode sair: **"Limite de 5 avisos em 24 horas. O próximo pode sair a
    partir de {data e hora}."** (no fuso e no idioma do aparelho). Os avisos agendados não entram
    nessa conta: já têm o limite de 20 por organização (F-NOT-004) e repetem no máximo por semana.
    Avisos automáticos (entrada, envio novo) também não: só existem quando há uma ação real.
@@ -134,9 +134,9 @@ o LIRAa de ser marcado como spam pelo navegador.
 
 **Critérios de aceite**
 
-1. Três "Enviar agora" seguidos na mesma organização saem; o quarto é recusado com a hora em que o
-   primeiro completa 24 horas, e nenhum aparelho recebe esse quarto aviso.
-2. Na mesma organização, um aviso agendado ainda sai depois de três "Enviar agora".
+1. Cinco "Enviar agora" seguidos na mesma organização saem; o sexto é recusado com a hora em que o
+   primeiro completa 24 horas, e nenhum aparelho recebe esse sexto aviso.
+2. Na mesma organização, um aviso agendado ainda sai depois de cinco "Enviar agora".
 3. Ligar os avisos num 11º aparelho deixa a pessoa com 10 inscrições, sem a mais antiga.
 
 ## Modelo (servidor)

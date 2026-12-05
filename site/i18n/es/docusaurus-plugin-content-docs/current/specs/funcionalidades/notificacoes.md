@@ -81,7 +81,7 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
    tal como fueron escritos (no se traducen) y, al tocarlo, abre la lista de levantamientos
    (`/levantamentos`).
 4. **Enviar ahora** lo manda al momento e informa a cuántos dispositivos llegó el aviso ("Aviso
-   enviado a 3 dispositivos"); el aviso no queda guardado. Como máximo 3 por organización en 24
+   enviado a 3 dispositivos"); el aviso no queda guardado. Como máximo 5 por organización en 24
    horas (F-NOT-007).
 5. **Programado** sale a la hora marcada, con un retraso de hasta 15 minutos. Lo que se repite:
    - **cada semana**: el mismo día de la semana y a la misma hora;
@@ -136,9 +136,9 @@ El costo de los avisos es casi cero (cuota gratuita de AWS; el servicio push del
 cobra). Los límites protegen a las **personas** de demasiados avisos (una cuenta de gestor
 comprometida, un clic repetido) y evitan que el navegador marque el LIRAa como spam.
 
-1. **Enviar ahora**: como máximo **3 por organización en 24 horas**, contadas hacia atrás desde el
-   envío (ventana móvil, no el día del calendario: así no depende de la zona horaria). El cuarto se
-   rechaza y el modal dice cuándo puede salir el próximo: **"Límite de 3 avisos en 24 horas. El
+1. **Enviar ahora**: como máximo **5 por organización en 24 horas**, contadas hacia atrás desde el
+   envío (ventana móvil, no el día del calendario: así no depende de la zona horaria). El sexto se
+   rechaza y el modal dice cuándo puede salir el próximo: **"Límite de 5 avisos en 24 horas. El
    próximo puede salir a partir de {fecha y hora}."** (en la zona horaria y el idioma del
    dispositivo). Los avisos programados no entran en esa cuenta: ya tienen el límite de 20 por
    organización (F-NOT-004) y se repiten como máximo cada semana. Los avisos automáticos (entrada,
@@ -152,9 +152,9 @@ comprometida, un clic repetido) y evitan que el navegador marque el LIRAa como s
 
 **Criterios de aceptación**
 
-1. Tres "Enviar ahora" seguidos en la misma organización salen; el cuarto se rechaza con la hora en
-   que el primero cumple 24 horas, y ningún dispositivo recibe ese cuarto aviso.
-2. En la misma organización, un aviso programado sigue saliendo después de tres "Enviar ahora".
+1. Cinco "Enviar ahora" seguidos en la misma organización salen; el sexto se rechaza con la hora en
+   que el primero cumple 24 horas, y ningún dispositivo recibe ese sexto aviso.
+2. En la misma organización, un aviso programado sigue saliendo después de cinco "Enviar ahora".
 3. Activar los avisos en un 11.º dispositivo deja a la persona con 10 suscripciones, sin la más
    antigua.
 
