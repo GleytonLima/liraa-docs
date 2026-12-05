@@ -38,7 +38,7 @@ The processing Lambda receives the already validated submission (SQS queue) and 
 | `org` | Organization (required) |
 | `pais`, `regiao`, `municipio` | Territory: `BR`, `BR13`, `BR1302603`, `HN0801` (at least one) |
 | `municipio_ibge`, `municipio_uf` | Brazil shortcuts for `municipio` and `regiao` |
-| `periodo_inicio`, `periodo_fim` | Range of the period start date (`AAAA-MM-DD`); without them, the current year |
+| `periodo_inicio`, `periodo_fim` | Range of the period start date (`AAAA-MM-DD`), up to 5 calendar years; without them, the current year. A date in another format, a start after the end or a longer range: 400 |
 | `sort` | `periodo_inicio` (ascending) or `-periodo_inicio` (descending, default) |
 | `limit` | Items per page, from 1 to 100 (default 10) |
 | `cursor` | Value returned by the previous page, to fetch the next one |

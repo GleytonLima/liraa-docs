@@ -38,7 +38,7 @@ A Lambda de processamento recebe o envio já validado (fila SQS) e grava:
 | `org` | Organização (obrigatório) |
 | `pais`, `regiao`, `municipio` | Território: `BR`, `BR13`, `BR1302603`, `HN0801` (ao menos um) |
 | `municipio_ibge`, `municipio_uf` | Atalhos do Brasil para `municipio` e `regiao` |
-| `periodo_inicio`, `periodo_fim` | Intervalo da data de início do período (`AAAA-MM-DD`); sem eles, o ano atual |
+| `periodo_inicio`, `periodo_fim` | Intervalo da data de início do período (`AAAA-MM-DD`), de até 5 anos do calendário; sem eles, o ano atual. Data em outro formato, início depois do fim ou intervalo maior: 400 |
 | `sort` | `periodo_inicio` (crescente) ou `-periodo_inicio` (decrescente, padrão) |
 | `limit` | Itens por página, de 1 a 100 (padrão 10) |
 | `cursor` | Valor devolvido pela página anterior, para buscar a seguinte |

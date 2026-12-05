@@ -38,7 +38,7 @@ La Lambda de procesamiento recibe el envío ya validado (cola SQS) y graba:
 | `org` | Organización (obligatorio) |
 | `pais`, `regiao`, `municipio` | Territorio: `BR`, `BR13`, `BR1302603`, `HN0801` (al menos uno) |
 | `municipio_ibge`, `municipio_uf` | Atajos de Brasil para `municipio` y `regiao` |
-| `periodo_inicio`, `periodo_fim` | Intervalo de la fecha de inicio del período (`AAAA-MM-DD`); sin ellos, el año actual |
+| `periodo_inicio`, `periodo_fim` | Intervalo de la fecha de inicio del período (`AAAA-MM-DD`), de hasta 5 años del calendario; sin ellos, el año actual. Fecha en otro formato, inicio después del fin o intervalo mayor: 400 |
 | `sort` | `periodo_inicio` (ascendente) o `-periodo_inicio` (descendente, por defecto) |
 | `limit` | Ítems por página, de 1 a 100 (por defecto 10) |
 | `cursor` | Valor devuelto por la página anterior, para buscar la siguiente |
