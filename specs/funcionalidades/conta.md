@@ -24,7 +24,8 @@ F-LOG-001).
    1. recusa com **409** e a lista `organizacoes` (`[{id, nome}]`) se a pessoa é a **única dona** de
       alguma organização (F-ORG-006): o app mostra os nomes e pede para tornar outra pessoa dona ou
       excluir a organização antes;
-   2. tira a pessoa de todas as organizações;
+   2. tira a pessoa de todas as organizações, revoga os convites que ela criou (F-ORG-003) e tira o
+      nome dela dos avisos agendados que criou (os avisos continuam valendo);
    3. **anonimiza** os envios da pessoa: troca `dados_recebimento.usuario` por
       `{ anonimizado: true, anonimizadoEm }` e mantém os índices (dado de saúde pública do município);
    4. apaga as inscrições de avisos dos aparelhos da pessoa ([notificações](notificacoes.md),

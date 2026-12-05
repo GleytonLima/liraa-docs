@@ -30,6 +30,8 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
    solo ocurre por esta acción, nunca al abrir la app.
 3. Permiso denegado: el modal explica que los avisos están bloqueados y cómo habilitarlos en la
    configuración del navegador o de Android; las opciones quedan desactivadas.
+   El servidor acepta suscripciones solo de los servicios de push de los navegadores (Chrome y
+   Android, Firefox, Edge, Safari); otra dirección responde 400.
 4. Navegador sin soporte (por ejemplo, Safari en iPhone sin el sitio instalado en la pantalla de
    inicio): el modal dice que este dispositivo no recibe avisos y por qué, sin opciones.
 5. Las elecciones valen para todas las organizaciones de la persona. Desactivar las tres borra la

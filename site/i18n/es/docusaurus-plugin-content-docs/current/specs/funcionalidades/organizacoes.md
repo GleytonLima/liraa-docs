@@ -49,7 +49,8 @@ invitación, la nueva pasa a ser la activa.
    rol y validez de **7 días**. El enlace sirve para varias personas hasta vencer o ser revocado.
 2. Quien abre el enlace ve el nombre de la organización y el rol; sin sesión, primero inicia sesión y
    vuelve a la invitación. Al aceptar, pasa a ser miembro con ese rol. Quien ya es miembro sigue con
-   el rol que tiene.
+   el rol que tiene. Un enlace con código fuera del formato muestra "Invitación inválida o vencida"
+   sin consultar al servidor.
 3. El propietario y el gestor ven las invitaciones activas y pueden revocarlas.
 4. Quien entra genera el aviso "entró en la organización" para los propietarios y gestores que lo
    activaron ([notificaciones](notificacoes.md), F-NOT-002).
@@ -71,8 +72,9 @@ El propietario y el gestor ven nombre, correo electrónico y rol de cada miembro
 cambia roles (incluso hace propietario a otro miembro, para vacaciones y ausencias) y quita miembros;
 el gestor quita agentes. Cualquiera sale de la organización, menos el único propietario.
 
-**Criterio de aceptación:** con dos propietarios, uno degrada al otro a gestor; con uno solo,
-degradar al último propietario responde 409.
+**Criterios de aceptación:** con dos propietarios, uno degrada al otro a gestor; con uno solo,
+degradar al último propietario responde 409. Si los dos propietarios dejan de serlo al mismo tiempo,
+uno de ellos recibe 409 y la organización sigue con propietario.
 
 **Avisos de la organización.** El propietario y el gestor escriben avisos para el equipo en la
 página de la organización, para enviar al momento o programar (una vez, cada semana o cada mes),
@@ -101,6 +103,9 @@ páginas de los filtros actuales (organización, país, región, municipio y añ
   regiones lo abre directo); en inglés, `,` y punto. UTF-8 con BOM, fechas `AAAA-MM-DD`, números con
   hasta 4 decimales.
 - Nombre: `liraa-envios-<organizacao>-<pais>-<ano>.csv`, sin tildes ni espacios.
+- Un texto que empieza con `=`, `+`, `-`, `@`, tabulación o retorno va con un apóstrofo delante, para
+  que la hoja de cálculo muestre el texto en lugar de tratarlo como fórmula. Los números quedan como
+  están.
 - Sin envíos en los filtros, avisa en lugar de descargar un archivo vacío; con falla, avisa y no se
   descarga nada.
 

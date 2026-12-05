@@ -28,6 +28,8 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
    only happens through this action, never when opening the app.
 3. Permission denied: the modal explains that notifications are blocked and how to allow them in the
    browser or Android settings; the options stay off.
+   The server accepts subscriptions only from the browsers' push services (Chrome and Android,
+   Firefox, Edge, Safari); any other address returns 400.
 4. Browser without support (for example, Safari on iPhone without the site added to the home
    screen): the modal says this device does not receive notifications and why, with no options.
 5. The choices apply to all of the person's organizations. Turning off all three deletes this

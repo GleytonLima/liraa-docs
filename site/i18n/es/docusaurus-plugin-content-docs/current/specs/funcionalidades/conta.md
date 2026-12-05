@@ -24,7 +24,8 @@ electrónico y el identificador de Cognito (`sub`), grabados en el inicio de ses
    1. rechaza con **409** y la lista `organizacoes` (`[{id, nome}]`) si la persona es la **única propietaria** de
       alguna organización (F-ORG-006): la app muestra los nombres y pide hacer propietaria a otra persona o
       eliminar la organización antes;
-   2. saca a la persona de todas las organizaciones;
+   2. saca a la persona de todas las organizaciones, revoca las invitaciones que creó (F-ORG-003) y
+      quita su nombre de los avisos programados que creó (los avisos siguen valiendo);
    3. **anonimiza** los envíos de la persona: cambia `dados_recebimento.usuario` por
       `{ anonimizado: true, anonimizadoEm }` y mantiene los índices (dato de salud pública del municipio);
    4. borra las suscripciones de avisos de los dispositivos de la persona

@@ -23,7 +23,8 @@ The server logs keep none of this data ([error logging](registro-de-erros.md), F
    1. refuses with **409** and the `organizacoes` list (`[{id, nome}]`) if the person is the **only owner** of
       some organization (F-ORG-006): the app shows the names and asks to make someone else an owner or
       delete the organization first;
-   2. removes the person from all organizations;
+   2. removes the person from all organizations, revokes the invites they created (F-ORG-003) and
+      removes their name from the scheduled notices they created (the notices stay valid);
    3. **anonymizes** the person's submissions: replaces `dados_recebimento.usuario` with
       `{ anonimizado: true, anonimizadoEm }` and keeps the indices (public health data of the municipality);
    4. deletes the notification subscriptions of the person's devices

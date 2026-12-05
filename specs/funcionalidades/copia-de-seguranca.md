@@ -35,14 +35,18 @@ O bloco diz a situação, com cor pelo tom:
 ## F-BKP-003 — Restaurar cópia
 
 1. "Restaurar cópia" abre a escolha de arquivo. Também aparece no "Comece aqui" (aparelho novo).
-2. Arquivo que não é uma cópia do LIRAa (JSON inválido, outro `app`/`tipo`, sem lista): aviso
-   "Arquivo não reconhecido", nada muda.
-3. Antes de gravar, o app pergunta, dizendo quantos levantamentos são novos, quantos serão
-   atualizados e quantos ficam como estão.
-4. Regra de mescla, por `id`: levantamento que não existe no aparelho entra; o que existe é
+2. Arquivo acima de **20 MB**: aviso "Arquivo grande demais", e o arquivo nem é lido. Nada muda.
+3. Arquivo que não é uma cópia do LIRAa (JSON inválido, outro `app`/`tipo`, sem lista) ou em que
+   nenhum levantamento passa na conferência do item 4: aviso "Arquivo não reconhecido", nada muda.
+4. Cada levantamento da cópia é conferido: o `id` no formato que o app gera (UUID) e o
+   `atualizadoEm`, quando existe, numa data ISO válida, no máximo 1 dia à frente do relógio do
+   aparelho. Levantamento de versão antiga, sem `atualizadoEm`, entra. O que não passa fica de fora.
+5. Antes de gravar, o app pergunta, dizendo quantos levantamentos são novos, quantos serão
+   atualizados e quantos ficam como estão; e, se algum ficou de fora pelo item 4, quantos.
+6. Regra de mescla, por `id`: levantamento que não existe no aparelho entra; o que existe é
    substituído pela versão da cópia **só se ela for mais recente** (`atualizadoEm`); senão fica o do
    aparelho. **Nada é apagado.**
-5. Depois de restaurar, a lista recarrega e o bloco diz quantos entraram e quantos foram atualizados.
+7. Depois de restaurar, a lista recarrega e o bloco diz quantos entraram e quantos foram atualizados.
 
 ## F-BKP-004 — Armazenamento persistente
 
@@ -56,3 +60,5 @@ nada.
 2. Restaurar uma cópia mais antiga não desfaz o que foi feito depois no aparelho.
 3. Um `.json` qualquer não altera os levantamentos.
 4. Depois de alterar um levantamento, o bloco passa de "em dia" para "desatualizada".
+5. Um arquivo acima de 20 MB, ou uma cópia sem nenhum levantamento válido, não altera os
+   levantamentos; levantamentos fora do formato são contados na confirmação e não são gravados.

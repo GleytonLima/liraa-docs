@@ -22,11 +22,20 @@ The processing Lambda receives the already validated submission (SQS queue) and 
   municipality in that year (by the period start date). An older submission arriving later
   does not replace a newer one.
 
+The submission id comes from validation: if the queue delivers the same message again, the
+submission is not stored again and triggers no second notification.
+
+The body of `POST /liraa` has only the fields of the calculator summary, the organization and the
+territory. A field outside these, a text longer than 200 characters, more than 20 classifications or
+50 containers, or a body over **32 KB**: 400.
+
 **Acceptance criteria:**
 
 1. Two submissions for the same municipality and year, stored out of order, leave the one with the most
    recent period in the organization's `MAPA#<pais>#<ano>`.
 2. Summary dates are stored as text, not as a `Date` object.
+3. The same message processed twice leaves a single submission.
+4. A body with an extra field, or without the container list, returns 400.
 
 ## F-API-002 — List submissions (admin area)
 
@@ -54,7 +63,7 @@ Without UF or municipality, the list walks through the years in the range, one a
 1. With `limit=2` and 5 submissions, three calls following the `cursor` return 2, 2 and 1 submissions, and the
    last one has a null `cursor`.
 2. A range from 2023 to 2024 without UF lists the submissions of both years, in order.
-3. An invalid `cursor` returns 400.
+3. An invalid `cursor`, or one from another query, returns 400.
 
 ## F-API-003 — Delete a submission
 

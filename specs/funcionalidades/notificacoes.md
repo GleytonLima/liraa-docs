@@ -27,6 +27,8 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    por essa ação, nunca ao abrir o app.
 3. Permissão negada: o modal explica que os avisos estão bloqueados e como liberar nas configurações
    do navegador ou do Android; as opções ficam desligadas.
+   O servidor aceita inscrições só dos serviços de push dos navegadores (Chrome e Android, Firefox,
+   Edge, Safari); outro endereço responde 400.
 4. Navegador sem suporte (por exemplo, Safari no iPhone sem o site instalado na tela inicial): o
    modal diz que este aparelho não recebe avisos e por quê, sem opções.
 5. As escolhas valem para todas as organizações da pessoa. Desligar as três apaga a inscrição deste

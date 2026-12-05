@@ -46,6 +46,7 @@ use the active one. With only one, it is the active one; when joining a new one 
    a validity of **7 days**. The link works for several people until it expires or is revoked.
 2. Whoever opens the link sees the organization name and the role; without login, they sign in first and come back to the invite.
    On accepting, they become a member with that role. Someone who is already a member keeps their current role.
+   A link with a code outside the format shows "Invalid or expired invite" without asking the server.
 3. Owner and manager see the active invites and can revoke them.
 4. Whoever joins triggers the "joined the organization" notification for owners and managers who
    turned it on ([notifications](notificacoes.md), F-NOT-002).
@@ -66,8 +67,9 @@ Owner and manager see each member's name, email and role. The owner changes role
 another member an owner, for vacations and leaves) and removes members; the manager removes agents.
 Anyone can leave the organization, except the only owner.
 
-**Acceptance criterion:** with two owners, one demotes the other to manager; with only one, demoting the last
-owner returns 409.
+**Acceptance criteria:** with two owners, one demotes the other to manager; with only one, demoting the last
+owner returns 409. If both owners stop being owners at the same time, one of them gets 409 and the
+organization keeps an owner.
 
 **Organization notices.** Owner and manager write notices for the team on the organization page, to
 send right away or schedule (once, every week or every month), choosing the roles that receive them
@@ -95,6 +97,8 @@ the file on the device, with no new server route.
 - Header in the app language. In Portuguese and Spanish, `;` and decimal comma (Excel in those regions
   opens it directly); in English, `,` and period. UTF-8 with BOM, dates `AAAA-MM-DD`, numbers with up to 4 decimal places.
 - Name: `liraa-envios-<organizacao>-<pais>-<ano>.csv`, without accents or spaces.
+- Text starting with `=`, `+`, `-`, `@`, tab or carriage return gets an apostrophe in front, so the
+  spreadsheet shows the text instead of treating it as a formula. Numbers stay as they are.
 - With no submissions in the filters, it warns instead of downloading an empty file; on failure, it warns and nothing is downloaded.
 
 ## F-TER — Submission territory

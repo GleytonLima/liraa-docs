@@ -37,14 +37,21 @@ El bloque indica la situación, con color según el tono:
 
 1. "Restaurar copia" abre la selección de archivo. También aparece en "Empiece aquí" (dispositivo
    nuevo).
-2. Un archivo que no es una copia del LIRAa (JSON inválido, otro `app`/`tipo`, sin lista): aviso
-   "Archivo no reconocido", no cambia nada.
-3. Antes de grabar, la app pregunta, indicando cuántos levantamientos son nuevos, cuántos se
-   actualizarán y cuántos quedan como están.
-4. Regla de mezcla, por `id`: el levantamiento que no existe en el dispositivo entra; el que existe
+2. Un archivo de más de **20 MB**: aviso "Archivo demasiado grande", y el archivo ni se lee. No cambia
+   nada.
+3. Un archivo que no es una copia del LIRAa (JSON inválido, otro `app`/`tipo`, sin lista) o en el que
+   ningún levantamiento pasa la verificación del punto 4: aviso "Archivo no reconocido", no cambia
+   nada.
+4. Cada levantamiento de la copia se verifica: el `id` en el formato que genera la app (UUID) y el
+   `atualizadoEm`, cuando existe, en una fecha ISO válida, como máximo 1 día por delante del reloj del
+   dispositivo. Un levantamiento de una versión antigua, sin `atualizadoEm`, entra. El que no pasa
+   queda fuera.
+5. Antes de grabar, la app pregunta, indicando cuántos levantamientos son nuevos, cuántos se
+   actualizarán y cuántos quedan como están; y, si alguno quedó fuera por el punto 4, cuántos.
+6. Regla de mezcla, por `id`: el levantamiento que no existe en el dispositivo entra; el que existe
    se reemplaza por la versión de la copia **solo si es más reciente** (`atualizadoEm`); si no, queda
    el del dispositivo. **No se borra nada.**
-5. Después de restaurar, la lista se recarga y el bloque indica cuántos entraron y cuántos se
+7. Después de restaurar, la lista se recarga y el bloque indica cuántos entraron y cuántos se
    actualizaron.
 
 ## F-BKP-004 — Almacenamiento persistente
@@ -59,3 +66,5 @@ nada.
 2. Restaurar una copia más antigua no deshace lo que se hizo después en el dispositivo.
 3. Un `.json` cualquiera no altera los levantamientos.
 4. Después de cambiar un levantamiento, el bloque pasa de "al día" a "desactualizada".
+5. Un archivo de más de 20 MB, o una copia sin ningún levantamiento válido, no cambia los
+   levantamientos; los levantamientos fuera del formato se cuentan en la confirmación y no se graban.

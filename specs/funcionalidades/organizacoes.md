@@ -45,6 +45,7 @@ usam a ativa. Com uma só, ela é a ativa; ao entrar numa nova pelo convite, a n
 1. Dono ou gestor gera um link `https://liraa.maolabs.com.br/convite/<código>` com o papel e
    validade de **7 dias**. O link serve para várias pessoas até vencer ou ser revogado.
 2. Quem abre o link vê o nome da organização e o papel; sem login, entra primeiro e volta ao convite.
+   Link com código fora do formato mostra "Convite inválido ou vencido" sem consultar o servidor.
    Ao aceitar, vira membro com aquele papel. Quem já é membro continua com o papel que tem.
 3. Dono e gestor veem os convites ativos e podem revogar.
 4. Quem entra gera o aviso "entrou na organização" para donos e gestores que o ligaram
@@ -65,8 +66,9 @@ Dono e gestor veem nome, e-mail e papel de cada membro. O dono muda papéis (inc
 outro membro dono, para férias e afastamentos) e remove membros; o gestor remove agentes.
 Qualquer um sai da organização, menos o único dono.
 
-**Critério de aceite:** com dois donos, um rebaixa o outro a gestor; com um só, rebaixar o último
-dono responde 409.
+**Critérios de aceite:** com dois donos, um rebaixa o outro a gestor; com um só, rebaixar o último
+dono responde 409. Se os dois donos deixam de ser donos ao mesmo tempo, um deles recebe 409 e a
+organização continua com dono.
 
 **Avisos da organização.** Dono e gestor escrevem avisos para a equipe na página da organização,
 para mandar na hora ou agendar (uma vez, toda semana ou todo mês), escolhendo os papéis que recebem
@@ -94,6 +96,8 @@ o arquivo no aparelho, sem rota nova no servidor.
 - Cabeçalho no idioma do app. Em português e espanhol, `;` e vírgula decimal (o Excel dessas regiões
   abre direto); em inglês, `,` e ponto. UTF-8 com BOM, datas `AAAA-MM-DD`, números com até 4 casas.
 - Nome: `liraa-envios-<organizacao>-<pais>-<ano>.csv`, sem acentos nem espaços.
+- Texto que começa com `=`, `+`, `-`, `@`, tab ou retorno vai com um apóstrofo na frente, para a
+  planilha mostrar o texto em vez de tratá-lo como fórmula. Números ficam como estão.
 - Sem envios nos filtros, avisa em vez de baixar um arquivo vazio; com falha, avisa e nada é baixado.
 
 ## F-TER — Território do envio

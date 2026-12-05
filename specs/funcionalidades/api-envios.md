@@ -22,11 +22,20 @@ A Lambda de processamento recebe o envio já validado (fila SQS) e grava:
   município naquele ano (pela data de início do período). Um envio mais antigo que chegue depois
   não substitui um mais novo.
 
+O id do envio vem da validação: se a fila entregar a mesma mensagem de novo, o envio não é gravado
+outra vez nem gera outro aviso.
+
+O corpo do `POST /liraa` tem só os campos do resumo da calculadora, a organização e o território.
+Campo fora disso, texto com mais de 200 caracteres, mais de 20 classificações ou de 50 recipientes,
+ou corpo acima de **32 KB**: 400.
+
 **Critérios de aceite:**
 
 1. Dois envios do mesmo município e ano, gravados fora de ordem, deixam no `MAPA#<pais>#<ano>` da organização o de
    período mais recente.
 2. Datas do resumo são gravadas como texto, não como objeto `Date`.
+3. A mesma mensagem processada duas vezes deixa um envio só.
+4. Um corpo com um campo a mais, ou sem a lista de recipientes, responde 400.
 
 ## F-API-002 — Listar envios (área administrativa)
 
@@ -54,7 +63,7 @@ Sem UF nem município, a lista percorre os anos do intervalo, um por vez, na ord
 1. Com `limit=2` e 5 envios, três chamadas seguindo o `cursor` devolvem 2, 2 e 1 envios, e a
    última traz `cursor` nulo.
 2. Um intervalo de 2023 a 2024 sem UF lista os envios dos dois anos, em ordem.
-3. `cursor` inválido responde 400.
+3. `cursor` inválido, ou de outra consulta, responde 400.
 
 ## F-API-003 — Apagar um envio
 
