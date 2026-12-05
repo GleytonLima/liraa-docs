@@ -142,6 +142,36 @@ O modal de resumo continua só para "Ver índices do estrato", no consolidado do
    volta a Revisão para "Em andamento".
 3. Na Entrega, baixar o arquivo conclui a Entrega (F-ARQ-004).
 
+## F-JOR-010 — Lixeira
+
+Os levantamentos ficam só no aparelho, e apagar um por engano não tem volta. Por isso excluir é em
+dois passos (decisão do usuário em 2026-12-05): o levantamento vai para a **Lixeira** e só sai do
+aparelho quando alguém o exclui de lá.
+
+- **Mover para a lixeira:** botão com ícone de lixeira no cartão do levantamento, na tela inicial,
+  com rótulo acessível "Mover {município} para a lixeira". Não pede confirmação, porque dá para
+  voltar atrás: aparece o aviso "{município} foi para a lixeira." com o botão **"Desfazer"**.
+- O levantamento na lixeira guarda a data em que foi movido (`lixeiraEm`) e some da lista, da busca e
+  do bloco "Continue de onde parou". Continua na cópia de segurança ([F-BKP](copia-de-seguranca.md)).
+- **Link "Lixeira (N)"** no fim da tela inicial, só quando houver algo na lixeira. Aparece também no
+  estado vazio, quando todos os levantamentos estão na lixeira.
+- **Tela da Lixeira** (`levantamentos/lixeira`): cada levantamento com município, período, tipo e
+  "Na lixeira desde {data}", e dois botões:
+  - **"Restaurar"** (secundário): o levantamento volta à lista como estava;
+  - **"Excluir definitivamente"** (terciário, vermelho): pede confirmação num alerta "Excluir
+    definitivamente", que avisa que o levantamento sai do aparelho e não pode ser recuperado, e que
+    o que já foi enviado ao servidor continua lá. Botões "Cancelar" e "Excluir".
+- Lixeira vazia: "A lixeira está vazia." e um link de volta para os levantamentos.
+- A lixeira não se esvazia sozinha.
+
+**Critérios de aceite:**
+
+1. Mover para a lixeira tira o levantamento da lista e mostra "Lixeira (1)"; "Desfazer" o traz de
+   volta.
+2. Restaurar devolve o levantamento à lista com os dados e as etapas como estavam.
+3. Excluir definitivamente, depois de confirmar, apaga o levantamento do aparelho; cancelar não muda
+   nada.
+
 ## Fora do escopo da Fase 1
 
 Separar as telas por etapa, revisão própria, geração do `.lira`/`.lia`, fluxo do LIA sem estratos,

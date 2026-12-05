@@ -142,6 +142,37 @@ The summary modal remains only for "View stratum indices", in the LIRAa consolid
    brings the Review back to "In progress".
 3. In the Delivery, downloading the file completes the Delivery (F-ARQ-004).
 
+## F-JOR-010 — Trash
+
+Surveys are kept only on the device, and deleting one by mistake cannot be undone. So deleting takes
+two steps (user's decision on 2026-12-05): the survey goes to the **Trash** and only leaves the device
+when someone deletes it from there.
+
+- **Move to trash:** a button with a trash icon on the survey card, on the home screen, with the
+  accessible label "Move {municipality} to the trash". It does not ask for confirmation, because it
+  can be reversed: the notice "{municipality} was moved to the trash." appears with an **"Undo"**
+  button.
+- A survey in the trash keeps the date it was moved (`lixeiraEm`) and disappears from the list, the
+  search and the "Continue where you left off" block. It stays in the backup copy
+  ([F-BKP](copia-de-seguranca.md)).
+- **"Trash (N)" link** at the end of the home screen, only when there is something in the trash. It
+  also appears in the empty state, when all surveys are in the trash.
+- **Trash screen** (`levantamentos/lixeira`): each survey with municipality, period, type and "In the
+  trash since {date}", and two buttons:
+  - **"Restore"** (secondary): the survey goes back to the list as it was;
+  - **"Delete permanently"** (tertiary, red): asks for confirmation in a "Delete permanently" alert,
+    which warns that the survey leaves the device and cannot be recovered, and that whatever was
+    already sent to the server stays there. Buttons "Cancel" and "Delete".
+- Empty trash: "The trash is empty." and a link back to the surveys.
+- The trash does not empty itself.
+
+**Acceptance criteria:**
+
+1. Moving to the trash removes the survey from the list and shows "Trash (1)"; "Undo" brings it back.
+2. Restoring puts the survey back in the list with its data and steps as they were.
+3. Deleting permanently, after confirming, erases the survey from the device; cancelling changes
+   nothing.
+
 ## Out of scope for Phase 1
 
 Splitting the screens by step, a dedicated review, generation of the `.lira`/`.lia`, LIA flow without strata,

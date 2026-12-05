@@ -143,6 +143,37 @@ El modal de resumen sigue solo para "Ver índices del estrato", en el consolidad
    después vuelve la Revisión a "En curso".
 3. En la Entrega, descargar el archivo concluye la Entrega (F-ARQ-004).
 
+## F-JOR-010 — Papelera
+
+Los levantamientos quedan solo en el dispositivo, y borrar uno por error no tiene vuelta atrás. Por
+eso eliminar se hace en dos pasos (decisión del usuario el 2026-12-05): el levantamiento va a la
+**Papelera** y solo sale del dispositivo cuando alguien lo elimina desde allí.
+
+- **Mover a la papelera:** botón con ícono de papelera en la tarjeta del levantamiento, en la pantalla
+  inicial, con etiqueta accesible "Mover {municipio} a la papelera". No pide confirmación, porque se
+  puede revertir: aparece el aviso "{municipio} se movió a la papelera." con el botón **"Deshacer"**.
+- El levantamiento en la papelera guarda la fecha en que se movió (`lixeiraEm`) y desaparece de la
+  lista, de la búsqueda y del bloque "Continúe donde lo dejó". Sigue en la copia de seguridad
+  ([F-BKP](copia-de-seguranca.md)).
+- **Enlace "Papelera (N)"** al final de la pantalla inicial, solo cuando haya algo en la papelera.
+  Aparece también en el estado vacío, cuando todos los levantamientos están en la papelera.
+- **Pantalla de la Papelera** (`levantamentos/lixeira`): cada levantamiento con municipio, período,
+  tipo y "En la papelera desde {fecha}", y dos botones:
+  - **"Restaurar"** (secundario): el levantamiento vuelve a la lista como estaba;
+  - **"Eliminar definitivamente"** (terciario, rojo): pide confirmación en una alerta "Eliminar
+    definitivamente", que avisa que el levantamiento sale del dispositivo y no se puede recuperar, y
+    que lo que ya se envió al servidor sigue allí. Botones "Cancelar" y "Eliminar".
+- Papelera vacía: "La papelera está vacía." y un enlace de vuelta a los levantamientos.
+- La papelera no se vacía sola.
+
+**Criterios de aceptación:**
+
+1. Mover a la papelera saca el levantamiento de la lista y muestra "Papelera (1)"; "Deshacer" lo trae
+   de vuelta.
+2. Restaurar devuelve el levantamiento a la lista con los datos y las etapas como estaban.
+3. Eliminar definitivamente, tras confirmar, borra el levantamiento del dispositivo; cancelar no
+   cambia nada.
+
 ## Fuera del alcance de la Fase 1
 
 Separar las pantallas por etapa, revisión propia, generación del `.lira`/`.lia`, flujo del LIA sin
