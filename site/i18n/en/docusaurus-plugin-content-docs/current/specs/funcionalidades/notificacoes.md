@@ -32,6 +32,7 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
    screen): the modal says this device does not receive notifications and why, with no options.
 5. The choices apply to all of the person's organizations. Turning off all three deletes this
    device's subscription on the server. Signing out also deletes this device's subscription.
+6. At most 10 devices with notifications per person (F-NOT-007).
 
 **Acceptance criteria**
 
@@ -74,7 +75,7 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
    message as written (they are not translated) and, when tapped, opens the surveys list
    (`/levantamentos`).
 4. **Send now** sends right away and reports how many devices the notice reached ("Notice sent to 3
-   devices"); nothing is stored.
+   devices"); the notice is not stored. At most 3 per organization in 24 hours (F-NOT-007).
 5. **Scheduled** goes out at the set time, with a delay of up to 15 minutes. What repeats:
    - **every week**: on the same day of the week and time;
    - **every month**: on the same day of the month and time; in a month without that day (31 in
@@ -120,6 +121,34 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
 2. This requires a new package (higher `versionCode`) uploaded to Play. Until the update, the old
    TWA shows notifications as coming from Chrome, if Chrome has permission.
 
+## F-NOT-007 — Abuse limits
+
+Notifications cost almost nothing (AWS free tier; the browser's push service does not charge). The
+limits protect **people** from too many notifications (a compromised manager account, a repeated
+click) and keep the browser from flagging LIRAa as spam.
+
+1. **Send now**: at most **3 per organization in 24 hours**, counted back from the sending time (a
+   rolling window, not the calendar day, so it does not depend on the time zone). The fourth is
+   refused and the modal says when the next one can go out: **"Limit of 3 notices in 24 hours. The
+   next one can go out from {date and time}."** (in the device's time zone and language). Scheduled
+   notices do not count: they already have the limit of 20 per organization (F-NOT-004) and repeat
+   at most weekly. Automatic notifications (join, new submission) do not count either: they only
+   happen when there is a real action.
+2. **Devices per person**: at most **10 with notifications on**. Turning them on in an 11th device
+   deletes the oldest subscription (that device stops receiving, without warning). Updating the
+   choices of a device already subscribed does not count as new.
+3. **API calls**: the whole API accepts up to **20 requests per second, with bursts of 50** (API
+   Gateway limit, for all routes and people together). Above that the answer is 429 and the app
+   shows the generic error ("try again"). Normal use stays far below.
+
+**Acceptance criteria**
+
+1. Three "Send now" in a row in the same organization go out; the fourth is refused with the time
+   when the first one turns 24 hours old, and no device receives that fourth notice.
+2. In the same organization, a scheduled notice still goes out after three "Send now".
+3. Turning notifications on in an 11th device leaves the person with 10 subscriptions, without the
+   oldest one.
+
 ## Model (server)
 
 - Subscription: PK `USUARIO#<sub>`, SK `PUSH#<hash do endpoint>`
@@ -128,6 +157,9 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
   (`{titulo, mensagem, papeis, repeticao, proximo, dia, criadoPor, criadoEm}`; `proximo` in UTC,
   `dia` is the original day of the month, for the monthly one) and, for scheduling, one item per
   time slot: PK `AGENDA#<horário UTC de 15 em 15 min>`, SK `ORG#<org>#AVISO#<id>`.
+- "Send now" limit (F-NOT-007): PK `ORG#<org>`, SK `LIMITE#AGORA`
+  (`{envios: [UTC times of the last 24 h], versao}`; the write is conditioned on the `versao` read,
+  so two sends at the same time cannot go over the limit).
 - New routes (authenticated): `PUT /avisos` (creates or updates this device's subscription),
   `DELETE /avisos` (deletes it); owner or manager: `GET` and `POST /organizacoes/<id>/avisos`
   (list; send now or schedule) and `DELETE /organizacoes/<id>/avisos/<aviso>` (cancel).

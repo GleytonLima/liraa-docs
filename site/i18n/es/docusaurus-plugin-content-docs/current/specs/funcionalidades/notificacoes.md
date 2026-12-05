@@ -35,6 +35,7 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
 5. Las elecciones valen para todas las organizaciones de la persona. Desactivar las tres borra la
    suscripción de este dispositivo en el servidor. Cerrar sesión también borra la suscripción de
    este dispositivo.
+6. Como máximo 10 dispositivos con avisos por persona (F-NOT-007).
 
 **Criterios de aceptación**
 
@@ -80,7 +81,8 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
    tal como fueron escritos (no se traducen) y, al tocarlo, abre la lista de levantamientos
    (`/levantamentos`).
 4. **Enviar ahora** lo manda al momento e informa a cuántos dispositivos llegó el aviso ("Aviso
-   enviado a 3 dispositivos"); nada queda guardado.
+   enviado a 3 dispositivos"); el aviso no queda guardado. Como máximo 3 por organización en 24
+   horas (F-NOT-007).
 5. **Programado** sale a la hora marcada, con un retraso de hasta 15 minutos. Lo que se repite:
    - **cada semana**: el mismo día de la semana y a la misma hora;
    - **cada mes**: el mismo día del mes y a la misma hora; en un mes sin ese día (31 en abril), el
@@ -128,6 +130,34 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
 2. Esto exige un paquete nuevo (`versionCode` mayor) enviado a Play. Hasta la actualización, la TWA
    antigua muestra los avisos como de Chrome, si Chrome tiene permiso.
 
+## F-NOT-007 — Límites contra abusos
+
+El costo de los avisos es casi cero (cuota gratuita de AWS; el servicio push del navegador no
+cobra). Los límites protegen a las **personas** de demasiados avisos (una cuenta de gestor
+comprometida, un clic repetido) y evitan que el navegador marque el LIRAa como spam.
+
+1. **Enviar ahora**: como máximo **3 por organización en 24 horas**, contadas hacia atrás desde el
+   envío (ventana móvil, no el día del calendario: así no depende de la zona horaria). El cuarto se
+   rechaza y el modal dice cuándo puede salir el próximo: **"Límite de 3 avisos en 24 horas. El
+   próximo puede salir a partir de {fecha y hora}."** (en la zona horaria y el idioma del
+   dispositivo). Los avisos programados no entran en esa cuenta: ya tienen el límite de 20 por
+   organización (F-NOT-004) y se repiten como máximo cada semana. Los avisos automáticos (entrada,
+   envío nuevo) tampoco: solo existen cuando hay una acción real.
+2. **Dispositivos por persona**: como máximo **10 con avisos activados**. Activarlos en el 11.º
+   borra la suscripción más antigua (ese dispositivo deja de recibir, sin aviso). Actualizar las
+   opciones de un dispositivo ya suscrito no cuenta como nuevo.
+3. **Llamadas a la API**: la API entera acepta hasta **20 solicitudes por segundo, con picos de 50**
+   (límite del API Gateway, para todas las rutas y personas juntas). Por encima, la respuesta es 429
+   y el app muestra el error genérico ("inténtelo de nuevo"). El uso normal queda muy por debajo.
+
+**Criterios de aceptación**
+
+1. Tres "Enviar ahora" seguidos en la misma organización salen; el cuarto se rechaza con la hora en
+   que el primero cumple 24 horas, y ningún dispositivo recibe ese cuarto aviso.
+2. En la misma organización, un aviso programado sigue saliendo después de tres "Enviar ahora".
+3. Activar los avisos en un 11.º dispositivo deja a la persona con 10 suscripciones, sin la más
+   antigua.
+
 ## Modelo (servidor)
 
 - Suscripción: PK `USUARIO#<sub>`, SK `PUSH#<hash do endpoint>`
@@ -136,6 +166,9 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
   (`{titulo, mensagem, papeis, repeticao, proximo, dia, criadoPor, criadoEm}`; `proximo` en UTC,
   `dia` es el día del mes original, para el mensual) y, para la programación, un ítem por hora:
   PK `AGENDA#<horário UTC de 15 em 15 min>`, SK `ORG#<org>#AVISO#<id>`.
+- Límite de "Enviar ahora" (F-NOT-007): PK `ORG#<org>`, SK `LIMITE#AGORA`
+  (`{envios: [horas UTC de las últimas 24 h], versao}`; escritura condicionada a la `versao` leída,
+  para que dos envíos al mismo tiempo no pasen del límite).
 - Rutas nuevas (autenticadas): `PUT /avisos` (crea o actualiza la suscripción de este dispositivo),
   `DELETE /avisos` (la borra); propietario o gestor: `GET` y `POST /organizacoes/<id>/avisos`
   (lista; envía ahora o programa) y `DELETE /organizacoes/<id>/avisos/<aviso>` (cancela).

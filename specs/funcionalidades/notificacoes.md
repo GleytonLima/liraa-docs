@@ -31,6 +31,7 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    modal diz que este aparelho não recebe avisos e por quê, sem opções.
 5. As escolhas valem para todas as organizações da pessoa. Desligar as três apaga a inscrição deste
    aparelho no servidor. Sair da conta também apaga a inscrição deste aparelho.
+6. No máximo 10 aparelhos com avisos por pessoa (F-NOT-007).
 
 **Critérios de aceite**
 
@@ -70,7 +71,7 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    **inclusive quem escreveu**, se ligou. O aviso mostra o título e a mensagem como foram escritos
    (não são traduzidos) e, tocado, abre a lista de levantamentos (`/levantamentos`).
 4. **Enviar agora** manda na hora e informa a quantos aparelhos o aviso chegou ("Aviso enviado a 3
-   aparelhos"); nada fica guardado.
+   aparelhos"); o aviso não fica guardado. No máximo 3 por organização em 24 horas (F-NOT-007).
 5. **Agendado** sai no horário marcado, com atraso de até 15 minutos. O que repete:
    - **toda semana**: no mesmo dia da semana e horário;
    - **todo mês**: no mesmo dia do mês e horário; em mês sem esse dia (31 em abril), no último dia.
@@ -112,6 +113,32 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
 2. Isso exige um pacote novo (`versionCode` maior) enviado à Play. Até a atualização, a TWA antiga
    mostra os avisos como do Chrome, se o Chrome tiver permissão.
 
+## F-NOT-007 — Limites contra abuso
+
+O custo dos avisos é quase zero (cota gratuita da AWS; o serviço de push do navegador não cobra). Os
+limites protegem as **pessoas** de avisos demais (uma conta de gestor invadida, um clique repetido) e
+o LIRAa de ser marcado como spam pelo navegador.
+
+1. **Enviar agora**: no máximo **3 por organização em 24 horas**, contadas para trás a partir do
+   envio (janela que corre, não o dia do calendário: assim não depende do fuso). O quarto é recusado
+   e o modal diz quando o próximo pode sair: **"Limite de 3 avisos em 24 horas. O próximo pode sair a
+   partir de {data e hora}."** (no fuso e no idioma do aparelho). Os avisos agendados não entram
+   nessa conta: já têm o limite de 20 por organização (F-NOT-004) e repetem no máximo por semana.
+   Avisos automáticos (entrada, envio novo) também não: só existem quando há uma ação real.
+2. **Aparelhos por pessoa**: no máximo **10 com avisos ligados**. Ligar no 11º apaga a inscrição
+   mais antiga (aquele aparelho para de receber, sem aviso). Atualizar as escolhas de um aparelho já
+   inscrito não conta como novo.
+3. **Chamadas à API**: a API inteira aceita até **20 requisições por segundo, com picos de 50**
+   (limite do API Gateway, para todas as rotas e pessoas juntas). Acima disso a resposta é 429 e o
+   app mostra o erro genérico ("tente de novo"). O uso normal fica muito abaixo.
+
+**Critérios de aceite**
+
+1. Três "Enviar agora" seguidos na mesma organização saem; o quarto é recusado com a hora em que o
+   primeiro completa 24 horas, e nenhum aparelho recebe esse quarto aviso.
+2. Na mesma organização, um aviso agendado ainda sai depois de três "Enviar agora".
+3. Ligar os avisos num 11º aparelho deixa a pessoa com 10 inscrições, sem a mais antiga.
+
 ## Modelo (servidor)
 
 - Inscrição: PK `USUARIO#<sub>`, SK `PUSH#<hash do endpoint>`
@@ -120,6 +147,9 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
   (`{titulo, mensagem, papeis, repeticao, proximo, dia, criadoPor, criadoEm}`; `proximo` em UTC,
   `dia` é o dia do mês original, para o mensal) e, para o agendamento, um item por horário:
   PK `AGENDA#<horário UTC de 15 em 15 min>`, SK `ORG#<org>#AVISO#<id>`.
+- Limite do "Enviar agora" (F-NOT-007): PK `ORG#<org>`, SK `LIMITE#AGORA`
+  (`{envios: [horários UTC das últimas 24 h], versao}`; gravação condicionada à `versao` lida, para
+  dois envios ao mesmo tempo não passarem do limite).
 - Rotas novas (autenticadas): `PUT /avisos` (cria ou atualiza a inscrição deste aparelho),
   `DELETE /avisos` (apaga); dono ou gestor: `GET` e `POST /organizacoes/<id>/avisos` (lista;
   manda agora ou agenda) e `DELETE /organizacoes/<id>/avisos/<aviso>` (cancela).
