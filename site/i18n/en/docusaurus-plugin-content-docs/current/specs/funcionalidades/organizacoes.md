@@ -49,11 +49,16 @@ use the active one. With only one, it is the active one; when joining a new one 
 3. Owner and manager see the active invites and can revoke them.
 4. Whoever joins triggers the "joined the organization" notification for owners and managers who
    turned it on ([notifications](notificacoes.md), F-NOT-002).
+5. An invite is valid while its creator could still create it: if the person leaves the organization
+   (or deletes their account), their invites are revoked; if their role changes, the invites the new
+   role cannot create are revoked (a manager who becomes an agent loses all of them; an owner who
+   becomes a manager, the owner ones).
 
 **Acceptance criteria:**
 
 1. A manager cannot generate an owner invite (400).
 2. An expired or revoked invite shows "Invalid or expired invite" and does not grant entry.
+3. After the invite's creator leaves the organization, the invite shows "Invalid or expired invite".
 
 ## F-ORG-004 — Members
 

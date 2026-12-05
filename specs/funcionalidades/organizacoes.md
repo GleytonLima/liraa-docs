@@ -49,11 +49,15 @@ usam a ativa. Com uma só, ela é a ativa; ao entrar numa nova pelo convite, a n
 3. Dono e gestor veem os convites ativos e podem revogar.
 4. Quem entra gera o aviso "entrou na organização" para donos e gestores que o ligaram
    ([notificações](notificacoes.md), F-NOT-002).
+5. O convite vale enquanto quem o criou puder criá-lo: se a pessoa sai da organização (ou exclui a
+   conta), os convites dela são revogados; se o papel dela muda, são revogados os que o papel novo
+   não permite criar (um gestor que vira agente perde todos; um dono que vira gestor, os de dono).
 
 **Critérios de aceite:**
 
 1. Um gestor não consegue gerar convite de dono (400).
 2. Convite vencido ou revogado mostra "Convite inválido ou vencido" e não dá entrada.
+3. Depois que quem criou o convite sai da organização, o convite mostra "Convite inválido ou vencido".
 
 ## F-ORG-004 — Membros
 

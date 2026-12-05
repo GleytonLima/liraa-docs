@@ -53,11 +53,17 @@ invitación, la nueva pasa a ser la activa.
 3. El propietario y el gestor ven las invitaciones activas y pueden revocarlas.
 4. Quien entra genera el aviso "entró en la organización" para los propietarios y gestores que lo
    activaron ([notificaciones](notificacoes.md), F-NOT-002).
+5. La invitación vale mientras quien la creó pueda crearla: si la persona sale de la organización (o
+   elimina la cuenta), sus invitaciones se revocan; si cambia su rol, se revocan las que el rol nuevo
+   no permite crear (un gestor que pasa a agente pierde todas; un propietario que pasa a gestor, las
+   de propietario).
 
 **Criterios de aceptación:**
 
 1. Un gestor no logra generar una invitación de propietario (400).
 2. Una invitación vencida o revocada muestra "Invitación inválida o vencida" y no da acceso.
+3. Después de que quien creó la invitación sale de la organización, la invitación muestra
+   "Invitación inválida o vencida".
 
 ## F-ORG-004 — Miembros
 
