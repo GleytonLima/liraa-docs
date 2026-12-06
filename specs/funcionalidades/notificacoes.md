@@ -34,12 +34,23 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
 5. As escolhas valem para todas as organizações da pessoa. Desligar as três apaga a inscrição deste
    aparelho no servidor. Sair da conta também apaga a inscrição deste aparelho.
 6. No máximo 10 aparelhos com avisos por pessoa (F-NOT-007).
+7. **A inscrição se refaz sozinha.** Ao abrir o app com login, se este aparelho tem avisos ligados e
+   a permissão continua concedida, o app confere a inscrição: se ela sumiu (atualização do app,
+   dados do navegador apagados, serviço de push que a venceu), inscreve de novo sem pedir nada; e
+   manda a inscrição ao servidor, que pode tê-la apagado ao receber 404 ou 410 (F-NOT-005). A
+   mesma inscrição enviada de novo só atualiza o registro (não conta como aparelho novo).
+8. **Avisos que pararam.** Se este aparelho tinha avisos ligados e a permissão deixou de estar
+   concedida, o modal começa com o alerta "Os avisos deste aparelho pararam" e o que fazer:
+   permissão de volta ao padrão → ligar de novo e salvar (o pedido aparece); permissão negada →
+   o texto de avisos bloqueados (item 3 ou F-NOT-006).
 
 **Critérios de aceite**
 
 1. Abrir o app não mostra pedido de permissão.
 2. Um agente (sem papel de dono ou gestor em nenhuma organização) vê só "Avisos da organização".
 3. Depois de sair da conta, o aparelho não recebe mais avisos.
+4. Com avisos ligados e permissão concedida, apagar a inscrição no servidor (ou no navegador) e
+   abrir o app de novo faz o aparelho voltar a receber avisos, sem passar pelo modal.
 
 ## F-NOT-002 — Entrada na organização
 
@@ -114,6 +125,15 @@ para quem convidou, quando alguém **entra**, e não para o convidado.
    aparece com o nome e o ícone do LIRAa, e o pedido de permissão (Android 13+) é do app.
 2. Isso exige um pacote novo (`versionCode` maior) enviado à Play. Até a atualização, a TWA antiga
    mostra os avisos como do Chrome, se o Chrome tiver permissão.
+3. **Texto próprio no app Android.** Aberto pelo app da Play (TWA), o modal troca a explicação de
+   avisos bloqueados por passos do Android: Configurações → Apps → LIRAa → Notificações → permitir;
+   depois **fechar o app por completo** (Forçar parada) e abrir de novo, porque o Chrome só relê a
+   permissão do app ao reabrir; por fim, ligar os avisos no modal.
+4. No app Android, com avisos disponíveis, o modal lembra de deixar a bateria do LIRAa em
+   **Sem restrições**: com a economia de bateria, o Android pode descartar avisos com a tela
+   bloqueada.
+5. O app reconhece que foi aberto pela TWA pelo endereço de origem `android-app://` da primeira
+   página, e lembra disso até a aba fechar.
 
 ## F-NOT-007 — Limites contra abuso
 

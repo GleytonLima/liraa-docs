@@ -38,6 +38,16 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
    suscripción de este dispositivo en el servidor. Cerrar sesión también borra la suscripción de
    este dispositivo.
 6. Como máximo 10 dispositivos con avisos por persona (F-NOT-007).
+7. **La suscripción se rehace sola.** Al abrir la app con sesión iniciada, si este dispositivo tiene
+   avisos activados y el permiso sigue concedido, la app revisa la suscripción: si desapareció
+   (actualización de la app, datos del navegador borrados, servicio de push que la venció), se
+   suscribe de nuevo sin pedir nada; y envía la suscripción al servidor, que puede haberla borrado
+   al recibir 404 o 410 (F-NOT-005). La misma suscripción enviada de nuevo solo actualiza el
+   registro (no cuenta como dispositivo nuevo).
+8. **Avisos que se detuvieron.** Si este dispositivo tenía avisos activados y el permiso dejó de
+   estar concedido, el modal empieza con la alerta "Los avisos de este dispositivo se detuvieron" y
+   qué hacer: permiso de vuelta al valor predeterminado → activar de nuevo y guardar (aparece la
+   solicitud); permiso denegado → el texto de avisos bloqueados (ítem 3 o F-NOT-006).
 
 **Criterios de aceptación**
 
@@ -45,6 +55,9 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
 2. Un agente (sin rol de propietario ni gestor en ninguna organización) ve solo "Avisos de la
    organización".
 3. Después de cerrar sesión, el dispositivo ya no recibe avisos.
+4. Con avisos activados y permiso concedido, borrar la suscripción en el servidor (o en el
+   navegador) y abrir la app de nuevo hace que el dispositivo vuelva a recibir avisos, sin pasar
+   por el modal.
 
 ## F-NOT-002 — Entrada en la organización
 
@@ -131,6 +144,16 @@ el aviso es para quien invitó, cuando alguien **entra**, y no para el invitado.
    app.
 2. Esto exige un paquete nuevo (`versionCode` mayor) enviado a Play. Hasta la actualización, la TWA
    antigua muestra los avisos como de Chrome, si Chrome tiene permiso.
+3. **Texto propio en la app Android.** Abierto desde la app de Play (TWA), el modal cambia la
+   explicación de avisos bloqueados por pasos de Android: Ajustes → Apps → LIRAa → Notificaciones →
+   permitir; después **cerrar la app por completo** (Forzar detención) y abrirla de nuevo, porque
+   Chrome solo vuelve a leer el permiso de la app al reabrir; por último, activar los avisos en el
+   modal.
+4. En la app Android, con avisos disponibles, el modal recuerda dejar la batería de LIRAa en
+   **Sin restricciones**: con el ahorro de batería, Android puede descartar avisos con la pantalla
+   bloqueada.
+5. La app reconoce que fue abierta por la TWA por la dirección de origen `android-app://` de la
+   primera página, y lo recuerda hasta que se cierra la pestaña.
 
 ## F-NOT-007 — Límites contra abusos
 

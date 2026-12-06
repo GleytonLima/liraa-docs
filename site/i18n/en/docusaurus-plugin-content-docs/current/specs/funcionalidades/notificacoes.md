@@ -35,12 +35,25 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
 5. The choices apply to all of the person's organizations. Turning off all three deletes this
    device's subscription on the server. Signing out also deletes this device's subscription.
 6. At most 10 devices with notifications per person (F-NOT-007).
+7. **The subscription renews itself.** When the app opens with a logged-in user, if this device has
+   notifications on and the permission is still granted, the app checks the subscription: if it is
+   gone (app update, browser data cleared, push service expired it), it subscribes again without
+   asking; and it sends the subscription to the server, which may have deleted it after a 404 or
+   410 (F-NOT-005). Sending the same subscription again only updates the record (it does not count
+   as a new device).
+8. **Notifications that stopped.** If this device had notifications on and the permission is no
+   longer granted, the modal starts with the alert "Notifications on this device stopped" and what
+   to do: permission back to default → turn on again and save (the request appears); permission
+   denied → the blocked notifications text (item 3 or F-NOT-006).
 
 **Acceptance criteria**
 
 1. Opening the app does not show a permission request.
 2. An agent (with no owner or manager role in any organization) sees only "Organization notices".
 3. After signing out, the device no longer receives notifications.
+4. With notifications on and permission granted, deleting the subscription on the server (or in the
+   browser) and opening the app again makes the device receive notifications again, without going
+   through the modal.
 
 ## F-NOT-002 — Joining the organization
 
@@ -122,6 +135,15 @@ notification goes to whoever invited, when someone **joins**, and not to the inv
    comes from the app.
 2. This requires a new package (higher `versionCode`) uploaded to Play. Until the update, the old
    TWA shows notifications as coming from Chrome, if Chrome has permission.
+3. **Own text in the Android app.** When opened from the Play app (TWA), the modal replaces the
+   blocked notifications explanation with Android steps: Settings → Apps → LIRAa → Notifications →
+   allow; then **close the app completely** (Force stop) and open it again, because Chrome only
+   rereads the app's permission when it reopens; finally, turn notifications on in the modal.
+4. In the Android app, with notifications available, the modal reminds people to set LIRAa's battery
+   to **Unrestricted**: with battery saving, Android may drop notifications while the screen is
+   locked.
+5. The app knows it was opened by the TWA from the `android-app://` referrer of the first page, and
+   remembers it until the tab closes.
 
 ## F-NOT-007 — Abuse limits
 
