@@ -37,7 +37,7 @@ Each step is in one of these statuses: **Not started**, **In progress**, **Needs
 | 2 Sampling plan | there is at least 1 stratum and all have properties > 0 and blocks > 0 (typed; old data uses the sum of the neighborhoods) | there are strata, but some are incomplete | — |
 | 3 Neighborhoods and draw | every stratum has neighborhoods and a valid draw (F-SOR-002) | some stratum has neighborhoods | some draw is outdated |
 | 4 Consolidated report | every stratum has field data without validation errors (RN-CON) | some stratum has field data | some stratum with data has validation errors |
-| 5 Review | the user moved forward through the review and the data has not changed since then (F-JOR-009); or the delivery is already completed with the current data | the data changed after the review | — |
+| 5 Review | the user opened the review with the indices on screen and the data has not changed since then (F-JOR-009); or the delivery is already completed with the current data | the data changed after the review | — |
 | 6 Delivery | the `.lira`/`.lia` file was downloaded with the current data, or the survey was submitted successfully (submission date recorded) ([files](arquivos-svs.md) F-ARQ-004) | the downloaded file became outdated | — |
 
 A step can only be completed if the previous ones are completed; if they are not, it
@@ -116,8 +116,11 @@ reviewed anything).
   ([LIA flow](fluxo-lia.md) F-LIA-004).
 - Bar: Exit, Back (consolidated report) and **"Next: delivery"**, disabled with the reason while the
   registration or the consolidated report are not completed.
-- **Moving forward** stores `revisao: { revisadoEm, linhas }` in the survey, with the lines the file
-  would have now (the same as F-ARQ-004), and opens the Delivery. The Review stays completed while those
+- **Opening the screen** with the indices visible stores `revisao: { revisadoEm, linhas }` in the
+  survey, with the lines the file would have now (the same as F-ARQ-004); **moving forward** opens the
+  Delivery. Update (2026-12-12): before, only moving forward stored it, and whoever went to the Delivery
+  through the step panel found the file blocked without knowing why (P4 of the
+  2026-12 heuristic evaluation). The Review stays completed while those
   lines are equal to the current ones; if the data changes, it goes back to "In progress" with the detail "The data
   changed: review again".
 - Surveys delivered before this rule (current file or valid submission, without `revisao`) count the
@@ -128,8 +131,8 @@ reviewed anything).
 - What was in the modal: the "File for surveillance" section ([files](arquivos-svs.md)
   F-ARQ-004) and the submission to the server (optional, requires login).
 - Delivery status at the top: the step detail (e.g. "File generated on 28/11/2026").
-- Available with the Review completed; otherwise, the buttons are disabled with "Review the indices
-  before delivering." and a link to the Review.
+- Available with the Review completed; otherwise, the buttons are disabled with "Open the review and check
+  the indices before delivering." and a link to the Review.
 - Bar: Exit, Back (review) and **"Finish"**, which returns to the survey list.
 
 The summary modal remains only for "View stratum indices", in the LIRAa consolidated report.

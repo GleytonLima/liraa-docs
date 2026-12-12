@@ -37,7 +37,7 @@ Cada etapa está em uma das situações: **Não iniciada**, **Em andamento**, **
 | 2 Plano amostral | há ao menos 1 estrato e todos têm imóveis > 0 e quarteirões > 0 (digitados; dados antigos usam a soma dos bairros) | há estratos, mas algum incompleto | — |
 | 3 Bairros e sorteio | todo estrato tem bairros e sorteio válido (F-SOR-002) | algum estrato tem bairros | algum sorteio está desatualizado |
 | 4 Consolidado | todo estrato tem dados de campo sem crítica (RN-CON) | algum estrato tem dados de campo | algum estrato com dados tem crítica |
-| 5 Revisão | o usuário avançou pela revisão e os dados não mudaram desde então (F-JOR-009); ou a entrega já está concluída com os dados atuais | os dados mudaram depois da revisão | — |
+| 5 Revisão | o usuário abriu a revisão com os índices à vista e os dados não mudaram desde então (F-JOR-009); ou a entrega já está concluída com os dados atuais | os dados mudaram depois da revisão | — |
 | 6 Entrega | o arquivo `.lira`/`.lia` foi baixado com os dados atuais, ou o levantamento foi enviado com sucesso (data de envio registrada) ([arquivos](arquivos-svs.md) F-ARQ-004) | o arquivo baixado ficou desatualizado | — |
 
 Uma etapa só pode ficar concluída se as anteriores estiverem concluídas; se não estiverem, ela
@@ -116,8 +116,10 @@ revisado nada).
   ([fluxo do LIA](fluxo-lia.md) F-LIA-004).
 - Barra: Sair, Voltar (consolidado) e **"Próximo: entrega"**, desabilitado com o motivo enquanto o
   cadastro ou o consolidado não estiverem concluídos.
-- **Avançar** grava `revisao: { revisadoEm, linhas }` no levantamento, com as linhas que o arquivo
-  teria agora (as mesmas de F-ARQ-004), e abre a Entrega. A Revisão fica concluída enquanto essas
+- **Abrir a tela** com os índices à vista grava `revisao: { revisadoEm, linhas }` no levantamento,
+  com as linhas que o arquivo teria agora (as mesmas de F-ARQ-004); **Avançar** abre a Entrega.
+  Atualização (2026-12-12): antes só o Avançar gravava, e quem ia à Entrega pelo painel de etapas
+  achava o arquivo bloqueado sem saber por quê (P4 da [avaliação heurística](../../ux/avaliacao-heuristica-2026-12.md)). A Revisão fica concluída enquanto essas
   linhas forem iguais às atuais; se os dados mudarem, volta a "Em andamento" com o detalhe "Os dados
   mudaram: revise de novo".
 - Levantamentos entregues antes desta regra (arquivo atual ou envio válido, sem `revisao`) contam a
@@ -128,8 +130,8 @@ revisado nada).
 - O que estava no modal: a seção "Arquivo para a vigilância" ([arquivos](arquivos-svs.md)
   F-ARQ-004) e o envio ao servidor (opcional, pede login).
 - Situação da entrega no topo: o detalhe da etapa (ex.: "Arquivo gerado em 28/11/2026").
-- Disponível com a Revisão concluída; senão, os botões ficam desabilitados com "Revise os índices
-  antes de entregar." e um link para a Revisão.
+- Disponível com a Revisão concluída; senão, os botões ficam desabilitados com "Abra a revisão e confira
+  os índices antes de entregar." e um link para a Revisão.
 - Barra: Sair, Voltar (revisão) e **"Concluir"**, que volta à lista de levantamentos.
 
 O modal de resumo continua só para "Ver índices do estrato", no consolidado do LIRAa.
