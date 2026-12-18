@@ -51,8 +51,8 @@ sempre vê as ações e os totais, e passa de um estrato ao próximo sem tirar a
   própria e busca. Descartada.
 - **Tabela editável na etapa 2** (imóveis e quarteirões de todos os estratos numa grade): é a mais
   rápida para digitar centenas de estratos, mas troca uma tela já implementada (F-PLA-001) e perde
-  o resumo calculado e os alertas por estrato. Fica como ideia para a spec de importação em lote
-  (ver "Fora do escopo").
+  o resumo calculado e os alertas por estrato. Fica como ideia para a spec de
+  [importação](importacao.md) (ver "Fora do escopo").
 
 **Escolha:** lista e detalhe lado a lado, com busca e filtros. Primeiro resolvemos achar e navegar;
 digitar e sortear em lote vem numa spec seguinte, que reaproveita esta lista.
@@ -241,8 +241,8 @@ desenho da tela, não de cálculo. Falta confirmar no Chrome com a CPU reduzida 
 ## Fora do escopo desta versão
 
 - Consolidado (etapa 4) e revisão (etapa 5): próxima versão desta spec, com os mesmos padrões.
-- **Colar lista de estratos** de planilha, **tabela editável** e **sortear todos os estratos
-  pendentes**: spec própria, que usa a lista desta.
+- **Colar lista de estratos** de planilha: spec de [importação](importacao.md). **Tabela
+  editável** e **sortear todos os estratos pendentes**: spec própria, que usa a lista desta.
 - Guardar o estrato escolhido entre etapas ou ao recarregar a página (por exemplo, na URL).
 - Limite ou aviso de quantidade de estratos.
 - Mudar a renumeração ao remover estratos ou qualquer regra RN-*.

@@ -53,7 +53,7 @@ manos del teclado.
 - **Tabla editable en la etapa 2** (inmuebles y manzanas de todos los estratos en una grilla): es la
   más rápida para digitar cientos de estratos, pero reemplaza una pantalla ya implementada
   (F-PLA-001) y pierde el resumen calculado y las alertas por estrato. Queda como idea para la spec
-  de importación en lote (ver "Fuera del alcance").
+  de [importación](importacao.md) (ver "Fuera del alcance").
 
 **Elección:** lista y detalle lado a lado, con búsqueda y filtros. Primero resolvemos encontrar y
 navegar; digitar y sortear en lote viene en una spec siguiente, que reutiliza esta lista.
@@ -250,8 +250,8 @@ DevTools.
 ## Fuera del alcance de esta versión
 
 - Consolidado (etapa 4) y revisión (etapa 5): próxima versión de esta spec, con los mismos patrones.
-- **Pegar lista de estratos** desde una planilla, **tabla editable** y **sortear todos los estratos
-  pendientes**: spec propia, que usa la lista de esta.
+- **Pegar lista de estratos** desde una planilla: spec de [importación](importacao.md). **Tabla
+  editable** y **sortear todos los estratos pendientes**: spec propia, que usa la lista de esta.
 - Guardar el estrato elegido entre etapas o al recargar la página (por ejemplo, en la URL).
 - Límite o aviso de cantidad de estratos.
 - Cambiar la renumeración al eliminar estratos o cualquier regla RN-*.

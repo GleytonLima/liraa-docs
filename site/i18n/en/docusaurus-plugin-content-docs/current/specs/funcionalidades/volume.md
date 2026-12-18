@@ -52,8 +52,8 @@ keyboard.
   scrolling and search. Discarded.
 - **Editable table in step 2** (properties and blocks of all strata in a grid): it is the fastest
   for typing hundreds of strata, but it replaces a screen already implemented (F-PLA-001) and loses
-  the calculated summary and the warnings per stratum. Kept as an idea for the batch import spec
-  (see "Out of scope").
+  the calculated summary and the warnings per stratum. Kept as an idea for the
+  [import](importacao.md) spec (see "Out of scope").
 
 **Choice:** list and detail side by side, with search and filters. First we solve finding and
 navigating; batch typing and drawing come in a following spec, which reuses this list.
@@ -244,8 +244,8 @@ rendering, not calculation. It still needs confirmation in Chrome with the CPU t
 ## Out of scope for this version
 
 - Consolidated report (step 4) and review (step 5): next version of this spec, with the same patterns.
-- **Pasting a list of strata** from a spreadsheet, **editable table** and **drawing all pending
-  strata**: a spec of its own, which uses the list from this one.
+- **Pasting a list of strata** from a spreadsheet: [import](importacao.md) spec. **Editable
+  table** and **drawing all pending strata**: a spec of its own, which uses the list from this one.
 - Keeping the chosen stratum between steps or on page reload (for example, in the URL).
 - Limit or warning on the number of strata.
 - Changing the renumbering when removing strata, or any RN-* rule.
