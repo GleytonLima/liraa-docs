@@ -28,3 +28,4 @@ contexto reconstruído a partir do TCC e do código.
 | [0018](0018-organizacoes-multi-tenant.md) | Organizações self-service como inquilinos (multi-tenant) | Aceita | Nova |
 | [0019](0019-site-da-documentacao-com-docusaurus.md) | Publicar a documentação como site Docusaurus no GitHub Pages | Aceita | Nova |
 | [0020](0020-notificacoes-com-web-push.md) | Notificações com Web Push enviado pela AWS, sem Firebase Cloud Messaging | Aceita | Nova |
+| [0021](0021-leitura-de-boletins-por-foto-sem-guardar-imagens.md) | Ler o boletim de campo por foto com o Amazon Bedrock, sem guardar as imagens | **Proposta** | Nova |

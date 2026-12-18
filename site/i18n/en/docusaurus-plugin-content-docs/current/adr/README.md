@@ -28,3 +28,4 @@ context rebuilt from the TCC and the code.
 | [0018](0018-organizacoes-multi-tenant.md) | Self-service organizations as tenants (multi-tenant) | Accepted | New |
 | [0019](0019-site-da-documentacao-com-docusaurus.md) | Publish the documentation as a Docusaurus site on GitHub Pages | Accepted | New |
 | [0020](0020-notificacoes-com-web-push.md) | Notifications with Web Push sent from AWS, without Firebase Cloud Messaging | Accepted | New |
+| [0021](0021-leitura-de-boletins-por-foto-sem-guardar-imagens.md) | Read the field form from a photo with Amazon Bedrock, without storing the images | **Proposed** | New |
