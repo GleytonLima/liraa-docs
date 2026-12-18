@@ -185,9 +185,22 @@ Valores iniciales, a recalibrar con el costo medido en el F-FOT-000:
 1. **100 fotos** por lectura (F-FOT-002).
 2. **500 fotos por persona por día** y **3.000 por organización por día**. Por encima de eso: "Límite
    diario de lectura alcanzado. Inténtelo mañana o digite los valores."
-3. **Tope mensual** de gasto de la lectura para toda la cuenta (AWS Budgets). Al llegar al 80%, alerta
-   por correo electrónico (F-LOG-004); al 100%, la ruta pasa a responder "no disponible" hasta el mes
-   siguiente (F-FOT-001).
+3. **Tope mensual de US$ 10** para toda la cuenta (Bedrock y Rekognition juntos), en dos capas:
+   - **Contador en el servidor, que corta en el acto:** en cada lectura, la Lambda suma al contador del
+     mes, en DynamoDB, el costo de la llamada, calculado por los tokens que devuelve Bedrock y por el
+     precio de la moderación. Antes de cada lectura, revisa el contador: con el gasto del mes en
+     US$ 10 o más, rechaza sin llamar a ningún servicio pago, y la ruta responde "no disponible" hasta
+     el día 1 del mes siguiente (UTC) (F-FOT-001). Al llegar al 80% (US$ 8), alerta por correo
+     electrónico (F-LOG-004). Los precios por token quedan en la configuración de la Lambda y se
+     verifican con la tabla de AWS en cada cambio de modelo.
+   - **Bloqueo de AWS, como red de seguridad:** un presupuesto en AWS Budgets solo de Bedrock y
+     Rekognition, con una acción que, al pasar de US$ 10, aplica al rol de la Lambda una política que
+     niega `bedrock:InvokeModel` y `rekognition:DetectModerationLabels`. AWS Budgets se actualiza con
+     horas de retraso, así que solo atrapa lo que el contador deje pasar (precio equivocado en la
+     configuración, llamada hecha fuera de la Lambda). La política se retira a mano el mes siguiente.
+   - El valor del tope es configuración (variable de Terraform), no código.
+   - Con los precios de 2026-12 (modelo a US$ 0,10 / 0,50 por millón de tokens y moderación a US$ 1
+     por mil imágenes), US$ 10 alcanzan para unas **4.000 hojas por mes**.
 4. Las cuotas se cuentan en el servidor; el dispositivo solo muestra lo que queda.
 
 ## F-FOT-009 — Registro

@@ -49,8 +49,9 @@ com login pelo Cognito ([ADR-0007](0007-autenticacao-com-cognito.md)).
    (*model invocation logging*) desligado; logs do API Gateway e da Lambda sem corpo de requisição
    (F-LOG); política de recusa dos serviços de IA da AWS (*AI services opt-out*) aplicada à conta, para
    o Rekognition não usar as imagens.
-8. **Limites de uso e de gasto** por pessoa, por organização e por mês, com um teto que desliga a
-   leitura. Sem leitura, o consolidado continua sendo digitado como hoje.
+8. **Limites de uso e de gasto** por pessoa, por organização e por mês, com teto de **US$ 10 por mês**
+   (F-FOT-008): um contador próprio corta na hora, e uma ação do AWS Budgets que nega o acesso ao
+   Bedrock serve de rede de segurança. Sem leitura, o consolidado continua sendo digitado como hoje.
 
 ## Alternativas consideradas
 

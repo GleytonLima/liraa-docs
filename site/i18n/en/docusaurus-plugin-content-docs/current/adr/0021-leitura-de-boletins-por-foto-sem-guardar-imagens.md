@@ -51,8 +51,10 @@ with login through Cognito ([ADR-0007](0007-autenticacao-com-cognito.md)).
    invocation logging*) turned off; API Gateway and Lambda logs without the request body (F-LOG); AWS
    AI services opt-out policy (*AI services opt-out*) applied to the account, so Rekognition does not
    use the images.
-8. **Usage and spending limits** per person, per organization and per month, with a cap that turns
-   the reading off. Without the reading, the consolidated report is still typed as it is today.
+8. **Usage and spending limits** per person, per organization and per month, with a cap of **US$ 10
+   per month** (F-FOT-008): our own counter cuts off at once, and an AWS Budgets action that denies
+   access to Bedrock is the safety net. Without the reading, the consolidated report is still typed as
+   it is today.
 
 ## Alternatives considered
 

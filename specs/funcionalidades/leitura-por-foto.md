@@ -175,8 +175,22 @@ Valores iniciais, a recalibrar com o custo medido no F-FOT-000:
 1. **100 fotos** por leitura (F-FOT-002).
 2. **500 fotos por pessoa por dia** e **3.000 por organização por dia**. Acima disso: "Limite diário
    de leitura atingido. Tente amanhã ou digite os valores."
-3. **Teto mensal** de gasto da leitura para toda a conta (AWS Budgets). Ao chegar a 80%, alerta por
-   e-mail (F-LOG-004); a 100%, a rota passa a responder "indisponível" até o mês seguinte (F-FOT-001).
+3. **Teto mensal de US$ 10** para toda a conta (Bedrock e Rekognition juntos), em duas camadas:
+   - **Contador no servidor, que corta na hora:** a cada leitura, a Lambda soma ao contador do mês,
+     no DynamoDB, o custo da chamada, calculado pelos tokens que o Bedrock devolve e pelo preço da
+     moderação. Antes de cada leitura, confere o contador: com o gasto do mês em US$ 10 ou mais,
+     recusa sem chamar nenhum serviço pago, e a rota responde "indisponível" até o dia 1º do mês
+     seguinte (UTC) (F-FOT-001). Ao chegar a 80% (US$ 8), alerta por e-mail (F-LOG-004). Os preços
+     por token ficam na configuração da Lambda e são conferidos com a tabela da AWS a cada troca de
+     modelo.
+   - **Trava da AWS, como rede de segurança:** um orçamento no AWS Budgets só do Bedrock e do
+     Rekognition, com uma ação que, ao passar de US$ 10, aplica ao papel da Lambda uma política que
+     nega `bedrock:InvokeModel` e `rekognition:DetectModerationLabels`. O AWS Budgets atualiza com
+     horas de atraso, então ele só pega o que o contador deixar passar (preço errado na configuração,
+     chamada feita fora da Lambda). A política é retirada à mão no mês seguinte.
+   - O valor do teto é configuração (variável do Terraform), não código.
+   - Com os preços de 2026-12 (modelo a US$ 0,10 / 0,50 por milhão de tokens e moderação a US$ 1 por
+     mil imagens), US$ 10 dão cerca de **4.000 folhas por mês**.
 4. As cotas são contadas no servidor; o aparelho só mostra o que sobra.
 
 ## F-FOT-009 — Registro

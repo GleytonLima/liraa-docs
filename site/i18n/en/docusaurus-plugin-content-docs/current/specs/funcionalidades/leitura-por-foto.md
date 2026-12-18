@@ -182,8 +182,22 @@ Initial values, to be recalibrated with the cost measured in F-FOT-000:
 1. **100 photos** per reading (F-FOT-002).
 2. **500 photos per person per day** and **3,000 per organization per day**. Above that: "Daily
    reading limit reached. Try tomorrow or type the values."
-3. **Monthly cap** on reading spend for the whole account (AWS Budgets). At 80%, an email alert
-   (F-LOG-004); at 100%, the route starts answering "unavailable" until the next month (F-FOT-001).
+3. **Monthly cap of US$ 10** for the whole account (Bedrock and Rekognition together), in two layers:
+   - **Counter on the server, which cuts off at once:** on each reading, the Lambda adds the cost of
+     the call to the month's counter in DynamoDB, computed from the tokens Bedrock returns and the
+     moderation price. Before each reading, it checks the counter: with the month's spend at US$ 10 or
+     more, it refuses without calling any paid service, and the route answers "unavailable" until the
+     1st of the next month (UTC) (F-FOT-001). At 80% (US$ 8), an email alert (F-LOG-004). The
+     per-token prices live in the Lambda's configuration and are checked against the AWS price list
+     whenever the model changes.
+   - **AWS lock, as a safety net:** an AWS Budgets budget for Bedrock and Rekognition only, with an
+     action that, above US$ 10, attaches to the Lambda's role a policy denying `bedrock:InvokeModel`
+     and `rekognition:DetectModerationLabels`. AWS Budgets updates hours late, so it only catches what
+     the counter lets through (a wrong price in the configuration, a call made outside the Lambda).
+     The policy is removed by hand the next month.
+   - The cap value is configuration (a Terraform variable), not code.
+   - At 2026-12 prices (model at US$ 0.10 / 0.50 per million tokens and moderation at US$ 1 per
+     thousand images), US$ 10 cover about **4,000 sheets per month**.
 4. The quotas are counted on the server; the device only shows what is left.
 
 ## F-FOT-009 — Logging
