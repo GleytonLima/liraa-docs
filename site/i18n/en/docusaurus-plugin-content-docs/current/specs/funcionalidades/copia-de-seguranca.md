@@ -1,6 +1,8 @@
 # Feature: backup copy of the surveys
 
-- **Status:** Approved and implemented in `liraa-app` on 2026-12-03.
+- **Status:** Approved and implemented in `liraa-app` on 2026-12-03. On 2026-12-18 the
+  block left the home screen: there it kept asking for a copy, in a warning tone, and made the app
+  feel unsafe.
 - **Basis:** [journey](jornada.md) (F-JOR-004, home screen); [help](ajuda.md) (`dados` article);
   [ADR-0003](../../adr/0003-app-ionic-angular-offline-first.md) (offline-first).
 
@@ -15,7 +17,9 @@ care with personal data.
 
 ## F-BKP-001 — Download copy
 
-1. The home screen, with at least one survey, shows the **"Backup copy"** block after the list.
+1. The home screen, with at least one survey, shows a **"Backup copy"** link at the end, next to the
+   Trash link, with no status or warning. It opens the `levantamentos/copia-de-seguranca` screen, with
+   the copy status (F-BKP-002) and the download and restore buttons.
 2. "Download backup copy" downloads a `liraa-copia-YYYY-MM-DD.json` file with **all** surveys on the
    device, without the search filter.
 3. Format: JSON with `app: "liraa"`, `tipo: "copia-de-seguranca"`, `versao: 1`, `geradoEm` (ISO) and
@@ -24,12 +28,13 @@ care with personal data.
 
 ## F-BKP-002 — Copy status
 
-The block shows the status, colored by tone:
+The copy screen shows the status in plain text, **without a warning color**. It informs; it does not
+nag:
 
 | Status | When | Text |
 |---|---|---|
-| Never | no copy recorded | warning: the surveys are only on this device |
-| Out of date | some survey changed after the last copy | warning, with the copy date |
+| Never | no copy recorded | the surveys are saved on this device; there is no copy yet |
+| Out of date | some survey changed after the last copy | the copy date and that there are later changes |
 | Up to date | no survey changed after the copy | ✓, with the copy date |
 
 ## F-BKP-003 — Restore copy
@@ -54,11 +59,26 @@ On opening, the app asks the browser for persistent storage (`navigator.storage.
 it does not delete the data on its own when space runs low. A refusal or a browser without support
 changes nothing.
 
+## F-BKP-005 — Suggestion at milestones
+
+1. The app suggests a copy at two moments, when there is work that is costly to redo:
+   - **draw:** all strata drawn, after the draw notice goes away;
+   - **consolidated report:** consolidated report completed, when the Review opens.
+2. It is a notice at the top, for 15 seconds, with "Not now" and "Download copy". It does not block
+   the screen.
+3. **Once per milestone of each survey**, whatever the answer. The device stores the milestones
+   already suggested; if it cannot store them, it does not suggest.
+4. A survey already delivered gets no suggestion.
+5. "Download copy" does the same as F-BKP-001 and confirms with "Copy downloaded. Keep the file off
+   this device."
+
 ## Acceptance criteria
 
 1. Downloading the copy and restoring it in another browser brings back the same surveys.
 2. Restoring an older copy does not undo what was done afterwards on the device.
 3. Any other `.json` does not change the surveys.
-4. After changing a survey, the block goes from "up to date" to "out of date".
+4. After a survey is changed, the copy screen says there are changes after the last copy.
 5. A file over 20 MB, or a copy with no valid survey, does not change the surveys; surveys outside
    the format are counted in the confirmation and not written.
+6. The home screen shows only the link, with no warning color, whether or not a copy exists.
+7. Completing the draw suggests the copy once; redoing the draw does not suggest it again.

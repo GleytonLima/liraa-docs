@@ -1,6 +1,8 @@
 # Funcionalidade: cópia de segurança dos levantamentos
 
-- **Status:** Aprovada e implementada no `liraa-app` em 2026-12-03.
+- **Status:** Aprovada e implementada no `liraa-app` em 2026-12-03. Em 2026-12-18 o
+  bloco saiu da tela inicial: lá ele cobrava uma cópia o tempo todo, em tom de alerta, e passava
+  insegurança sobre o app.
 - **Base:** [jornada](jornada.md) (F-JOR-004, tela inicial); [ajuda](ajuda.md) (artigo `dados`);
   [ADR-0003](../../adr/0003-app-ionic-angular-offline-first.md) (offline-first).
 
@@ -15,7 +17,9 @@ dados pessoais.
 
 ## F-BKP-001 — Baixar cópia
 
-1. A tela inicial, com algum levantamento, mostra o bloco **"Cópia de segurança"** depois da lista.
+1. A tela inicial, com algum levantamento, mostra no fim o link **"Cópia de segurança"**, ao lado do
+   link da Lixeira, sem situação nem alerta. Ele abre a tela `levantamentos/copia-de-seguranca`, com
+   a situação da cópia (F-BKP-002) e os botões de baixar e restaurar.
 2. "Baixar cópia de segurança" baixa um arquivo `liraa-copia-AAAA-MM-DD.json` com **todos** os
    levantamentos do aparelho, sem filtro de busca.
 3. Formato: JSON com `app: "liraa"`, `tipo: "copia-de-seguranca"`, `versao: 1`, `geradoEm` (ISO) e
@@ -24,12 +28,12 @@ dados pessoais.
 
 ## F-BKP-002 — Situação da cópia
 
-O bloco diz a situação, com cor pelo tom:
+A tela da cópia diz a situação em texto comum, **sem cor de alerta**. Informa; não cobra:
 
 | Situação | Quando | Texto |
 |---|---|---|
-| Nunca | não há cópia registrada | aviso: os levantamentos estão só neste aparelho |
-| Desatualizada | algum levantamento foi alterado depois da última cópia | aviso, com a data da cópia |
+| Nunca | não há cópia registrada | os levantamentos ficam salvos neste aparelho; ainda não há cópia |
+| Desatualizada | algum levantamento foi alterado depois da última cópia | data da cópia e que há alterações depois dela |
 | Em dia | nenhum levantamento alterado depois da cópia | ✓, com a data da cópia |
 
 ## F-BKP-003 — Restaurar cópia
@@ -54,11 +58,25 @@ Ao abrir, o app pede ao navegador armazenamento persistente (`navigator.storage.
 que ele não apague os dados sozinho quando faltar espaço. Recusa ou navegador sem suporte não mudam
 nada.
 
+## F-BKP-005 — Sugestão nos marcos
+
+1. O app sugere a cópia em dois momentos, quando há trabalho que custa refazer:
+   - **sorteio:** todos os estratos sorteados, depois que sai o aviso do sorteio;
+   - **consolidado:** consolidado concluído, ao abrir a Revisão.
+2. É um aviso no topo, por 15 segundos, com "Agora não" e "Baixar cópia". Não bloqueia a tela.
+3. **Uma vez por marco de cada levantamento**, qualquer que seja a resposta. O aparelho guarda os
+   marcos já sugeridos; se não conseguir guardar, não sugere.
+4. Levantamento já entregue não recebe sugestão.
+5. "Baixar cópia" faz o mesmo que a F-BKP-001 e confirma com "Cópia baixada. Guarde o arquivo fora
+   deste aparelho."
+
 ## Critérios de aceite
 
 1. Baixar a cópia e restaurá-la noutro navegador traz os mesmos levantamentos.
 2. Restaurar uma cópia mais antiga não desfaz o que foi feito depois no aparelho.
 3. Um `.json` qualquer não altera os levantamentos.
-4. Depois de alterar um levantamento, o bloco passa de "em dia" para "desatualizada".
+4. Depois de alterar um levantamento, a tela da cópia diz que há alterações depois da última.
 5. Um arquivo acima de 20 MB, ou uma cópia sem nenhum levantamento válido, não altera os
    levantamentos; levantamentos fora do formato são contados na confirmação e não são gravados.
+6. A tela inicial mostra só o link, sem cor de alerta, com ou sem cópia feita.
+7. Concluir o sorteio sugere a cópia uma vez; refazer o sorteio não sugere de novo.
